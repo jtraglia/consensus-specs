@@ -56,11 +56,16 @@ Payloads of pre-Gloas blocks are tracked by `body.execution_payload.block_hash`.
 
 *Note*: `is_optimistic` is modified to take a `ForkChoiceNode`. A `full` node
 references the block's own payload, a `pending` or `empty` node references the
-payload the block builds on.
+payload the block builds on. A pre-Gloas block carries its payload, so every
+node of such a block references the block's own payload.
 
 ```python
 def is_optimistic(opt_store: OptimisticStore, node: ForkChoiceNode) -> bool:
-    bid = opt_store.blocks[node.root].body.signed_execution_payload_bid.message
+    block = opt_store.blocks[node.root]
+    if compute_epoch_at_slot(block.slot) < GLOAS_FORK_EPOCH:
+        payload = block.body.execution_payload  # ty: ignore[missing-attribute]
+        return payload.block_hash in opt_store.optimistic_payloads
+    bid = block.body.signed_execution_payload_bid.message
     if node.payload_status == PAYLOAD_STATUS_FULL:
         return bid.block_hash in opt_store.optimistic_payloads
     return bid.parent_block_hash in opt_store.optimistic_payloads
@@ -79,6 +84,9 @@ def latest_verified_ancestor(opt_store: OptimisticStore, node: ForkChoiceNode) -
             node = ForkChoiceNode(root=node.root, payload_status=PAYLOAD_STATUS_PENDING)
         elif block.parent_root == Root():
             return node
+        elif compute_epoch_at_slot(opt_store.blocks[block.parent_root].slot) < GLOAS_FORK_EPOCH:
+            # A pre-Gloas parent carries its payload, so it is always full
+            node = ForkChoiceNode(root=block.parent_root, payload_status=PAYLOAD_STATUS_FULL)
         else:
             parent = opt_store.blocks[block.parent_root]
             parent_block_hash = block.body.signed_execution_payload_bid.message.parent_block_hash
