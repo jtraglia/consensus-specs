@@ -47,6 +47,12 @@ def compute_weak_subjectivity_period(state: BeaconState) -> Epoch:
     return MIN_VALIDATOR_WITHDRAWABILITY_DELAY + epochs_for_validator_set_churn
 ```
 
+*Note*: This calculation also applies to a `ws_state` from before
+`GLOAS_FORK_EPOCH`. The churn limits of a pre-fork state do not bound the churn
+that is possible from the fork on, so the pre-fork calculation would keep a Weak
+Subjectivity Checkpoint valid for longer than one from `GLOAS_FORK_EPOCH` with
+the same total active balance.
+
 A brief reference for what these values look like in practice
 ([reference script](https://gist.github.com/jtraglia/2f9cf5c6f99a9cdf0dd1996ba3d14caf)):
 
