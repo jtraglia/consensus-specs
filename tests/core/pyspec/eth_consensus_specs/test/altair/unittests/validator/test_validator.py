@@ -13,7 +13,7 @@ from eth_consensus_specs.test.helpers.constants import (
     MINIMAL,
 )
 from eth_consensus_specs.test.helpers.keys import privkeys, pubkey_to_privkey, pubkeys
-from eth_consensus_specs.test.helpers.state import transition_to
+from eth_consensus_specs.test.helpers.state import state_transition_and_sign_block, transition_to
 from eth_consensus_specs.test.helpers.sync_committee import compute_sync_committee_signature
 from eth_consensus_specs.utils import bls
 
@@ -102,7 +102,7 @@ def test_process_sync_committee_contributions(spec, state):
 
     contributions = [
         spec.SyncCommitteeContribution(
-            slot=block.slot,
+            slot=previous_slot,
             beacon_block_root=target_block_root,
             subcommittee_index=i,
             aggregation_bits=spec.SyncSubcommitteeBits(data=aggregation_bits),
@@ -124,6 +124,67 @@ def test_process_sync_committee_contributions(spec, state):
     assert block.body.sync_aggregate.sync_committee_signature != spec.G2_POINT_AT_INFINITY
     # moreover, ensure the sync aggregate is valid if the block is accepted
     spec.process_block(state, block)
+
+
+def _get_sync_committee_contributions(spec, state, slot, block_root):
+    # One contribution per subcommittee, with all the members assigned to sign for `slot`
+    contributions = set()
+    for subcommittee_index in range(spec.SYNC_COMMITTEE_SUBNET_COUNT):
+        pubkeys = spec.get_sync_subcommittee_pubkeys(state, slot, subcommittee_index)
+        signatures = [
+            compute_sync_committee_signature(
+                spec, state, slot, pubkey_to_privkey[pubkey], block_root=block_root
+            )
+            for pubkey in pubkeys
+        ]
+        contributions.add(
+            spec.SyncCommitteeContribution(
+                slot=slot,
+                beacon_block_root=block_root,
+                subcommittee_index=subcommittee_index,
+                aggregation_bits=spec.SyncSubcommitteeBits(data=[True] * len(pubkeys)),
+                signature=bls.Aggregate(signatures),
+            )
+        )
+    return contributions
+
+
+@with_altair_and_later
+@with_presets([MINIMAL], reason="too slow to reach the second period boundary")
+@spec_state_test
+@always_bls
+def test_process_sync_committee_contributions_empty_slot_at_period_boundary(spec, state):
+    # the first two periods have the same sync committee, so use the second boundary
+    period_length = spec.Uint64(spec.EPOCHS_PER_SYNC_COMMITTEE_PERIOD) * spec.SLOTS_PER_EPOCH
+    empty_slot = 2 * period_length - 1
+
+    # the head is the block before the last slot of the period, which is empty
+    signed_head = state_transition_and_sign_block(
+        spec, state, build_empty_block(spec, state, empty_slot - 1)
+    )
+    head_root = signed_head.message.hash_tree_root()
+    assert state.current_sync_committee != state.next_sync_committee
+
+    # the outgoing and the incoming sync committee both sign the same head
+    old_contributions = _get_sync_committee_contributions(spec, state, empty_slot - 1, head_root)
+    new_contributions = _get_sync_committee_contributions(spec, state, empty_slot, head_root)
+
+    # all these contributions match the parent of the block after the empty slot
+    block = build_empty_block(spec, state, empty_slot + 1)
+    for contribution in old_contributions | new_contributions:
+        assert contribution.beacon_block_root == block.parent_root
+
+    # ensure the contributions which are not for the previous slot are not included...
+    empty_sync_aggregate = spec.SyncAggregate()
+    empty_sync_aggregate.sync_committee_signature = spec.G2_POINT_AT_INFINITY
+    spec.process_sync_committee_contributions(block, old_contributions)
+    assert block.body.sync_aggregate == empty_sync_aggregate
+
+    # and that the contributions for the previous slot are
+    spec.process_sync_committee_contributions(block, new_contributions)
+    assert all(block.body.sync_aggregate.sync_committee_bits)
+    # moreover, ensure the sync aggregate is valid if the block is accepted
+    state_transition_and_sign_block(spec, state, block)
 
 
 @with_altair_and_later

@@ -266,12 +266,13 @@ who are selected to partially aggregate signatures from independent
 subcommittees formed by breaking the full sync committee into
 `SYNC_COMMITTEE_SUBNET_COUNT` pieces (see below for details).
 
-The proposer collects the contributions that match their local view of the chain
-(i.e. `contribution.beacon_block_root == block.parent_root`) for further
-aggregation when preparing a block. Of these contributions, proposers should
-select the best contribution seen across all aggregators for each
-subnet/subcommittee. A contribution with more valid signatures is better than a
-contribution with fewer signatures.
+The proposer collects the contributions for the previous slot that match their
+local view of the chain (i.e. `contribution.slot + 1 == block.slot` and
+`contribution.beacon_block_root == block.parent_root`) for further aggregation
+when preparing a block. Of these contributions, proposers should select the best
+contribution seen across all aggregators for each subnet/subcommittee. A
+contribution with more valid signatures is better than a contribution with fewer
+signatures.
 
 Recall `block.body.sync_aggregate.sync_committee_bits` is a `BitVector` where
 the `i`th bit is `True` if the corresponding validator in the sync committee has
@@ -292,6 +293,9 @@ def process_sync_committee_contributions(
     sync_subcommittee_size = SYNC_COMMITTEE_SIZE // SYNC_COMMITTEE_SUBNET_COUNT
 
     for contribution in contributions:
+        # Ignore contributions that are not for the previous slot
+        if contribution.slot + 1 != block.slot:
+            continue
         subcommittee_index = contribution.subcommittee_index
         for index, participated in enumerate(contribution.aggregation_bits):
             if participated:
@@ -299,7 +303,10 @@ def process_sync_committee_contributions(
                 sync_aggregate.sync_committee_bits[participant_index] = Boolean(True)
         signatures.append(contribution.signature)
 
-    sync_aggregate.sync_committee_signature = bls.Aggregate(signatures)
+    if len(signatures) > 0:
+        sync_aggregate.sync_committee_signature = bls.Aggregate(signatures)
+    else:
+        sync_aggregate.sync_committee_signature = G2_POINT_AT_INFINITY
 
     block.body.sync_aggregate = sync_aggregate
 ```
@@ -307,8 +314,13 @@ def process_sync_committee_contributions(
 *Note*: The resulting block must pass the validations for the `SyncAggregate`
 defined in `process_sync_aggregate` defined in the
 [state transition document](./beacon-chain.md#sync-aggregate-processing). In
-particular, this means `SyncCommitteeContribution`s received from gossip must
-have a `beacon_block_root` that matches the proposer's local view of the chain.
+particular, this means `SyncCommitteeContribution`s received from gossip must be
+for the previous slot and have a `beacon_block_root` that matches the proposer's
+local view of the chain. A matching `beacon_block_root` alone is not sufficient:
+after an empty slot, contributions for several slots have the same
+`beacon_block_root`, but only those for the previous slot are guaranteed to be
+signed by the sync committee and with the domain that `process_sync_aggregate`
+verifies against.
 
 #### Packaging into a `SignedBeaconBlock`
 
