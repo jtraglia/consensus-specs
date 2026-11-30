@@ -495,12 +495,17 @@ the `subnet_id` used to derive the topic name.
 
 Let `contribution.aggregation_bits` be a `SyncSubcommitteeBits`, where the
 `index`th bit is set for each corresponding validator included in this aggregate
-from the corresponding subcommittee. An aggregator finds the index in the sync
-committee (as determined by a reverse pubkey lookup on
-`state.current_sync_committee.pubkeys`) for a given validator referenced by
-`sync_committee_message.validator_index` and maps the sync committee index to an
-index in the subcommittee (along with the prior `subcommittee_index`). This
-index within the subcommittee is set in `contribution.aggregation_bits`.
+from the corresponding subcommittee. An aggregator finds the index in the
+subcommittee (as determined by a reverse pubkey lookup on
+`get_sync_subcommittee_pubkeys(state, contribution.slot, contribution.subcommittee_index)`)
+for a given validator referenced by `sync_committee_message.validator_index`.
+This index within the subcommittee is set in `contribution.aggregation_bits`.
+
+*Note*:
+[`get_sync_subcommittee_pubkeys`](./p2p-interface.md#new-get_sync_subcommittee_pubkeys)
+returns the pubkeys of the sync committee assigned to `contribution.slot + 1`.
+In the last slot of a sync committee period, this is `state.next_sync_committee`
+rather than `state.current_sync_committee`.
 
 For example, if a validator with index `2044` is pseudo-randomly sampled to sync
 committee index `135`. This sync committee index maps to `subcommittee_index`
