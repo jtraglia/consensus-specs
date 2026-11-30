@@ -22,6 +22,7 @@
       - [Execution requests](#execution-requests)
       - [ExecutionPayload](#executionpayload)
       - [Voluntary exits](#voluntary-exits)
+    - [Broadcasting `SignedExecutionPayloadEnvelope`](#broadcasting-signedexecutionpayloadenvelope)
   - [Payload timeliness attestation](#payload-timeliness-attestation)
     - [Constructing the `PayloadAttestationMessage`](#constructing-the-payloadattestationmessage)
 - [Modified functions](#modified-functions)
@@ -87,8 +88,10 @@ future assignments by noting their assigned PTC slot.
 
 All validator responsibilities remain unchanged other than the following:
 
-- Proposers are no longer required to broadcast `DataColumnSidecar` objects, as
-  this becomes a builder's duty.
+- Proposers are no longer required to broadcast `DataColumnSidecar` objects for
+  blocks that commit to the bid of a builder, as this becomes the builder's
+  duty. Proposers of self-built blocks must still broadcast them, along with the
+  `SignedExecutionPayloadEnvelope`.
 - Some attesters are selected per slot to become PTC members, these validators
   must broadcast `PayloadAttestationMessage` objects during the assigned slot
   before the deadline of `get_payload_attestation_due_ms()` milliseconds into
@@ -397,6 +400,28 @@ def prepare_execution_payload(
 For example, a withdrawal request for a validator will cause a voluntary exit
 for the same validator to fail, invalidating the entire block. When selecting
 voluntary exits to include, proposers must take heed of this interaction.
+
+#### Broadcasting `SignedExecutionPayloadEnvelope`
+
+For self-builds, there is no builder to reveal the execution payload that the
+block commits to. Let `bid = block.body.signed_execution_payload_bid.message`.
+If `bid.builder_index` is `BUILDER_INDEX_SELF_BUILD`, the proposer MUST take the
+following actions after broadcasting the `SignedBeaconBlock`:
+
+- Construct the `SignedExecutionPayloadEnvelope` as described in
+  [Constructing the `SignedExecutionPayloadEnvelope`](./builder.md#constructing-the-signedexecutionpayloadenvelope),
+  with `envelope.builder_index` set to `BUILDER_INDEX_SELF_BUILD`, and broadcast
+  it on the `execution_payload` global gossip topic. The private key mapping to
+  `state.validators[block.proposer_index].pubkey` is used to sign the envelope.
+- If `bid.blob_kzg_commitments` is not empty, construct the `DataColumnSidecar`
+  objects as described in
+  [Constructing the `DataColumnSidecar`s](./builder.md#constructing-the-datacolumnsidecars)
+  and broadcast each of them on its `data_column_sidecar_{subnet_id}` topic.
+
+*Note*: PTC members only set `data.payload_present` to `True` for an envelope
+seen before `get_payload_due_ms()` milliseconds into the slot. The proposer
+should broadcast the envelope and the sidecars as soon as it has broadcast the
+`SignedBeaconBlock`.
 
 ### Payload timeliness attestation
 
