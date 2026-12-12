@@ -14,8 +14,8 @@
 - [Builder activities](#builder-activities)
   - [Constructing the `SignedExecutionPayloadBid`](#constructing-the-signedexecutionpayloadbid)
   - [Constructing the `DataColumnSidecar`s](#constructing-the-datacolumnsidecars)
-    - [Modified `get_data_column_sidecars`](#modified-get_data_column_sidecars)
-    - [Modified `get_data_column_sidecars_from_block`](#modified-get_data_column_sidecars_from_block)
+    - [`get_data_column_sidecars`](#get_data_column_sidecars)
+    - [`get_data_column_sidecars_from_block`](#get_data_column_sidecars_from_block)
   - [Constructing the `SignedExecutionPayloadEnvelope`](#constructing-the-signedexecutionpayloadenvelope)
   - [Honest payload withheld messages](#honest-payload-withheld-messages)
 
@@ -110,6 +110,8 @@ proposer what it promised whether it submits the payload or not.
 
 ### Constructing the `SignedExecutionPayloadBid`
 
+*[New in Gloas:EIP7732]*
+
 Builders can broadcast a payload bid for the current or the next slot's proposer
 to include. They produce a `SignedExecutionPayloadBid` as follows.
 
@@ -185,7 +187,9 @@ ignore the rest.
 
 ### Constructing the `DataColumnSidecar`s
 
-#### Modified `get_data_column_sidecars`
+#### `get_data_column_sidecars`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_data_column_sidecars(
@@ -229,7 +233,9 @@ def get_data_column_sidecars(
     return sidecars
 ```
 
-#### Modified `get_data_column_sidecars_from_block`
+#### `get_data_column_sidecars_from_block`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: The function `get_data_column_sidecars_from_block` is modified to use
 `beacon_block_root` instead of header and inclusion proof computations.
@@ -252,6 +258,8 @@ def get_data_column_sidecars_from_block(
 ```
 
 ### Constructing the `SignedExecutionPayloadEnvelope`
+
+*[New in Gloas:EIP7732]*
 
 When the proposer publishes a valid `SignedBeaconBlock` containing a signed
 commitment by the builder, the builder is later expected to broadcast the

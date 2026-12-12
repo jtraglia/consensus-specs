@@ -4,10 +4,10 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `PayloadAttributes`](#modified-payloadattributes)
-  - [New `is_data_available`](#new-is_data_available)
+  - [`PayloadAttributes`](#payloadattributes)
+  - [`is_data_available`](#is_data_available)
 - [Handlers](#handlers)
-  - [Modified `on_block`](#modified-on_block)
+  - [`on_block`](#on_block)
 
 <!-- mdformat-toc end -->
 
@@ -17,7 +17,9 @@ This is the modification of the fork choice accompanying the Deneb upgrade.
 
 ## Helpers
 
-### Modified `PayloadAttributes`
+### `PayloadAttributes`
+
+*[Modified in Deneb:EIP4788]*
 
 `PayloadAttributes` is extended with the parent beacon block root for EIP-4788.
 
@@ -32,7 +34,7 @@ class PayloadAttributes:
     parent_beacon_block_root: Root
 ```
 
-### New `is_data_available`
+### `is_data_available`
 
 *[New in Deneb:EIP4844]*
 
@@ -81,7 +83,9 @@ def verify_blob_kzg_proof_batch(
 
 ## Handlers
 
-### Modified `on_block`
+### `on_block`
+
+*[Modified in Deneb:EIP4844]*
 
 *Note*: The only modification is the addition of the blob data availability
 check.

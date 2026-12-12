@@ -9,23 +9,23 @@
 - [Table of contents](#table-of-contents)
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `ProofData`](#new-proofdata)
-  - [New `ProofType`](#new-prooftype)
+  - [`ProofData`](#proofdata)
+  - [`ProofType`](#prooftype)
 - [Constants](#constants)
   - [Execution](#execution)
   - [Proof types](#proof-types)
   - [Domains](#domains)
 - [Containers](#containers)
-  - [New `PublicInput`](#new-publicinput)
-  - [New `ExecutionProof`](#new-executionproof)
-  - [New `ExecutionProofEnvelope`](#new-executionproofenvelope)
-  - [New `SignedExecutionProofEnvelope`](#new-signedexecutionproofenvelope)
+  - [`PublicInput`](#publicinput)
+  - [`ExecutionProof`](#executionproof)
+  - [`ExecutionProofEnvelope`](#executionproofenvelope)
+  - [`SignedExecutionProofEnvelope`](#signedexecutionproofenvelope)
 - [Helpers](#helpers)
-  - [New `get_supported_proof_types`](#new-get_supported_proof_types)
+  - [`get_supported_proof_types`](#get_supported_proof_types)
 - [Execution proof verification](#execution-proof-verification)
-  - [New `verify_execution_proof_envelope`](#new-verify_execution_proof_envelope)
-  - [New `get_execution_proof`](#new-get_execution_proof)
-  - [New `process_execution_proof`](#new-process_execution_proof)
+  - [`verify_execution_proof_envelope`](#verify_execution_proof_envelope)
+  - [`get_execution_proof`](#get_execution_proof)
+  - [`process_execution_proof`](#process_execution_proof)
 
 <!-- mdformat-toc end -->
 
@@ -43,7 +43,9 @@ and uses the proof-verification interface from
 
 ## Types
 
-### New `ProofData`
+### `ProofData`
+
+*[New in EIP8025]*
 
 ```python
 class ProofData(ByteList):
@@ -54,7 +56,9 @@ class ProofData(ByteList):
     LIMIT = MAX_PROOF_SIZE
 ```
 
-### New `ProofType`
+### `ProofType`
+
+*[New in EIP8025]*
 
 ```python
 class ProofType(Uint8):
@@ -68,6 +72,8 @@ class ProofType(Uint8):
 
 ### Execution
 
+*[New in EIP8025]*
+
 *Note*: The execution values are not definitive.
 
 | Name                        | Value                                  |
@@ -79,6 +85,8 @@ class ProofType(Uint8):
 schema revision (`0x01`).
 
 ### Proof types
+
+*[New in EIP8025]*
 
 *Note*: These assignments are provisional. The verification key column is the
 SHA-256 digest of the raw verification key.
@@ -95,13 +103,17 @@ SHA-256 digest of the raw verification key.
 
 ### Domains
 
+*[New in EIP8025]*
+
 | Name                     | Value                      |
 | ------------------------ | -------------------------- |
 | `DOMAIN_EXECUTION_PROOF` | `DomainType("0x0F000000")` |
 
 ## Containers
 
-### New `PublicInput`
+### `PublicInput`
+
+*[New in EIP8025]*
 
 ```python
 class PublicInput(ProgressiveContainer):
@@ -113,7 +125,9 @@ class PublicInput(ProgressiveContainer):
     schema_id: Uint16
 ```
 
-### New `ExecutionProof`
+### `ExecutionProof`
+
+*[New in EIP8025]*
 
 ```python
 class ExecutionProof(Container):
@@ -122,7 +136,9 @@ class ExecutionProof(Container):
     public_input: PublicInput
 ```
 
-### New `ExecutionProofEnvelope`
+### `ExecutionProofEnvelope`
+
+*[New in EIP8025]*
 
 ```python
 class ExecutionProofEnvelope(Container):
@@ -131,7 +147,9 @@ class ExecutionProofEnvelope(Container):
     beacon_block_root: Root
 ```
 
-### New `SignedExecutionProofEnvelope`
+### `SignedExecutionProofEnvelope`
+
+*[New in EIP8025]*
 
 ```python
 class SignedExecutionProofEnvelope(Container):
@@ -142,7 +160,9 @@ class SignedExecutionProofEnvelope(Container):
 
 ## Helpers
 
-### New `get_supported_proof_types`
+### `get_supported_proof_types`
+
+*[New in EIP8025]*
 
 *Note*: A `ProofType` identifies an immutable combination of proof system, guest
 program, and version. Assignments MUST NOT be reused. See
@@ -166,7 +186,9 @@ def get_supported_proof_types() -> set[ProofType]:
 
 ## Execution proof verification
 
-### New `verify_execution_proof_envelope`
+### `verify_execution_proof_envelope`
+
+*[New in EIP8025]*
 
 ```python
 def verify_execution_proof_envelope(
@@ -192,7 +214,9 @@ def verify_execution_proof_envelope(
     assert bls.Verify(validator.pubkey, signing_root, signed_proof_envelope.signature)
 ```
 
-### New `get_execution_proof`
+### `get_execution_proof`
+
+*[New in EIP8025]*
 
 ```python
 def get_execution_proof(
@@ -229,7 +253,9 @@ def get_execution_proof(
     )
 ```
 
-### New `process_execution_proof`
+### `process_execution_proof`
+
+*[New in EIP8025]*
 
 ```python
 def process_execution_proof(

@@ -18,6 +18,8 @@ protocols uses the original format.
 
 ## Upgrading light client data
 
+*[New in Gloas:EIP7688:EIP7732]*
+
 A Gloas `LightClientStore` can still process earlier light client data. In order
 to do so, that pre-Gloas data needs to be locally upgraded to Gloas before
 processing.
@@ -140,6 +142,8 @@ def upgrade_lc_optimistic_update_to_gloas(
 ```
 
 ## Upgrading the store
+
+*[New in Gloas:EIP7688:EIP7732]*
 
 Existing `LightClientStore` objects based on Electra MUST be upgraded to Gloas
 before Gloas based light client data can be processed. The `LightClientStore`

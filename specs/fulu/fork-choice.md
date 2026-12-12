@@ -4,10 +4,10 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `get_proposer_head`](#modified-get_proposer_head)
-  - [Modified `is_data_available`](#modified-is_data_available)
+  - [`get_proposer_head`](#get_proposer_head)
+  - [`is_data_available`](#is_data_available)
 - [Handlers](#handlers)
-  - [Modified `on_block`](#modified-on_block)
+  - [`on_block`](#on_block)
 
 <!-- mdformat-toc end -->
 
@@ -17,7 +17,9 @@ This is the modification of the fork choice accompanying Fulu.
 
 ## Helpers
 
-### Modified `get_proposer_head`
+### `get_proposer_head`
+
+*[Modified in Fulu:EIP7917]*
 
 *Note*: The function is modified to allow proposer re-orgs at epoch boundaries.
 The proposer lookahead introduced in Fulu fixes proposer assignments before the
@@ -80,7 +82,9 @@ def get_proposer_head(store: Store, head_node: ForkChoiceNode, slot: Slot) -> Fo
         return head_node
 ```
 
-### Modified `is_data_available`
+### `is_data_available`
+
+*[Modified in Fulu:EIP7594]*
 
 ```python
 def is_data_available(beacon_block_root: Root) -> bool:
@@ -101,7 +105,9 @@ def is_data_available(beacon_block_root: Root) -> bool:
 
 ## Handlers
 
-### Modified `on_block`
+### `on_block`
+
+*[Modified in Fulu:EIP7594]*
 
 *Note*: The only modification is that `is_data_available` does not take
 `blob_kzg_commitments` as input.

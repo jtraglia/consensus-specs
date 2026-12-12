@@ -14,11 +14,11 @@ Req/Resp protocol is defined.
 
 - [Table of contents](#table-of-contents)
 - [Helpers](#helpers)
-  - [Modified `Seen`](#modified-seen)
+  - [`Seen`](#seen)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [New `execution_proof`](#new-execution_proof)
+      - [`execution_proof`](#execution_proof)
 - [The discovery domain: discv5](#the-discovery-domain-discv5)
   - [ENR structure](#enr-structure)
     - [Execution proof awareness](#execution-proof-awareness)
@@ -27,7 +27,9 @@ Req/Resp protocol is defined.
 
 ## Helpers
 
-### Modified `Seen`
+### `Seen`
+
+*[Modified in EIP8025]*
 
 ```python
 @dataclass
@@ -62,7 +64,9 @@ class Seen:
 
 #### Global topics
 
-##### New `execution_proof`
+##### `execution_proof`
+
+*[New in EIP8025]*
 
 This topic is used to propagate `SignedExecutionProofEnvelope` messages.
 

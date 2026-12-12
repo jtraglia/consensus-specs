@@ -6,15 +6,14 @@
 
 - [Introduction](#introduction)
 - [Containers](#containers)
-  - [New containers](#new-containers)
-    - [`InclusionListEntry`](#inclusionlistentry)
-    - [`InclusionListStore`](#inclusionliststore)
+  - [`InclusionListEntry`](#inclusionlistentry)
+  - [`InclusionListStore`](#inclusionliststore)
 - [Helpers](#helpers)
-  - [New `get_inclusion_list_store`](#new-get_inclusion_list_store)
-  - [New `process_inclusion_list`](#new-process_inclusion_list)
-  - [New `get_inclusion_list_transactions`](#new-get_inclusion_list_transactions)
-  - [New `get_inclusion_list_bits`](#new-get_inclusion_list_bits)
-  - [New `is_inclusion_list_bits_inclusive`](#new-is_inclusion_list_bits_inclusive)
+  - [`get_inclusion_list_store`](#get_inclusion_list_store)
+  - [`process_inclusion_list`](#process_inclusion_list)
+  - [`get_inclusion_list_transactions`](#get_inclusion_list_transactions)
+  - [`get_inclusion_list_bits`](#get_inclusion_list_bits)
+  - [`is_inclusion_list_bits_inclusive`](#is_inclusion_list_bits_inclusive)
 
 <!-- mdformat-toc end -->
 
@@ -24,9 +23,9 @@ These are the inclusion list specifications to implement EIP-7805.
 
 ## Containers
 
-### New containers
+### `InclusionListEntry`
 
-#### `InclusionListEntry`
+*[New in EIP7805]*
 
 ```python
 @dataclass(eq=True, frozen=True)
@@ -35,7 +34,9 @@ class InclusionListEntry:
     timely: bool
 ```
 
-#### `InclusionListStore`
+### `InclusionListStore`
+
+*[New in EIP7805]*
 
 ```python
 @dataclass
@@ -46,7 +47,9 @@ class InclusionListStore:
 
 ## Helpers
 
-### New `get_inclusion_list_store`
+### `get_inclusion_list_store`
+
+*[New in EIP7805]*
 
 ```python
 def get_inclusion_list_store() -> InclusionListStore:
@@ -58,7 +61,9 @@ def get_inclusion_list_store() -> InclusionListStore:
     return inclusion_list_store
 ```
 
-### New `process_inclusion_list`
+### `process_inclusion_list`
+
+*[New in EIP7805]*
 
 ```python
 def process_inclusion_list(
@@ -85,7 +90,9 @@ def process_inclusion_list(
     )
 ```
 
-### New `get_inclusion_list_transactions`
+### `get_inclusion_list_transactions`
+
+*[New in EIP7805]*
 
 *Note*: `get_inclusion_list_transactions` returns a list of unique transactions
 from all valid and non-equivocating `InclusionList`s for the given `slot` and
@@ -123,7 +130,9 @@ def get_inclusion_list_transactions(
     return list(set(transactions))
 ```
 
-### New `get_inclusion_list_bits`
+### `get_inclusion_list_bits`
+
+*[New in EIP7805]*
 
 ```python
 def get_inclusion_list_bits(
@@ -152,7 +161,9 @@ def get_inclusion_list_bits(
     return InclusionListBits(data=[index in validator_indices for index in committee])
 ```
 
-### New `is_inclusion_list_bits_inclusive`
+### `is_inclusion_list_bits_inclusive`
+
+*[New in EIP7805]*
 
 ```python
 def is_inclusion_list_bits_inclusive(

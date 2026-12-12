@@ -5,11 +5,11 @@
 - [Introduction](#introduction)
 - [Fast Confirmation Rule](#fast-confirmation-rule)
   - [Helpers](#helpers)
-    - [Modified `get_node_for_root`](#modified-get_node_for_root)
+    - [`get_node_for_root`](#get_node_for_root)
   - [LMD-GHOST helpers](#lmd-ghost-helpers)
-    - [Modified `compute_empty_slot_support_discount`](#modified-compute_empty_slot_support_discount)
+    - [`compute_empty_slot_support_discount`](#compute_empty_slot_support_discount)
 - [Safe execution block](#safe-execution-block)
-  - [Modified `get_safe_execution_block_hash`](#modified-get_safe_execution_block_hash)
+  - [`get_safe_execution_block_hash`](#get_safe_execution_block_hash)
 
 <!-- mdformat-toc end -->
 
@@ -22,7 +22,9 @@ accompanying Gloas.
 
 ### Helpers
 
-#### Modified `get_node_for_root`
+#### `get_node_for_root`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_node_for_root(block_root: Root) -> ForkChoiceNode:
@@ -32,7 +34,9 @@ def get_node_for_root(block_root: Root) -> ForkChoiceNode:
 
 ### LMD-GHOST helpers
 
-#### Modified `compute_empty_slot_support_discount`
+#### `compute_empty_slot_support_discount`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This function has been modified to count direct support for the parent
 node, whether it is full or empty, *together* with support for the pending node
@@ -76,7 +80,9 @@ def compute_empty_slot_support_discount(
 
 ## Safe execution block
 
-### Modified `get_safe_execution_block_hash`
+### `get_safe_execution_block_hash`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: In Gloas, only the parent payload of a confirmed beacon block is safe.
 

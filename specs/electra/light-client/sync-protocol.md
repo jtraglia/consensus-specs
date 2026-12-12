@@ -4,16 +4,16 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [Modified `CurrentSyncCommitteeBranch`](#modified-currentsynccommitteebranch)
-  - [Modified `FinalityBranch`](#modified-finalitybranch)
-  - [Modified `NextSyncCommitteeBranch`](#modified-nextsynccommitteebranch)
+  - [`CurrentSyncCommitteeBranch`](#currentsynccommitteebranch)
+  - [`FinalityBranch`](#finalitybranch)
+  - [`NextSyncCommitteeBranch`](#nextsynccommitteebranch)
 - [Constants](#constants)
   - [Frozen constants](#frozen-constants)
-  - [New constants](#new-constants)
+  - [Generalized indices](#generalized-indices)
 - [Helpers](#helpers)
-  - [Modified `finalized_root_gindex_at_slot`](#modified-finalized_root_gindex_at_slot)
-  - [Modified `current_sync_committee_gindex_at_slot`](#modified-current_sync_committee_gindex_at_slot)
-  - [Modified `next_sync_committee_gindex_at_slot`](#modified-next_sync_committee_gindex_at_slot)
+  - [`finalized_root_gindex_at_slot`](#finalized_root_gindex_at_slot)
+  - [`current_sync_committee_gindex_at_slot`](#current_sync_committee_gindex_at_slot)
+  - [`next_sync_committee_gindex_at_slot`](#next_sync_committee_gindex_at_slot)
 
 <!-- mdformat-toc end -->
 
@@ -31,46 +31,54 @@ Additional documents describe the impact of the upgrade on certain roles:
 
 ## Types
 
-### Modified `CurrentSyncCommitteeBranch`
+### `CurrentSyncCommitteeBranch`
+
+*[Modified in Electra]*
 
 ```python
-# [Modified in Electra]
 class CurrentSyncCommitteeBranch(Vector[Bytes32]):
     """
     A Merkle branch proving ``current_sync_committee`` within ``BeaconState``.
     """
 
+    # [Modified in Electra]
     LENGTH = floorlog2(CURRENT_SYNC_COMMITTEE_GINDEX_ELECTRA)
 ```
 
-### Modified `FinalityBranch`
+### `FinalityBranch`
+
+*[Modified in Electra]*
 
 ```python
-# [Modified in Electra]
 class FinalityBranch(Vector[Bytes32]):
     """
     A Merkle branch proving ``finalized_checkpoint.root`` within
     ``BeaconState``.
     """
 
+    # [Modified in Electra]
     LENGTH = floorlog2(FINALIZED_ROOT_GINDEX_ELECTRA)
 ```
 
-### Modified `NextSyncCommitteeBranch`
+### `NextSyncCommitteeBranch`
+
+*[Modified in Electra]*
 
 ```python
-# [Modified in Electra]
 class NextSyncCommitteeBranch(Vector[Bytes32]):
     """
     A Merkle branch proving ``next_sync_committee`` within ``BeaconState``.
     """
 
+    # [Modified in Electra]
     LENGTH = floorlog2(NEXT_SYNC_COMMITTEE_GINDEX_ELECTRA)
 ```
 
 ## Constants
 
 ### Frozen constants
+
+*[Modified in Electra]*
 
 Existing `GeneralizedIndex` constants are frozen at their
 [Altair](../../altair/light-client/sync-protocol.md#constants) values.
@@ -81,7 +89,9 @@ Existing `GeneralizedIndex` constants are frozen at their
 | `CURRENT_SYNC_COMMITTEE_GINDEX` | `get_generalized_index(altair.BeaconState, "current_sync_committee")` (= 54)        |
 | `NEXT_SYNC_COMMITTEE_GINDEX`    | `get_generalized_index(altair.BeaconState, "next_sync_committee")` (= 55)           |
 
-### New constants
+### Generalized indices
+
+*[New in Electra]*
 
 | Name                                    | Value                                                                        |
 | --------------------------------------- | ---------------------------------------------------------------------------- |
@@ -91,7 +101,9 @@ Existing `GeneralizedIndex` constants are frozen at their
 
 ## Helpers
 
-### Modified `finalized_root_gindex_at_slot`
+### `finalized_root_gindex_at_slot`
+
+*[Modified in Electra]*
 
 ```python
 def finalized_root_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
@@ -103,7 +115,9 @@ def finalized_root_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
     return FINALIZED_ROOT_GINDEX
 ```
 
-### Modified `current_sync_committee_gindex_at_slot`
+### `current_sync_committee_gindex_at_slot`
+
+*[Modified in Electra]*
 
 ```python
 def current_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
@@ -115,7 +129,9 @@ def current_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
     return CURRENT_SYNC_COMMITTEE_GINDEX
 ```
 
-### Modified `next_sync_committee_gindex_at_slot`
+### `next_sync_committee_gindex_at_slot`
+
+*[Modified in Electra]*
 
 ```python
 def next_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:

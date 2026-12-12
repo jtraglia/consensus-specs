@@ -4,13 +4,13 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `Blob`](#new-blob)
-  - [New `BlobIndex`](#new-blobindex)
-  - [New `BlobKZGCommitments`](#new-blobkzgcommitments)
-  - [New `KZGCommitment`](#new-kzgcommitment)
-  - [New `KZGProof`](#new-kzgproof)
-  - [New `VersionedHash`](#new-versionedhash)
-  - [New `VersionedHashes`](#new-versionedhashes)
+  - [`Blob`](#blob)
+  - [`BlobIndex`](#blobindex)
+  - [`BlobKZGCommitments`](#blobkzgcommitments)
+  - [`KZGCommitment`](#kzgcommitment)
+  - [`KZGProof`](#kzgproof)
+  - [`VersionedHash`](#versionedhash)
+  - [`VersionedHashes`](#versionedhashes)
 - [Constants](#constants)
   - [Blob](#blob)
 - [Presets](#presets)
@@ -20,30 +20,29 @@
   - [Execution](#execution-1)
   - [Validator cycle](#validator-cycle)
 - [Containers](#containers)
-  - [Modified containers](#modified-containers)
-    - [`BeaconBlockBody`](#beaconblockbody)
-    - [`ExecutionPayload`](#executionpayload)
-    - [`ExecutionPayloadHeader`](#executionpayloadheader)
-    - [`BeaconState`](#beaconstate)
-    - [`NewPayloadRequest`](#newpayloadrequest)
+  - [`BeaconBlockBody`](#beaconblockbody)
+  - [`ExecutionPayload`](#executionpayload)
+  - [`ExecutionPayloadHeader`](#executionpayloadheader)
+  - [`BeaconState`](#beaconstate)
+  - [`NewPayloadRequest`](#newpayloadrequest)
 - [Helpers](#helpers)
   - [Misc](#misc)
     - [`kzg_commitment_to_versioned_hash`](#kzg_commitment_to_versioned_hash)
   - [Beacon state accessors](#beacon-state-accessors)
-    - [Modified `get_attestation_participation_flag_indices`](#modified-get_attestation_participation_flag_indices)
-    - [New `get_validator_activation_churn_limit`](#new-get_validator_activation_churn_limit)
+    - [`get_attestation_participation_flag_indices`](#get_attestation_participation_flag_indices)
+    - [`get_validator_activation_churn_limit`](#get_validator_activation_churn_limit)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Execution engine](#execution-engine)
     - [Engine APIs](#engine-apis)
       - [`is_valid_block_hash`](#is_valid_block_hash)
       - [`is_valid_versioned_hashes`](#is_valid_versioned_hashes)
-      - [Modified `notify_new_payload`](#modified-notify_new_payload)
-      - [Modified `verify_and_notify_new_payload`](#modified-verify_and_notify_new_payload)
+      - [`notify_new_payload`](#notify_new_payload)
+      - [`verify_and_notify_new_payload`](#verify_and_notify_new_payload)
   - [Block processing](#block-processing)
-    - [Modified `process_attestation`](#modified-process_attestation)
+    - [`process_attestation`](#process_attestation)
     - [Execution payload](#execution-payload)
-      - [Modified `process_execution_payload`](#modified-process_execution_payload)
-    - [Modified `process_voluntary_exit`](#modified-process_voluntary_exit)
+      - [`process_execution_payload`](#process_execution_payload)
+    - [`process_voluntary_exit`](#process_voluntary_exit)
   - [Epoch processing](#epoch-processing)
     - [Registry updates](#registry-updates)
 
@@ -65,7 +64,9 @@ Deneb is a consensus-layer upgrade containing a number of features. Including:
 
 ## Types
 
-### New `Blob`
+### `Blob`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class Blob(ByteVector):
@@ -76,7 +77,9 @@ class Blob(ByteVector):
     LENGTH = BYTES_PER_FIELD_ELEMENT * FIELD_ELEMENTS_PER_BLOB
 ```
 
-### New `BlobIndex`
+### `BlobIndex`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class BlobIndex(Uint64):
@@ -85,7 +88,9 @@ class BlobIndex(Uint64):
     """
 ```
 
-### New `BlobKZGCommitments`
+### `BlobKZGCommitments`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class BlobKZGCommitments(List[KZGCommitment]):
@@ -96,7 +101,9 @@ class BlobKZGCommitments(List[KZGCommitment]):
     LIMIT = MAX_BLOB_COMMITMENTS_PER_BLOCK
 ```
 
-### New `KZGCommitment`
+### `KZGCommitment`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class KZGCommitment(Bytes48):
@@ -105,7 +112,9 @@ class KZGCommitment(Bytes48):
     """
 ```
 
-### New `KZGProof`
+### `KZGProof`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class KZGProof(Bytes48):
@@ -115,7 +124,9 @@ class KZGProof(Bytes48):
     """
 ```
 
-### New `VersionedHash`
+### `VersionedHash`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class VersionedHash(Bytes32):
@@ -124,7 +135,9 @@ class VersionedHash(Bytes32):
     """
 ```
 
-### New `VersionedHashes`
+### `VersionedHashes`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class VersionedHashes(List[VersionedHash]):
@@ -139,6 +152,8 @@ class VersionedHashes(List[VersionedHash]):
 
 ### Blob
 
+*[New in Deneb:EIP4844]*
+
 | Name                         | Value            | Description                                     |
 | ---------------------------- | ---------------- | ----------------------------------------------- |
 | `VERSIONED_HASH_VERSION_KZG` | `Bytes1("0x01")` | Version byte of a blob's versioned hash         |
@@ -148,11 +163,15 @@ class VersionedHashes(List[VersionedHash]):
 
 ### Blob
 
+*[New in Deneb:EIP4844]*
+
 | Name                      | Value          |
 | ------------------------- | -------------- |
 | `FIELD_ELEMENTS_PER_BLOB` | `Uint64(4096)` |
 
 ### Execution
+
+*[New in Deneb:EIP4844]*
 
 | Name                             | Value                     |
 | -------------------------------- | ------------------------- |
@@ -161,6 +180,8 @@ class VersionedHashes(List[VersionedHash]):
 ## Configs
 
 ### Execution
+
+*[New in Deneb:EIP4844]*
 
 | Name                  | Value       | Description                                                                           |
 | --------------------- | ----------- | ------------------------------------------------------------------------------------- |
@@ -173,15 +194,17 @@ independently defined by `MAX_BLOBS_PER_BLOCK`.
 
 ### Validator cycle
 
+*[New in Deneb:EIP7514]*
+
 | Name                                   | Value                |
 | -------------------------------------- | -------------------- |
 | `MAX_PER_EPOCH_ACTIVATION_CHURN_LIMIT` | `Uint64(2**3)` (= 8) |
 
 ## Containers
 
-### Modified containers
+### `BeaconBlockBody`
 
-#### `BeaconBlockBody`
+*[Modified in Deneb:EIP4844]*
 
 *Note*: `BeaconBlock` and `SignedBeaconBlock` types are updated indirectly.
 
@@ -203,7 +226,9 @@ class BeaconBlockBody(Container):
     blob_kzg_commitments: BlobKZGCommitments
 ```
 
-#### `ExecutionPayload`
+### `ExecutionPayload`
+
+*[Modified in Deneb:EIP4844]*
 
 ```python
 class ExecutionPayload(Container):
@@ -228,7 +253,9 @@ class ExecutionPayload(Container):
     excess_blob_gas: Uint64
 ```
 
-#### `ExecutionPayloadHeader`
+### `ExecutionPayloadHeader`
+
+*[Modified in Deneb:EIP4844]*
 
 ```python
 class ExecutionPayloadHeader(Container):
@@ -253,7 +280,9 @@ class ExecutionPayloadHeader(Container):
     excess_blob_gas: Uint64
 ```
 
-#### `BeaconState`
+### `BeaconState`
+
+*[Modified in Deneb:EIP4844]*
 
 ```python
 class BeaconState(Container):
@@ -288,7 +317,9 @@ class BeaconState(Container):
     historical_summaries: HistoricalSummaries
 ```
 
-#### `NewPayloadRequest`
+### `NewPayloadRequest`
+
+*[Modified in Deneb:EIP4788:EIP4844]*
 
 ```python
 class NewPayloadRequest(Container):
@@ -305,6 +336,8 @@ class NewPayloadRequest(Container):
 
 #### `kzg_commitment_to_versioned_hash`
 
+*[New in Deneb:EIP4844]*
+
 ```python
 def kzg_commitment_to_versioned_hash(kzg_commitment: KZGCommitment) -> VersionedHash:
     return VersionedHash(VERSIONED_HASH_VERSION_KZG + sha256(kzg_commitment)[1:])
@@ -312,7 +345,9 @@ def kzg_commitment_to_versioned_hash(kzg_commitment: KZGCommitment) -> Versioned
 
 ### Beacon state accessors
 
-#### Modified `get_attestation_participation_flag_indices`
+#### `get_attestation_participation_flag_indices`
+
+*[Modified in Deneb:EIP7045]*
 
 *Note*: The function `get_attestation_participation_flag_indices` is modified to
 set the `TIMELY_TARGET_FLAG_INDEX` flag for any correct target attestation,
@@ -358,7 +393,9 @@ def get_attestation_participation_flag_indices(
     return participation_flag_indices
 ```
 
-#### New `get_validator_activation_churn_limit`
+#### `get_validator_activation_churn_limit`
+
+*[New in Deneb:EIP7514]*
 
 ```python
 def get_validator_activation_churn_limit(state: BeaconState) -> Uint64:
@@ -376,6 +413,8 @@ def get_validator_activation_churn_limit(state: BeaconState) -> Uint64:
 
 ##### `is_valid_block_hash`
 
+*[Modified in Deneb:EIP4788]*
+
 *Note*: The function `is_valid_block_hash` is modified to include the additional
 `parent_beacon_block_root` parameter for EIP-4788.
 
@@ -390,6 +429,8 @@ def is_valid_block_hash(
 
 ##### `is_valid_versioned_hashes`
 
+*[New in Deneb:EIP4844]*
+
 ```python
 def is_valid_versioned_hashes(
     self: ExecutionEngine, new_payload_request: NewPayloadRequest
@@ -400,7 +441,9 @@ def is_valid_versioned_hashes(
     """
 ```
 
-##### Modified `notify_new_payload`
+##### `notify_new_payload`
+
+*[Modified in Deneb:EIP4788:EIP4844]*
 
 *Note*: The function `notify_new_payload` is modified to include the additional
 `parent_beacon_block_root` parameter for EIP-4788.
@@ -414,7 +457,9 @@ def notify_new_payload(
     """
 ```
 
-##### Modified `verify_and_notify_new_payload`
+##### `verify_and_notify_new_payload`
+
+*[Modified in Deneb:EIP4788:EIP4844]*
 
 ```python
 def verify_and_notify_new_payload(
@@ -447,7 +492,9 @@ def verify_and_notify_new_payload(
 
 ### Block processing
 
-#### Modified `process_attestation`
+#### `process_attestation`
+
+*[Modified in Deneb:EIP7045]*
 
 *Note*: The function `process_attestation` is modified to expand valid slots for
 inclusion to those in both `target.epoch` epoch and `target.epoch + 1` epoch for
@@ -500,7 +547,9 @@ def process_attestation(state: BeaconState, attestation: Attestation) -> None:
 
 #### Execution payload
 
-##### Modified `process_execution_payload`
+##### `process_execution_payload`
+
+*[Modified in Deneb:EIP4788:EIP4844]*
 
 *Note*: The function `process_execution_payload` is modified to pass
 `versioned_hashes` into `execution_engine.verify_and_notify_new_payload` and to
@@ -564,7 +613,9 @@ def process_execution_payload(
     )
 ```
 
-#### Modified `process_voluntary_exit`
+#### `process_voluntary_exit`
+
+*[Modified in Deneb:EIP7044]*
 
 *Note*: The function `process_voluntary_exit` is modified to use the fixed fork
 version -- `CAPELLA_FORK_VERSION` -- for EIP-7044.
@@ -595,6 +646,8 @@ def process_voluntary_exit(state: BeaconState, signed_voluntary_exit: SignedVolu
 ### Epoch processing
 
 #### Registry updates
+
+*[Modified in Deneb:EIP7514]*
 
 *Note*: The function `process_registry_updates` is modified to utilize
 `get_validator_activation_churn_limit()` to rate limit the activation queue for

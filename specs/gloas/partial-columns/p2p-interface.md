@@ -6,16 +6,16 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [Modified `CellsBitList`](#modified-cellsbitlist)
+  - [`CellsBitList`](#cellsbitlist)
 - [Containers](#containers)
-  - [Modified `PartialDataColumnSidecar`](#modified-partialdatacolumnsidecar)
-  - [Modified `PartialDataColumnPartsMetadata`](#modified-partialdatacolumnpartsmetadata)
-  - [Modified `PartialDataColumnGroupID`](#modified-partialdatacolumngroupid)
+  - [`PartialDataColumnSidecar`](#partialdatacolumnsidecar)
+  - [`PartialDataColumnPartsMetadata`](#partialdatacolumnpartsmetadata)
+  - [`PartialDataColumnGroupID`](#partialdatacolumngroupid)
 - [Helpers](#helpers)
-  - [New `compute_max_partial_data_column_sidecar_size`](#new-compute_max_partial_data_column_sidecar_size)
+  - [`compute_max_partial_data_column_sidecar_size`](#compute_max_partial_data_column_sidecar_size)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Blob subnets](#blob-subnets)
-    - [Modified `data_column_sidecar_{subnet_id}` (partial messages)](#modified-data_column_sidecar_subnet_id-partial-messages)
+    - [`data_column_sidecar_{subnet_id}` (partial messages)](#data_column_sidecar_subnet_id-partial-messages)
 
 <!-- mdformat-toc end -->
 
@@ -32,10 +32,13 @@ and the [Gloas networking specification](../p2p-interface.md).
 
 ## Types
 
-### Modified `CellsBitList`
+### `CellsBitList`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `BitList` to `ProgressiveBitList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class CellsBitList(ProgressiveBitList):
     """
     A bitfield over the cells of a column, one bit per blob.
@@ -46,7 +49,9 @@ class CellsBitList(ProgressiveBitList):
 
 ## Containers
 
-### Modified `PartialDataColumnSidecar`
+### `PartialDataColumnSidecar`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 class PartialDataColumnSidecar(Container):
@@ -57,7 +62,9 @@ class PartialDataColumnSidecar(Container):
     # Removed `header`
 ```
 
-### Modified `PartialDataColumnPartsMetadata`
+### `PartialDataColumnPartsMetadata`
+
+*[Modified in Gloas:EIP7688]*
 
 ```python
 class PartialDataColumnPartsMetadata(Container):
@@ -67,7 +74,9 @@ class PartialDataColumnPartsMetadata(Container):
     requests: CellsBitList
 ```
 
-### Modified `PartialDataColumnGroupID`
+### `PartialDataColumnGroupID`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 class PartialDataColumnGroupID(Container):
@@ -78,7 +87,9 @@ class PartialDataColumnGroupID(Container):
 
 ## Helpers
 
-### New `compute_max_partial_data_column_sidecar_size`
+### `compute_max_partial_data_column_sidecar_size`
+
+*[New in Gloas:EIP7688]*
 
 ```python
 def compute_max_partial_data_column_sidecar_size() -> Uint64:
@@ -104,7 +115,9 @@ def compute_max_partial_data_column_sidecar_size() -> Uint64:
 
 ### Blob subnets
 
-#### Modified `data_column_sidecar_{subnet_id}` (partial messages)
+#### `data_column_sidecar_{subnet_id}` (partial messages)
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: The Partial Message Group ID is the SSZ encoded
 `PartialDataColumnGroupID` prefixed with the version byte `0x01`.

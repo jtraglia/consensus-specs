@@ -18,6 +18,8 @@ protocols uses the original format.
 
 ## Upgrading light client data
 
+*[New in Capella]*
+
 A Capella `LightClientStore` can still process earlier light client data. In
 order to do so, that pre-Capella data needs to be locally upgraded to Capella
 before processing.
@@ -78,6 +80,8 @@ def upgrade_lc_optimistic_update_to_capella(
 ```
 
 ## Upgrading the store
+
+*[New in Capella]*
 
 Existing `LightClientStore` objects based on Altair MUST be upgraded to Capella
 before Capella based light client data can be processed. The `LightClientStore`

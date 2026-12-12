@@ -5,7 +5,7 @@
 - [Introduction](#introduction)
 - [Configs](#configs)
 - [Helpers](#helpers)
-  - [New `initialize_proposer_lookahead`](#new-initialize_proposer_lookahead)
+  - [`initialize_proposer_lookahead`](#initialize_proposer_lookahead)
 - [Fork to Fulu](#fork-to-fulu)
   - [Fork trigger](#fork-trigger)
   - [Upgrading the state](#upgrading-the-state)
@@ -18,6 +18,8 @@ This document describes the process of the Fulu upgrade.
 
 ## Configs
 
+*[New in Fulu]*
+
 Warning: this configuration is not definitive.
 
 | Name                | Value                                              |
@@ -27,7 +29,9 @@ Warning: this configuration is not definitive.
 
 ## Helpers
 
-### New `initialize_proposer_lookahead`
+### `initialize_proposer_lookahead`
+
+*[New in Fulu:EIP7917]*
 
 ```python
 def initialize_proposer_lookahead(
@@ -54,6 +58,8 @@ The fork is triggered at epoch `FULU_FORK_EPOCH`.
 transition the genesis state to this fork.
 
 ### Upgrading the state
+
+*[New in Fulu:EIP7917]*
 
 If `state.slot % SLOTS_PER_EPOCH == 0` and
 `compute_epoch_at_slot(state.slot) == FULU_FORK_EPOCH`, an irregular state

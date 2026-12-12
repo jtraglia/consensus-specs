@@ -4,7 +4,7 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `block_to_light_client_header`](#modified-block_to_light_client_header)
+  - [`block_to_light_client_header`](#block_to_light_client_header)
 
 <!-- mdformat-toc end -->
 
@@ -15,7 +15,9 @@ the Gloas upgrade.
 
 ## Helpers
 
-### Modified `block_to_light_client_header`
+### `block_to_light_client_header`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: A pre-Gloas block is turned into a header by the function of its own
 fork, and the result is brought forward with `upgrade_lc_header_to_gloas`. The

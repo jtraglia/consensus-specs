@@ -6,27 +6,27 @@
 - [Presets](#presets)
 - [Configs](#configs)
 - [Types](#types)
-  - [New `DataColumnIndices`](#new-datacolumnindices)
-  - [New `DataColumnsByRootIdentifiers`](#new-datacolumnsbyrootidentifiers)
-  - [New `DataColumnSidecars`](#new-datacolumnsidecars)
+  - [`DataColumnIndices`](#datacolumnindices)
+  - [`DataColumnsByRootIdentifiers`](#datacolumnsbyrootidentifiers)
+  - [`DataColumnSidecars`](#datacolumnsidecars)
 - [Containers](#containers)
-  - [New `DataColumnsByRootIdentifier`](#new-datacolumnsbyrootidentifier)
+  - [`DataColumnsByRootIdentifier`](#datacolumnsbyrootidentifier)
 - [Helpers](#helpers)
-  - [Modified `Seen`](#modified-seen)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
-  - [New `compute_max_request_data_column_sidecars`](#new-compute_max_request_data_column_sidecars)
-  - [New `verify_data_column_sidecar`](#new-verify_data_column_sidecar)
-  - [New `verify_data_column_sidecar_kzg_proofs`](#new-verify_data_column_sidecar_kzg_proofs)
-  - [New `verify_data_column_sidecar_inclusion_proof`](#new-verify_data_column_sidecar_inclusion_proof)
-  - [New `compute_subnet_for_data_column_sidecar`](#new-compute_subnet_for_data_column_sidecar)
+  - [`Seen`](#seen)
+  - [`compute_fork_version`](#compute_fork_version)
+  - [`compute_max_request_data_column_sidecars`](#compute_max_request_data_column_sidecars)
+  - [`verify_data_column_sidecar`](#verify_data_column_sidecar)
+  - [`verify_data_column_sidecar_kzg_proofs`](#verify_data_column_sidecar_kzg_proofs)
+  - [`verify_data_column_sidecar_inclusion_proof`](#verify_data_column_sidecar_inclusion_proof)
+  - [`compute_subnet_for_data_column_sidecar`](#compute_subnet_for_data_column_sidecar)
 - [MetaData](#metadata)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [Modified `beacon_block`](#modified-beacon_block)
+      - [`beacon_block`](#beacon_block)
     - [Blob subnets](#blob-subnets)
       - [Deprecated `blob_sidecar_{subnet_id}`](#deprecated-blob_sidecar_subnet_id)
-      - [New `data_column_sidecar_{subnet_id}`](#new-data_column_sidecar_subnet_id)
+      - [`data_column_sidecar_{subnet_id}`](#data_column_sidecar_subnet_id)
       - [Distributed blob publishing using blobs retrieved from local execution-layer client](#distributed-blob-publishing-using-blobs-retrieved-from-local-execution-layer-client)
 - [The Req/Resp domain](#the-reqresp-domain)
   - [Messages](#messages)
@@ -56,6 +56,8 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Presets
 
+*[New in Fulu:EIP7594]*
+
 | Name                                    | Value                                                                                     | Description                                                       |
 | --------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `KZG_COMMITMENTS_INCLUSION_PROOF_DEPTH` | `Uint64(floorlog2(get_generalized_index(BeaconBlockBody, "blob_kzg_commitments")))` (= 4) | <!-- predefined --> Merkle proof depth for `blob_kzg_commitments` |
@@ -71,7 +73,9 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Types
 
-### New `DataColumnIndices`
+### `DataColumnIndices`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class DataColumnIndices(List[ColumnIndex]):
@@ -82,7 +86,9 @@ class DataColumnIndices(List[ColumnIndex]):
     LIMIT = NUMBER_OF_COLUMNS
 ```
 
-### New `DataColumnsByRootIdentifiers`
+### `DataColumnsByRootIdentifiers`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class DataColumnsByRootIdentifiers(List[DataColumnsByRootIdentifier]):
@@ -94,7 +100,9 @@ class DataColumnsByRootIdentifiers(List[DataColumnsByRootIdentifier]):
     LIMIT = MAX_REQUEST_BLOCKS_DENEB
 ```
 
-### New `DataColumnSidecars`
+### `DataColumnSidecars`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class DataColumnSidecars(List[DataColumnSidecar]):
@@ -108,7 +116,9 @@ class DataColumnSidecars(List[DataColumnSidecar]):
 
 ## Containers
 
-### New `DataColumnsByRootIdentifier`
+### `DataColumnsByRootIdentifier`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class DataColumnsByRootIdentifier(Container):
@@ -118,7 +128,9 @@ class DataColumnsByRootIdentifier(Container):
 
 ## Helpers
 
-### Modified `Seen`
+### `Seen`
+
+*[Modified in Fulu:EIP7594]*
 
 ```python
 @dataclass
@@ -142,7 +154,9 @@ class Seen:
     partial_data_column_headers: dict[Root, PartialDataColumnHeader]
 ```
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in Fulu]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -164,7 +178,9 @@ def compute_fork_version(epoch: Epoch) -> Version:
     return GENESIS_FORK_VERSION
 ```
 
-### New `compute_max_request_data_column_sidecars`
+### `compute_max_request_data_column_sidecars`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def compute_max_request_data_column_sidecars() -> Uint64:
@@ -174,7 +190,9 @@ def compute_max_request_data_column_sidecars() -> Uint64:
     return MAX_REQUEST_BLOCKS_DENEB * NUMBER_OF_COLUMNS
 ```
 
-### New `verify_data_column_sidecar`
+### `verify_data_column_sidecar`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def verify_data_column_sidecar(sidecar: DataColumnSidecar) -> bool:
@@ -205,7 +223,9 @@ def verify_data_column_sidecar(sidecar: DataColumnSidecar) -> bool:
     return True
 ```
 
-### New `verify_data_column_sidecar_kzg_proofs`
+### `verify_data_column_sidecar_kzg_proofs`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def verify_data_column_sidecar_kzg_proofs(sidecar: DataColumnSidecar) -> bool:
@@ -246,7 +266,9 @@ def verify_cell_kzg_proof_batch(
     """
 ```
 
-### New `verify_data_column_sidecar_inclusion_proof`
+### `verify_data_column_sidecar_inclusion_proof`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def verify_data_column_sidecar_inclusion_proof(sidecar: DataColumnSidecar) -> bool:
@@ -262,7 +284,9 @@ def verify_data_column_sidecar_inclusion_proof(sidecar: DataColumnSidecar) -> bo
     )
 ```
 
-### New `compute_subnet_for_data_column_sidecar`
+### `compute_subnet_for_data_column_sidecar`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def compute_subnet_for_data_column_sidecar(column_index: ColumnIndex) -> SubnetID:
@@ -298,7 +322,9 @@ Some gossip meshes are upgraded in Fulu to support upgraded types.
 
 #### Global topics
 
-##### Modified `beacon_block`
+##### `beacon_block`
+
+*[Modified in Fulu:EIP7892]*
 
 *Note*: This function is modified per EIP-7892. The block's KZG commitment count
 is bounded by
@@ -408,7 +434,9 @@ def validate_beacon_block_gossip(
 
 `blob_sidecar_{subnet_id}` is deprecated.
 
-##### New `data_column_sidecar_{subnet_id}`
+##### `data_column_sidecar_{subnet_id}`
+
+*[New in Fulu:EIP7594]*
 
 The `data_column_sidecar_{subnet_id}` topics, where each column index maps to
 some `subnet_id`, are used to propagate new data column sidecars to nodes on the

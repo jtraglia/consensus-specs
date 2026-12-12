@@ -64,6 +64,8 @@ Additional documents describe how the light client sync protocol can be used:
 
 ### `CurrentSyncCommitteeBranch`
 
+*[New in Altair]*
+
 ```python
 class CurrentSyncCommitteeBranch(Vector[Bytes32]):
     """
@@ -74,6 +76,8 @@ class CurrentSyncCommitteeBranch(Vector[Bytes32]):
 ```
 
 ### `FinalityBranch`
+
+*[New in Altair]*
 
 ```python
 class FinalityBranch(Vector[Bytes32]):
@@ -87,6 +91,8 @@ class FinalityBranch(Vector[Bytes32]):
 
 ### `NextSyncCommitteeBranch`
 
+*[New in Altair]*
+
 ```python
 class NextSyncCommitteeBranch(Vector[Bytes32]):
     """
@@ -98,6 +104,8 @@ class NextSyncCommitteeBranch(Vector[Bytes32]):
 
 ## Constants
 
+*[New in Altair]*
+
 | Name                            | Value                                                                        |
 | ------------------------------- | ---------------------------------------------------------------------------- |
 | `FINALIZED_ROOT_GINDEX`         | `get_generalized_index(BeaconState, "finalized_checkpoint", "root")` (= 105) |
@@ -108,6 +116,8 @@ class NextSyncCommitteeBranch(Vector[Bytes32]):
 
 ### Misc
 
+*[New in Altair]*
+
 | Name                              | Value                                                      |
 | --------------------------------- | ---------------------------------------------------------- |
 | `MIN_SYNC_COMMITTEE_PARTICIPANTS` | `Uint64(1)`                                                |
@@ -116,6 +126,8 @@ class NextSyncCommitteeBranch(Vector[Bytes32]):
 ## Containers
 
 ### `LightClientHeader`
+
+*[New in Altair]*
 
 ```python
 class LightClientHeader(Container):
@@ -128,6 +140,8 @@ them by extending
 
 ### `LightClientBootstrap`
 
+*[New in Altair]*
+
 ```python
 class LightClientBootstrap(Container):
     # Header matching the requested beacon block root
@@ -138,6 +152,8 @@ class LightClientBootstrap(Container):
 ```
 
 ### `LightClientUpdate`
+
+*[New in Altair]*
 
 ```python
 class LightClientUpdate(Container):
@@ -157,6 +173,8 @@ class LightClientUpdate(Container):
 
 ### `LightClientFinalityUpdate`
 
+*[New in Altair]*
+
 ```python
 class LightClientFinalityUpdate(Container):
     # Header attested to by the sync committee
@@ -172,6 +190,8 @@ class LightClientFinalityUpdate(Container):
 
 ### `LightClientOptimisticUpdate`
 
+*[New in Altair]*
+
 ```python
 class LightClientOptimisticUpdate(Container):
     # Header attested to by the sync committee
@@ -183,6 +203,8 @@ class LightClientOptimisticUpdate(Container):
 ```
 
 ### `LightClientStore`
+
+*[New in Altair]*
 
 ```python
 @dataclass
@@ -205,12 +227,16 @@ class LightClientStore:
 
 ### `finalized_root_gindex_at_slot`
 
+*[New in Altair]*
+
 ```python
 def finalized_root_gindex_at_slot(_slot: Slot) -> GeneralizedIndex:
     return FINALIZED_ROOT_GINDEX
 ```
 
 ### `current_sync_committee_gindex_at_slot`
+
+*[New in Altair]*
 
 ```python
 def current_sync_committee_gindex_at_slot(_slot: Slot) -> GeneralizedIndex:
@@ -219,12 +245,16 @@ def current_sync_committee_gindex_at_slot(_slot: Slot) -> GeneralizedIndex:
 
 ### `next_sync_committee_gindex_at_slot`
 
+*[New in Altair]*
+
 ```python
 def next_sync_committee_gindex_at_slot(_slot: Slot) -> GeneralizedIndex:
     return NEXT_SYNC_COMMITTEE_GINDEX
 ```
 
 ### `is_valid_light_client_header`
+
+*[New in Altair]*
 
 ```python
 def is_valid_light_client_header(_header: LightClientHeader) -> bool:
@@ -233,6 +263,8 @@ def is_valid_light_client_header(_header: LightClientHeader) -> bool:
 
 ### `is_sync_committee_update`
 
+*[New in Altair]*
+
 ```python
 def is_sync_committee_update(update: LightClientUpdate) -> bool:
     return update.next_sync_committee_branch != NextSyncCommitteeBranch()
@@ -240,12 +272,16 @@ def is_sync_committee_update(update: LightClientUpdate) -> bool:
 
 ### `is_finality_update`
 
+*[New in Altair]*
+
 ```python
 def is_finality_update(update: LightClientUpdate) -> bool:
     return update.finality_branch != FinalityBranch()
 ```
 
 ### `is_better_update`
+
+*[New in Altair]*
 
 ```python
 def is_better_update(new_update: LightClientUpdate, old_update: LightClientUpdate) -> bool:
@@ -303,12 +339,16 @@ def is_better_update(new_update: LightClientUpdate, old_update: LightClientUpdat
 
 ### `is_next_sync_committee_known`
 
+*[New in Altair]*
+
 ```python
 def is_next_sync_committee_known(store: LightClientStore) -> bool:
     return store.next_sync_committee != SyncCommittee.empty()
 ```
 
 ### `get_safety_threshold`
+
+*[New in Altair]*
 
 ```python
 def get_safety_threshold(store: LightClientStore) -> Uint64:
@@ -323,12 +363,16 @@ def get_safety_threshold(store: LightClientStore) -> Uint64:
 
 ### `get_subtree_index`
 
+*[New in Altair]*
+
 ```python
 def get_subtree_index(generalized_index: GeneralizedIndex) -> Uint64:
     return Uint64(generalized_index % 2 ** (floorlog2(generalized_index)))
 ```
 
 ### `is_valid_normalized_merkle_branch`
+
+*[New in Altair]*
 
 ```python
 def is_valid_normalized_merkle_branch(
@@ -345,6 +389,8 @@ def is_valid_normalized_merkle_branch(
 
 ### `compute_sync_committee_period_at_slot`
 
+*[New in Altair]*
+
 ```python
 def compute_sync_committee_period_at_slot(slot: Slot) -> Uint64:
     return compute_sync_committee_period(compute_epoch_at_slot(slot))
@@ -358,6 +404,8 @@ with a received `LightClientBootstrap` derived from a given
 `trusted_block_root`.
 
 ### `initialize_light_client_store`
+
+*[New in Altair]*
 
 ```python
 def initialize_light_client_store(
@@ -401,6 +449,8 @@ def initialize_light_client_store(
   dependent heuristics if light client sync appears stuck.
 
 ### `validate_light_client_update`
+
+*[New in Altair]*
 
 ```python
 def validate_light_client_update(
@@ -489,6 +539,8 @@ def validate_light_client_update(
 
 ### `apply_light_client_update`
 
+*[New in Altair]*
+
 ```python
 def apply_light_client_update(store: LightClientStore, update: LightClientUpdate) -> None:
     store_period = compute_sync_committee_period_at_slot(store.finalized_header.beacon.slot)
@@ -511,6 +563,8 @@ def apply_light_client_update(store: LightClientStore, update: LightClientUpdate
 
 ### `process_light_client_store_force_update`
 
+*[New in Altair]*
+
 ```python
 def process_light_client_store_force_update(store: LightClientStore, current_slot: Slot) -> None:
     if (
@@ -531,6 +585,8 @@ def process_light_client_store_force_update(store: LightClientStore, current_slo
 ```
 
 ### `process_light_client_update`
+
+*[New in Altair]*
 
 ```python
 def process_light_client_update(
@@ -581,6 +637,8 @@ def process_light_client_update(
 
 ### `process_light_client_finality_update`
 
+*[New in Altair]*
+
 ```python
 def process_light_client_finality_update(
     store: LightClientStore,
@@ -601,6 +659,8 @@ def process_light_client_finality_update(
 ```
 
 ### `process_light_client_optimistic_update`
+
+*[New in Altair]*
 
 ```python
 def process_light_client_optimistic_update(

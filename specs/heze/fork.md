@@ -18,6 +18,8 @@ This document describes the process of the Heze upgrade.
 
 ## Configs
 
+*[New in Heze]*
+
 Warning: this configuration is not definitive.
 
 | Name                | Value                                 |
@@ -32,6 +34,8 @@ Warning: this configuration is not definitive.
 The fork is triggered at epoch `HEZE_FORK_EPOCH`.
 
 ### Upgrading the state
+
+*[New in Heze:EIP8015:EIP8483]*
 
 If `state.slot % SLOTS_PER_EPOCH == 0` and
 `compute_epoch_at_slot(state.slot) == HEZE_FORK_EPOCH`, an irregular state

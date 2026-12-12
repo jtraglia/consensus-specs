@@ -18,6 +18,8 @@ This document describes the process of the EIP-7805 upgrade.
 
 ## Configs
 
+*[New in EIP7805]*
+
 Warning: this configuration is not definitive.
 
 | Name                   | Value                                 |
@@ -32,6 +34,8 @@ Warning: this configuration is not definitive.
 The fork is triggered at epoch `EIP7805_FORK_EPOCH`.
 
 ### Upgrading the state
+
+*[New in EIP7805]*
 
 If `state.slot % SLOTS_PER_EPOCH == 0` and
 `compute_epoch_at_slot(state.slot) == EIP7805_FORK_EPOCH`, an irregular state

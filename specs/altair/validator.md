@@ -76,6 +76,8 @@ and use as a reference throughout.
 
 ### `SyncSubcommitteeBits`
 
+*[New in Altair]*
+
 ```python
 class SyncSubcommitteeBits(BitVector):
     """
@@ -90,6 +92,8 @@ class SyncSubcommitteeBits(BitVector):
 
 ### Misc
 
+*[New in Altair]*
+
 | Name                                       | Value                 |
 | ------------------------------------------ | --------------------- |
 | `TARGET_AGGREGATORS_PER_SYNC_SUBCOMMITTEE` | `Uint64(2**4)` (= 16) |
@@ -98,6 +102,8 @@ class SyncSubcommitteeBits(BitVector):
 ## Configs
 
 ### Time parameters
+
+*[New in Altair]*
 
 | Name                   | Value          | Duration                   |
 | ---------------------- | -------------- | -------------------------- |
@@ -108,6 +114,8 @@ class SyncSubcommitteeBits(BitVector):
 
 ### `SyncCommitteeMessage`
 
+*[New in Altair]*
+
 ```python
 class SyncCommitteeMessage(Container):
     slot: Slot
@@ -117,6 +125,8 @@ class SyncCommitteeMessage(Container):
 ```
 
 ### `SyncCommitteeContribution`
+
+*[New in Altair]*
 
 ```python
 class SyncCommitteeContribution(Container):
@@ -129,6 +139,8 @@ class SyncCommitteeContribution(Container):
 
 ### `ContributionAndProof`
 
+*[New in Altair]*
+
 ```python
 class ContributionAndProof(Container):
     aggregator_index: ValidatorIndex
@@ -138,6 +150,8 @@ class ContributionAndProof(Container):
 
 ### `SignedContributionAndProof`
 
+*[New in Altair]*
+
 ```python
 class SignedContributionAndProof(Container):
     message: ContributionAndProof
@@ -145,6 +159,8 @@ class SignedContributionAndProof(Container):
 ```
 
 ### `SyncAggregatorSelectionData`
+
+*[New in Altair]*
 
 ```python
 class SyncAggregatorSelectionData(Container):
@@ -158,6 +174,8 @@ A validator determines beacon committee assignments and beacon block proposal
 duties as defined in the Phase 0 document.
 
 ### Sync Committee
+
+*[New in Altair]*
 
 To determine sync committee assignments, a validator can run the following
 function: `is_assigned_to_sync_committee(state, epoch, validator_index)` where
@@ -260,6 +278,8 @@ signatures:
 
 ##### Sync committee
 
+*[New in Altair]*
+
 The proposer receives a number of `SyncCommitteeContribution`s (wrapped in
 `SignedContributionAndProof`s on the wire) from validators in the sync committee
 who are selected to partially aggregate signatures from independent
@@ -343,6 +363,8 @@ gossiped to proposers. This process occurs each slot.
 
 ##### Prepare sync committee message
 
+*[New in Altair]*
+
 If a validator is in the current sync committee (i.e.
 `is_assigned_to_sync_committee()` above returns `True`), then for every `slot`
 in the current sync committee period, the validator should prepare a
@@ -384,6 +406,8 @@ def get_sync_committee_message(
 ```
 
 ##### Broadcast sync committee message
+
+*[New in Altair]*
 
 The validator broadcasts the assembled signature to the assigned subnet, the
 `sync_committee_{subnet_id}` pubsub topic.
@@ -434,6 +458,8 @@ aggregate the `SyncCommitteeMessage`s into a `SyncCommitteeContribution` which
 is broadcast on a global channel for inclusion into the next block.
 
 ##### Aggregation selection
+
+*[New in Altair]*
 
 A validator is selected to aggregate based on the value returned by
 `is_sync_committee_aggregator()` where `signature` is the BLS signature returned
@@ -529,6 +555,8 @@ who had a bit set in the `aggregation_bits` bitfield, with repeated signatures
 if one validator maps to multiple indices within the subcommittee.
 
 ##### Broadcast sync committee contribution
+
+*[New in Altair]*
 
 If the validator is selected to aggregate (`is_sync_committee_aggregator()`),
 then they broadcast their best aggregate as a `SignedContributionAndProof` to

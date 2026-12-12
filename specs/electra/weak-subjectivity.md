@@ -5,8 +5,8 @@
 - [Introduction](#introduction)
 - [Weak Subjectivity Period](#weak-subjectivity-period)
   - [Calculating the Weak Subjectivity Period](#calculating-the-weak-subjectivity-period)
-    - [Modified `compute_weak_subjectivity_period`](#modified-compute_weak_subjectivity_period)
-    - [Modified `is_within_weak_subjectivity_period`](#modified-is_within_weak_subjectivity_period)
+    - [`compute_weak_subjectivity_period`](#compute_weak_subjectivity_period)
+    - [`is_within_weak_subjectivity_period`](#is_within_weak_subjectivity_period)
 
 <!-- mdformat-toc end -->
 
@@ -26,7 +26,9 @@ and allows validators to consolidate.
 
 ### Calculating the Weak Subjectivity Period
 
-#### Modified `compute_weak_subjectivity_period`
+#### `compute_weak_subjectivity_period`
+
+*[Modified in Electra:EIP7251]*
 
 ```python
 def compute_weak_subjectivity_period(state: BeaconState) -> Epoch:
@@ -55,7 +57,9 @@ A brief reference for what these values look like in practice
 |           10 |                 16,777,216 |                     3,532 |
 |           10 |                 33,554,432 |                     3,532 |
 
-#### Modified `is_within_weak_subjectivity_period`
+#### `is_within_weak_subjectivity_period`
+
+*[Modified in Electra]*
 
 ```python
 def is_within_weak_subjectivity_period(

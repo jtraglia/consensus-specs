@@ -5,14 +5,13 @@
 - [Introduction](#introduction)
 - [Prerequisites](#prerequisites)
 - [Helpers](#helpers)
-  - [Modified `GetPayloadResponse`](#modified-getpayloadresponse)
+  - [`GetPayloadResponse`](#getpayloadresponse)
 - [Containers](#containers)
-  - [Modified containers](#modified-containers)
-    - [`AggregateAndProof`](#aggregateandproof)
-    - [`SignedAggregateAndProof`](#signedaggregateandproof)
+  - [`AggregateAndProof`](#aggregateandproof)
+  - [`SignedAggregateAndProof`](#signedaggregateandproof)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
-    - [Modified `get_payload`](#modified-get_payload)
+    - [`get_payload`](#get_payload)
 - [Block and sidecar proposal](#block-and-sidecar-proposal)
   - [Constructing the `BeaconBlockBody`](#constructing-the-beaconblockbody)
     - [Attester slashings](#attester-slashings)
@@ -48,7 +47,9 @@ specifications before continuing and use them as a reference throughout.
 
 ## Helpers
 
-### Modified `GetPayloadResponse`
+### `GetPayloadResponse`
+
+*[Modified in Electra]*
 
 ```python
 @dataclass
@@ -62,9 +63,9 @@ class GetPayloadResponse:
 
 ## Containers
 
-### Modified containers
+### `AggregateAndProof`
 
-#### `AggregateAndProof`
+*[Modified in Electra:EIP7549]*
 
 ```python
 class AggregateAndProof(Container):
@@ -74,7 +75,9 @@ class AggregateAndProof(Container):
     selection_proof: BLSSignature
 ```
 
-#### `SignedAggregateAndProof`
+### `SignedAggregateAndProof`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
 class SignedAggregateAndProof(Container):
@@ -87,7 +90,9 @@ class SignedAggregateAndProof(Container):
 
 ### `ExecutionEngine`
 
-#### Modified `get_payload`
+#### `get_payload`
+
+*[Modified in Electra]*
 
 *Note*: The `get_payload` function returns the updated `GetPayloadResponse`
 object.
@@ -108,6 +113,8 @@ def get_payload(self: ExecutionEngine, payload_id: PayloadId) -> GetPayloadRespo
 Changed the max attester slashings size to `MAX_ATTESTER_SLASHINGS_ELECTRA`.
 
 #### Attestations
+
+*[New in Electra:EIP7549]*
 
 Changed the max attestations size to `MAX_ATTESTATIONS_ELECTRA`.
 

@@ -10,10 +10,10 @@
   - [`CellKZGProofs`](#cellkzgproofs)
 - [Helpers](#helpers)
   - [`BlobsBundle`](#blobsbundle)
-  - [Modified `GetPayloadResponse`](#modified-getpayloadresponse)
+  - [`GetPayloadResponse`](#getpayloadresponse)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
-    - [Modified `get_payload`](#modified-get_payload)
+    - [`get_payload`](#get_payload)
 - [Beacon chain responsibilities](#beacon-chain-responsibilities)
   - [Validator custody](#validator-custody)
   - [Block and sidecar proposal](#block-and-sidecar-proposal)
@@ -47,6 +47,8 @@ document and used throughout.
 
 ### Custody setting
 
+*[New in Fulu:EIP7594]*
+
 | Name                                   | Value              | Description                                                                                                |
 | -------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------- |
 | `VALIDATOR_CUSTODY_REQUIREMENT`        | `Uint64(8)`        | Minimum number of custody groups an honest node with validators attached custodies and serves samples from |
@@ -55,6 +57,8 @@ document and used throughout.
 ## Types
 
 ### `CellKZGProofs`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class CellKZGProofs(List[KZGProof]):
@@ -83,7 +87,7 @@ class BlobsBundle:
     blobs: Blobs
 ```
 
-### Modified `GetPayloadResponse`
+### `GetPayloadResponse`
 
 *[Modified in Fulu:EIP7594]*
 
@@ -104,7 +108,9 @@ class GetPayloadResponse:
 
 ### `ExecutionEngine`
 
-#### Modified `get_payload`
+#### `get_payload`
+
+*[Modified in Fulu:EIP7594]*
 
 *Note*: The `get_payload` function returns the updated `GetPayloadResponse`
 object.
@@ -196,6 +202,8 @@ fields for the necessary context.
 
 ##### `get_data_column_sidecars`
 
+*[New in Fulu:EIP7594]*
+
 The sidecars associated with a block can be created by calling
 [`engine_getPayloadV5`](https://github.com/ethereum/execution-apis/blob/main/src/engine/osaka.md#engine_getpayloadv5),
 then constructing the list of cells and proofs for each blob (as defined in the
@@ -269,6 +277,8 @@ def get_data_column_sidecars(
 
 ##### `get_data_column_sidecars_from_block`
 
+*[New in Fulu:EIP7594]*
+
 ```python
 def get_data_column_sidecars_from_block(
     signed_block: SignedBeaconBlock,
@@ -295,6 +305,8 @@ def get_data_column_sidecars_from_block(
 ```
 
 ##### `get_data_column_sidecars_from_column_sidecar`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def get_data_column_sidecars_from_column_sidecar(

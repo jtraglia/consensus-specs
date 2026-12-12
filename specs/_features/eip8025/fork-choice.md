@@ -9,11 +9,11 @@
 - [Table of contents](#table-of-contents)
 - [Introduction](#introduction)
 - [Data structures](#data-structures)
-  - [Modified `Store`](#modified-store)
+  - [`Store`](#store)
 - [Store initialization](#store-initialization)
-  - [Modified `get_forkchoice_store`](#modified-get_forkchoice_store)
+  - [`get_forkchoice_store`](#get_forkchoice_store)
 - [Handlers](#handlers)
-  - [New `on_execution_proof`](#new-on_execution_proof)
+  - [`on_execution_proof`](#on_execution_proof)
 
 <!-- mdformat-toc end -->
 
@@ -26,7 +26,9 @@ This document extends the fork-choice `Store` to retain verified
 
 ## Data structures
 
-### Modified `Store`
+### `Store`
+
+*[Modified in EIP8025]*
 
 ```python
 @dataclass
@@ -54,7 +56,9 @@ class Store:
 
 ## Store initialization
 
-### Modified `get_forkchoice_store`
+### `get_forkchoice_store`
+
+*[Modified in EIP8025]*
 
 ```python
 def get_forkchoice_store(anchor_state: BeaconState, anchor_block: BeaconBlock) -> Store:
@@ -89,7 +93,9 @@ def get_forkchoice_store(anchor_state: BeaconState, anchor_block: BeaconBlock) -
 
 ## Handlers
 
-### New `on_execution_proof`
+### `on_execution_proof`
+
+*[New in EIP8025]*
 
 The handler `on_execution_proof` is called when the node receives a
 `SignedExecutionProofEnvelope` for downstream processing. It verifies and stores

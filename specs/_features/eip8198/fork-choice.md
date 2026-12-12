@@ -6,7 +6,7 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `get_slot_component_duration_ms`](#modified-get_slot_component_duration_ms)
+  - [`get_slot_component_duration_ms`](#get_slot_component_duration_ms)
 
 <!-- mdformat-toc end -->
 
@@ -22,7 +22,9 @@ duration or duty timing MUST define their own deadline rules.
 
 ## Helpers
 
-### Modified `get_slot_component_duration_ms`
+### `get_slot_component_duration_ms`
+
+*[Modified in EIP8198]*
 
 ```python
 def get_slot_component_duration_ms(basis_points: Uint64) -> Uint64:

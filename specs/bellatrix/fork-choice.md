@@ -4,7 +4,7 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `PayloadId`](#new-payloadid)
+  - [`PayloadId`](#payloadid)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
     - [`notify_forkchoice_updated`](#notify_forkchoice_updated)
@@ -33,7 +33,9 @@ first PoS block.
 
 ## Types
 
-### New `PayloadId`
+### `PayloadId`
+
+*[New in Bellatrix]*
 
 ```python
 class PayloadId(Bytes8):
@@ -53,6 +55,8 @@ The body of this function is implementation dependent. The Engine API may be
 used to implement it with an external execution engine.
 
 #### `notify_forkchoice_updated`
+
+*[New in Bellatrix]*
 
 This function performs three actions *atomically*:
 
@@ -97,12 +101,14 @@ MUST be set to the hash of a terminal PoW block in this case.
 ##### `safe_block_hash`
 
 The `safe_block_hash` parameter MUST be set to return value of
-[`get_safe_execution_block_hash(fcr_store)`](./fast-confirmation.md#new-get_safe_execution_block_hash)
+[`get_safe_execution_block_hash(fcr_store)`](./fast-confirmation.md#get_safe_execution_block_hash)
 function.
 
 ## Helpers
 
 ### `PayloadAttributes`
+
+*[New in Bellatrix]*
 
 Used to signal to initiate the payload build process via
 `notify_forkchoice_updated`.
@@ -117,6 +123,8 @@ class PayloadAttributes:
 
 ### `PowBlock`
 
+*[New in Bellatrix]*
+
 ```python
 class PowBlock(Container):
     block_hash: Hash32
@@ -126,6 +134,8 @@ class PowBlock(Container):
 
 ### `get_pow_block`
 
+*[New in Bellatrix]*
+
 Let `get_pow_block(block_hash: Hash32) -> PowBlock | None` be the function that
 given the hash of the PoW block returns its data. It may result in `None` if the
 requested block is not yet available.
@@ -134,6 +144,8 @@ requested block is not yet available.
 information from an execution client.
 
 ### `is_valid_terminal_pow_block`
+
+*[New in Bellatrix]*
 
 Used by fork-choice handler, `on_block`.
 
@@ -145,6 +157,8 @@ def is_valid_terminal_pow_block(block: PowBlock, parent: PowBlock) -> bool:
 ```
 
 ### `validate_merge_block`
+
+*[New in Bellatrix]*
 
 ```python
 def validate_merge_block(block: BeaconBlock) -> None:
@@ -174,6 +188,8 @@ def validate_merge_block(block: BeaconBlock) -> None:
 ## Handlers
 
 ### `on_block`
+
+*[Modified in Bellatrix]*
 
 *Note*: The only modification is the addition of the verification of transition
 block conditions.

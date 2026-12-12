@@ -24,8 +24,8 @@
       - [Voluntary exits](#voluntary-exits)
   - [Payload timeliness attestation](#payload-timeliness-attestation)
     - [Constructing the `PayloadAttestationMessage`](#constructing-the-payloadattestationmessage)
-- [Modified functions](#modified-functions)
-  - [Modified `get_data_column_sidecars_from_column_sidecar`](#modified-get_data_column_sidecars_from_column_sidecar)
+- [Helpers](#helpers)
+  - [`get_data_column_sidecars_from_column_sidecar`](#get_data_column_sidecars_from_column_sidecar)
 
 <!-- mdformat-toc end -->
 
@@ -38,18 +38,27 @@ validator" to implement Gloas.
 
 ### Time parameters
 
+*[New in Gloas]*
+
+| Name                         | Value          | Duration                  |
+| ---------------------------- | -------------- | ------------------------- |
+| `ATTESTATION_DUE_BPS_GLOAS`  | `Uint64(2500)` | 25% of `SLOT_DURATION_MS` |
+| `AGGREGATE_DUE_BPS_GLOAS`    | `Uint64(5000)` | 50% of `SLOT_DURATION_MS` |
+| `SYNC_MESSAGE_DUE_BPS_GLOAS` | `Uint64(2500)` | 25% of `SLOT_DURATION_MS` |
+| `CONTRIBUTION_DUE_BPS_GLOAS` | `Uint64(5000)` | 50% of `SLOT_DURATION_MS` |
+
+*[New in Gloas:EIP7732]*
+
 | Name                          | Value          | Duration                  |
 | ----------------------------- | -------------- | ------------------------- |
-| `ATTESTATION_DUE_BPS_GLOAS`   | `Uint64(2500)` | 25% of `SLOT_DURATION_MS` |
-| `AGGREGATE_DUE_BPS_GLOAS`     | `Uint64(5000)` | 50% of `SLOT_DURATION_MS` |
-| `SYNC_MESSAGE_DUE_BPS_GLOAS`  | `Uint64(2500)` | 25% of `SLOT_DURATION_MS` |
-| `CONTRIBUTION_DUE_BPS_GLOAS`  | `Uint64(5000)` | 50% of `SLOT_DURATION_MS` |
 | `PAYLOAD_DUE_BPS`             | `Uint64(5000)` | 50% of `SLOT_DURATION_MS` |
 | `PAYLOAD_ATTESTATION_DUE_BPS` | `Uint64(7500)` | 75% of `SLOT_DURATION_MS` |
 
 ## Validator assignment
 
 ### Payload timeliness committee
+
+*[New in Gloas:EIP7732]*
 
 A validator may be a member of the new Payload Timeliness Committee (PTC) for a
 given slot. To check for PTC assignments, use
@@ -124,6 +133,8 @@ mechanism to prepare this beacon block and related sidecars differs from
 previous forks as follows
 
 #### Broadcasting `SignedProposerPreferences`
+
+*[New in Gloas:EIP7732]*
 
 A validator MAY broadcast `SignedProposerPreferences` messages to the
 `proposer_preferences` gossip topic for each slot returned by
@@ -277,6 +288,8 @@ parent's execution payload. The proposer constructs this field as follows:
 
 ##### Execution requests
 
+*[Modified in Gloas:EIP8282]*
+
 *Note*: The function `get_execution_requests` is modified to parse the builder
 deposit requests and builder exit requests.
 
@@ -338,6 +351,8 @@ def get_execution_requests(execution_requests_list: Sequence[bytes]) -> Executio
 ```
 
 ##### ExecutionPayload
+
+*[Modified in Gloas:EIP7732:EIP7843:EIP8070]*
 
 *Note*: `prepare_execution_payload` is modified to build on the parent's full
 payload or its empty variant, as decided by
@@ -423,6 +438,8 @@ and no later than `get_payload_attestation_due_ms()` milliseconds into the slot.
 
 #### Constructing the `PayloadAttestationMessage`
 
+*[New in Gloas:EIP7732]*
+
 If a validator is in the payload attestation committee for the current slot (as
 obtained from `get_ptc_assignment` above) then the validator should prepare a
 `PayloadAttestationMessage` for the current slot and broadcast it to the global
@@ -467,9 +484,11 @@ def get_payload_attestation_message_signature(
 [Networking](./p2p-interface.md) specifications should pass for the
 `SignedExecutionPayloadEnvelope`.
 
-## Modified functions
+## Helpers
 
-### Modified `get_data_column_sidecars_from_column_sidecar`
+### `get_data_column_sidecars_from_column_sidecar`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_data_column_sidecars_from_column_sidecar(

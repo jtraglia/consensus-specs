@@ -6,7 +6,7 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
+  - [`compute_fork_version`](#compute_fork_version)
 
 <!-- mdformat-toc end -->
 
@@ -20,7 +20,9 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Helpers
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in EIP8148]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:

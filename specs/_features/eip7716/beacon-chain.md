@@ -8,23 +8,22 @@
 - [Presets](#presets)
   - [Penalty factor](#penalty-factor)
 - [Containers](#containers)
-  - [Modified containers](#modified-containers)
-    - [`BeaconState`](#beaconstate)
+  - [`BeaconState`](#beaconstate)
 - [Helper functions](#helper-functions)
   - [Predicates](#predicates)
-    - [New `is_offline_in_previous_epoch`](#new-is_offline_in_previous_epoch)
+    - [`is_offline_in_previous_epoch`](#is_offline_in_previous_epoch)
   - [Beacon state accessors](#beacon-state-accessors)
-    - [New `get_slot_offline_balance`](#new-get_slot_offline_balance)
-    - [New `get_slot_reference_balance`](#new-get_slot_reference_balance)
-    - [New `get_updated_smoothed_offline_balance`](#new-get_updated_smoothed_offline_balance)
-    - [New `get_slot_penalty_factors`](#new-get_slot_penalty_factors)
-    - [New `get_validator_slot_offsets`](#new-get_validator_slot_offsets)
+    - [`get_slot_offline_balance`](#get_slot_offline_balance)
+    - [`get_slot_reference_balance`](#get_slot_reference_balance)
+    - [`get_updated_smoothed_offline_balance`](#get_updated_smoothed_offline_balance)
+    - [`get_slot_penalty_factors`](#get_slot_penalty_factors)
+    - [`get_validator_slot_offsets`](#get_validator_slot_offsets)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Epoch processing](#epoch-processing)
-    - [Modified `process_epoch`](#modified-process_epoch)
+    - [`process_epoch`](#process_epoch)
     - [Rewards and penalties](#rewards-and-penalties)
-      - [Modified `get_flag_index_deltas`](#modified-get_flag_index_deltas)
-    - [New `process_smoothed_offline_balance`](#new-process_smoothed_offline_balance)
+      - [`get_flag_index_deltas`](#get_flag_index_deltas)
+    - [`process_smoothed_offline_balance`](#process_smoothed_offline_balance)
 
 <!-- mdformat-toc end -->
 
@@ -48,6 +47,8 @@ takes over as the protocol's correlation pricing mechanism.
 
 ### Penalty factor
 
+*[New in EIP7716]*
+
 | Name                               | Value                                  | Description                                             |
 | ---------------------------------- | -------------------------------------- | ------------------------------------------------------- |
 | `MAX_PENALTY_FACTOR`               | `Uint64(2**8)` (= 256)                 | Maximum penalty factor, the single severity parameter   |
@@ -56,9 +57,9 @@ takes over as the protocol's correlation pricing mechanism.
 
 ## Containers
 
-### Modified containers
+### `BeaconState`
 
-#### `BeaconState`
+*[Modified in EIP7716]*
 
 *Note*: The `BeaconState` container is modified to track
 `smoothed_offline_balance`, an exponential moving average of the per-slot
@@ -120,7 +121,9 @@ class BeaconState(ProgressiveContainer):
 
 ### Predicates
 
-#### New `is_offline_in_previous_epoch`
+#### `is_offline_in_previous_epoch`
+
+*[New in EIP7716]*
 
 ```python
 def is_offline_in_previous_epoch(state: BeaconState, index: ValidatorIndex) -> bool:
@@ -138,7 +141,9 @@ def is_offline_in_previous_epoch(state: BeaconState, index: ValidatorIndex) -> b
 
 ### Beacon state accessors
 
-#### New `get_slot_offline_balance`
+#### `get_slot_offline_balance`
+
+*[New in EIP7716]*
 
 ```python
 def get_slot_offline_balance(state: BeaconState, slot: Slot) -> Gwei:
@@ -156,7 +161,9 @@ def get_slot_offline_balance(state: BeaconState, slot: Slot) -> Gwei:
     return offline_balance
 ```
 
-#### New `get_slot_reference_balance`
+#### `get_slot_reference_balance`
+
+*[New in EIP7716]*
 
 ```python
 def get_slot_reference_balance(state: BeaconState) -> Gwei:
@@ -166,7 +173,9 @@ def get_slot_reference_balance(state: BeaconState) -> Gwei:
     return get_total_active_balance(state) // Uint64(SLOTS_PER_EPOCH)
 ```
 
-#### New `get_updated_smoothed_offline_balance`
+#### `get_updated_smoothed_offline_balance`
+
+*[New in EIP7716]*
 
 ```python
 def get_updated_smoothed_offline_balance(smoothed_balance: Gwei, offline_balance: Gwei) -> Gwei:
@@ -183,7 +192,9 @@ def get_updated_smoothed_offline_balance(smoothed_balance: Gwei, offline_balance
         return smoothed_balance - smoothed_delta
 ```
 
-#### New `get_slot_penalty_factors`
+#### `get_slot_penalty_factors`
+
+*[New in EIP7716]*
 
 ```python
 def get_slot_penalty_factors(state: BeaconState) -> Sequence[Uint64]:
@@ -207,7 +218,9 @@ def get_slot_penalty_factors(state: BeaconState) -> Sequence[Uint64]:
     return factors
 ```
 
-#### New `get_validator_slot_offsets`
+#### `get_validator_slot_offsets`
+
+*[New in EIP7716]*
 
 ```python
 def get_validator_slot_offsets(state: BeaconState) -> Sequence[Uint64]:
@@ -231,7 +244,9 @@ def get_validator_slot_offsets(state: BeaconState) -> Sequence[Uint64]:
 
 ### Epoch processing
 
-#### Modified `process_epoch`
+#### `process_epoch`
+
+*[Modified in EIP7716]*
 
 *Note*: The function `process_epoch` is modified to call the new helper
 `process_smoothed_offline_balance` after `process_rewards_and_penalties`, so
@@ -262,7 +277,9 @@ def process_epoch(state: BeaconState) -> None:
 
 #### Rewards and penalties
 
-##### Modified `get_flag_index_deltas`
+##### `get_flag_index_deltas`
+
+*[Modified in EIP7716]*
 
 *Note*: The function `get_flag_index_deltas` is modified to scale the timely
 target penalty of offline validators by the penalty factor of the slot their
@@ -312,7 +329,9 @@ def get_flag_index_deltas(
     return rewards, penalties
 ```
 
-#### New `process_smoothed_offline_balance`
+#### `process_smoothed_offline_balance`
+
+*[New in EIP7716]*
 
 ```python
 def process_smoothed_offline_balance(state: BeaconState) -> None:

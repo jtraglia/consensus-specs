@@ -4,34 +4,33 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `ProposerIndices`](#new-proposerindices)
-  - [New `ProposerLookahead`](#new-proposerlookahead)
+  - [`ProposerIndices`](#proposerindices)
+  - [`ProposerLookahead`](#proposerlookahead)
 - [Configs](#configs)
   - [Blob schedule](#blob-schedule)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Block processing](#block-processing)
     - [Execution payload](#execution-payload)
-      - [Modified `process_execution_payload`](#modified-process_execution_payload)
+      - [`process_execution_payload`](#process_execution_payload)
     - [Operations](#operations)
-      - [Modified `process_operations`](#modified-process_operations)
+      - [`process_operations`](#process_operations)
       - [Deposit requests](#deposit-requests)
-        - [Modified `process_deposit_request`](#modified-process_deposit_request)
+        - [`process_deposit_request`](#process_deposit_request)
 - [Containers](#containers)
-  - [Modified containers](#modified-containers)
-    - [`BeaconState`](#beaconstate)
+  - [`BeaconState`](#beaconstate)
 - [Helpers](#helpers)
   - [Misc](#misc)
-    - [New `BlobParameters`](#new-blobparameters)
-    - [New `get_blob_parameters`](#new-get_blob_parameters)
-    - [Modified `compute_fork_digest`](#modified-compute_fork_digest)
-    - [New `compute_proposer_indices`](#new-compute_proposer_indices)
+    - [`BlobParameters`](#blobparameters)
+    - [`get_blob_parameters`](#get_blob_parameters)
+    - [`compute_fork_digest`](#compute_fork_digest)
+    - [`compute_proposer_indices`](#compute_proposer_indices)
   - [Beacon state accessors](#beacon-state-accessors)
-    - [Modified `get_beacon_proposer_index`](#modified-get_beacon_proposer_index)
-    - [New `get_beacon_proposer_indices`](#new-get_beacon_proposer_indices)
+    - [`get_beacon_proposer_index`](#get_beacon_proposer_index)
+    - [`get_beacon_proposer_indices`](#get_beacon_proposer_indices)
   - [Epoch processing](#epoch-processing)
-    - [Modified `process_epoch`](#modified-process_epoch)
-    - [Modified `process_pending_deposits`](#modified-process_pending_deposits)
-    - [New `process_proposer_lookahead`](#new-process_proposer_lookahead)
+    - [`process_epoch`](#process_epoch)
+    - [`process_pending_deposits`](#process_pending_deposits)
+    - [`process_proposer_lookahead`](#process_proposer_lookahead)
 
 <!-- mdformat-toc end -->
 
@@ -48,7 +47,9 @@ Fulu is a consensus-layer upgrade containing a number of features. Including:
 
 ## Types
 
-### New `ProposerIndices`
+### `ProposerIndices`
+
+*[New in Fulu:EIP7917]*
 
 ```python
 class ProposerIndices(Vector[ValidatorIndex]):
@@ -59,7 +60,9 @@ class ProposerIndices(Vector[ValidatorIndex]):
     LENGTH = SLOTS_PER_EPOCH
 ```
 
-### New `ProposerLookahead`
+### `ProposerLookahead`
+
+*[New in Fulu:EIP7917]*
 
 ```python
 class ProposerLookahead(Vector[ValidatorIndex]):
@@ -75,8 +78,9 @@ class ProposerLookahead(Vector[ValidatorIndex]):
 
 ### Blob schedule
 
-*[New in Fulu:EIP7892]* This schedule defines the maximum blobs per block limit
-for a given epoch.
+*[New in Fulu:EIP7892]*
+
+This schedule defines the maximum blobs per block limit for a given epoch.
 
 There MUST NOT exist multiple blob schedule entries with the same epoch value.
 The epoch value in each entry MUST be greater than or equal to
@@ -95,6 +99,8 @@ SHOULD be sorted by epoch in ascending order. The blob schedule MAY be empty.
 
 ### Block processing
 
+*[Modified in Fulu]*
+
 ```python
 def process_block(state: BeaconState, block: BeaconBlock) -> None:
     process_block_header(state, block)
@@ -109,7 +115,9 @@ def process_block(state: BeaconState, block: BeaconBlock) -> None:
 
 #### Execution payload
 
-##### Modified `process_execution_payload`
+##### `process_execution_payload`
+
+*[Modified in Fulu:EIP7892]*
 
 ```python
 def process_execution_payload(
@@ -169,7 +177,9 @@ def process_execution_payload(
 
 #### Operations
 
-##### Modified `process_operations`
+##### `process_operations`
+
+*[Modified in Fulu]*
 
 *Note*: The function `process_operations` is modified to remove support for the
 former deposit mechanism.
@@ -197,7 +207,9 @@ def process_operations(state: BeaconState, body: BeaconBlockBody) -> None:
 
 ##### Deposit requests
 
-###### Modified `process_deposit_request`
+###### `process_deposit_request`
+
+*[Modified in Fulu]*
 
 *Note*: The function `process_deposit_request` is modified to remove support for
 the former deposit mechanism.
@@ -217,9 +229,9 @@ def process_deposit_request(state: BeaconState, deposit_request: DepositRequest)
 
 ## Containers
 
-### Modified containers
+### `BeaconState`
 
-#### `BeaconState`
+*[Modified in Fulu:EIP7917]*
 
 *Note*: The `BeaconState` container is extended with the `proposer_lookahead`
 field, which is a list of validator indices covering the full lookahead period,
@@ -278,7 +290,9 @@ class BeaconState(Container):
 
 ### Misc
 
-#### New `BlobParameters`
+#### `BlobParameters`
+
+*[New in Fulu:EIP7892]*
 
 ```python
 @dataclass
@@ -287,7 +301,9 @@ class BlobParameters:
     max_blobs_per_block: Uint64
 ```
 
-#### New `get_blob_parameters`
+#### `get_blob_parameters`
+
+*[New in Fulu:EIP7892]*
 
 ```python
 def get_blob_parameters(epoch: Epoch) -> BlobParameters:
@@ -300,7 +316,9 @@ def get_blob_parameters(epoch: Epoch) -> BlobParameters:
     return BlobParameters(ELECTRA_FORK_EPOCH, MAX_BLOBS_PER_BLOCK_ELECTRA)
 ```
 
-#### Modified `compute_fork_digest`
+#### `compute_fork_digest`
+
+*[Modified in Fulu:EIP7892]*
 
 *Note*: The `compute_fork_digest` helper is updated to account for
 Blob-Parameters-Only forks.
@@ -337,7 +355,9 @@ def compute_fork_digest(
     )
 ```
 
-#### New `compute_proposer_indices`
+#### `compute_proposer_indices`
+
+*[New in Fulu:EIP7917]*
 
 ```python
 def compute_proposer_indices(
@@ -353,7 +373,9 @@ def compute_proposer_indices(
 
 ### Beacon state accessors
 
-#### Modified `get_beacon_proposer_index`
+#### `get_beacon_proposer_index`
+
+*[Modified in Fulu:EIP7917]*
 
 *Note*: The function `get_beacon_proposer_index` is modified to use the
 pre-calculated `proposer_lookahead` instead of calculating it on-demand.
@@ -366,7 +388,9 @@ def get_beacon_proposer_index(state: BeaconState) -> ValidatorIndex:
     return state.proposer_lookahead[state.slot % SLOTS_PER_EPOCH]
 ```
 
-#### New `get_beacon_proposer_indices`
+#### `get_beacon_proposer_indices`
+
+*[New in Fulu:EIP7917]*
 
 ```python
 def get_beacon_proposer_indices(state: BeaconState, epoch: Epoch) -> ProposerIndices:
@@ -380,7 +404,9 @@ def get_beacon_proposer_indices(state: BeaconState, epoch: Epoch) -> ProposerInd
 
 ### Epoch processing
 
-#### Modified `process_epoch`
+#### `process_epoch`
+
+*[Modified in Fulu:EIP7917]*
 
 *Note*: The function `process_epoch` is modified in Fulu to call
 `process_proposer_lookahead` to update the `proposer_lookahead` in the beacon
@@ -406,7 +432,9 @@ def process_epoch(state: BeaconState) -> None:
     process_proposer_lookahead(state)
 ```
 
-#### Modified `process_pending_deposits`
+#### `process_pending_deposits`
+
+*[Modified in Fulu]*
 
 *Note*: The function `process_pending_deposits` is modified to remove support
 for the former deposit mechanism.
@@ -469,7 +497,9 @@ def process_pending_deposits(state: BeaconState) -> None:
         state.deposit_balance_to_consume = Gwei(0)
 ```
 
-#### New `process_proposer_lookahead`
+#### `process_proposer_lookahead`
+
+*[New in Fulu:EIP7917]*
 
 *Note*: This function updates the `proposer_lookahead` field in the beacon state
 by shifting out proposer indices from the earliest epoch and appending new

@@ -4,18 +4,18 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `ExecutionBranch`](#new-executionbranch)
+  - [`ExecutionBranch`](#executionbranch)
 - [Constants](#constants)
 - [Containers](#containers)
-  - [Modified `LightClientHeader`](#modified-lightclientheader)
-  - [Modified `LightClientBootstrap`](#modified-lightclientbootstrap)
-  - [Modified `LightClientUpdate`](#modified-lightclientupdate)
-  - [Modified `LightClientFinalityUpdate`](#modified-lightclientfinalityupdate)
-  - [Modified `LightClientOptimisticUpdate`](#modified-lightclientoptimisticupdate)
-  - [Modified `LightClientStore`](#modified-lightclientstore)
+  - [`LightClientHeader`](#lightclientheader)
+  - [`LightClientBootstrap`](#lightclientbootstrap)
+  - [`LightClientUpdate`](#lightclientupdate)
+  - [`LightClientFinalityUpdate`](#lightclientfinalityupdate)
+  - [`LightClientOptimisticUpdate`](#lightclientoptimisticupdate)
+  - [`LightClientStore`](#lightclientstore)
 - [Helpers](#helpers)
   - [`get_lc_execution_root`](#get_lc_execution_root)
-  - [Modified `is_valid_light_client_header`](#modified-is_valid_light_client_header)
+  - [`is_valid_light_client_header`](#is_valid_light_client_header)
 
 <!-- mdformat-toc end -->
 
@@ -34,7 +34,9 @@ Additional documents describe the impact of the upgrade on certain roles:
 
 ## Types
 
-### New `ExecutionBranch`
+### `ExecutionBranch`
+
+*[New in Capella]*
 
 ```python
 class ExecutionBranch(Vector[Bytes32]):
@@ -47,13 +49,17 @@ class ExecutionBranch(Vector[Bytes32]):
 
 ## Constants
 
+*[New in Capella]*
+
 | Name                       | Value                                                                |
 | -------------------------- | -------------------------------------------------------------------- |
 | `EXECUTION_PAYLOAD_GINDEX` | `get_generalized_index(BeaconBlockBody, "execution_payload")` (= 25) |
 
 ## Containers
 
-### Modified `LightClientHeader`
+### `LightClientHeader`
+
+*[Modified in Capella]*
 
 ```python
 class LightClientHeader(Container):
@@ -64,7 +70,9 @@ class LightClientHeader(Container):
     execution_branch: ExecutionBranch
 ```
 
-### Modified `LightClientBootstrap`
+### `LightClientBootstrap`
+
+*[Modified in Capella]*
 
 ```python
 class LightClientBootstrap(Container):
@@ -74,7 +82,9 @@ class LightClientBootstrap(Container):
     current_sync_committee_branch: CurrentSyncCommitteeBranch
 ```
 
-### Modified `LightClientUpdate`
+### `LightClientUpdate`
+
+*[Modified in Capella]*
 
 ```python
 class LightClientUpdate(Container):
@@ -89,7 +99,9 @@ class LightClientUpdate(Container):
     signature_slot: Slot
 ```
 
-### Modified `LightClientFinalityUpdate`
+### `LightClientFinalityUpdate`
+
+*[Modified in Capella]*
 
 ```python
 class LightClientFinalityUpdate(Container):
@@ -102,7 +114,9 @@ class LightClientFinalityUpdate(Container):
     signature_slot: Slot
 ```
 
-### Modified `LightClientOptimisticUpdate`
+### `LightClientOptimisticUpdate`
+
+*[Modified in Capella]*
 
 ```python
 class LightClientOptimisticUpdate(Container):
@@ -112,7 +126,9 @@ class LightClientOptimisticUpdate(Container):
     signature_slot: Slot
 ```
 
-### Modified `LightClientStore`
+### `LightClientStore`
+
+*[Modified in Capella]*
 
 ```python
 @dataclass
@@ -133,6 +149,8 @@ class LightClientStore:
 
 ### `get_lc_execution_root`
 
+*[New in Capella]*
+
 ```python
 def get_lc_execution_root(header: LightClientHeader) -> Root:
     epoch = compute_epoch_at_slot(header.beacon.slot)
@@ -143,7 +161,9 @@ def get_lc_execution_root(header: LightClientHeader) -> Root:
     return Root()
 ```
 
-### Modified `is_valid_light_client_header`
+### `is_valid_light_client_header`
+
+*[Modified in Capella]*
 
 ```python
 def is_valid_light_client_header(header: LightClientHeader) -> bool:

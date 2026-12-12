@@ -6,65 +6,65 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `PayloadStatus`](#new-payloadstatus)
-  - [New `CustodyColumnBits`](#new-custodycolumnbits)
+  - [`PayloadStatus`](#payloadstatus)
+  - [`CustodyColumnBits`](#custodycolumnbits)
 - [Constants](#constants)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
-    - [Modified `notify_forkchoice_updated`](#modified-notify_forkchoice_updated)
+    - [`notify_forkchoice_updated`](#notify_forkchoice_updated)
 - [Helpers](#helpers)
-  - [Modified `ForkChoiceNode`](#modified-forkchoicenode)
-  - [Modified `PayloadAttributes`](#modified-payloadattributes)
-  - [Modified `LatestMessage`](#modified-latestmessage)
-  - [Modified `Store`](#modified-store)
-  - [Modified `get_forkchoice_store`](#modified-get_forkchoice_store)
-  - [New `get_custody_column_bits`](#new-get_custody_column_bits)
-  - [New `notify_ptc_messages`](#new-notify_ptc_messages)
-  - [Modified `is_data_available`](#modified-is_data_available)
-  - [New `is_payload_verified`](#new-is_payload_verified)
-  - [New `payload_timeliness`](#new-payload_timeliness)
-  - [New `payload_data_availability`](#new-payload_data_availability)
-  - [New `get_parent_payload_status`](#new-get_parent_payload_status)
-  - [New `is_parent_node_full`](#new-is_parent_node_full)
-  - [Modified `get_ancestor`](#modified-get_ancestor)
-  - [Modified `is_ancestor`](#modified-is_ancestor)
-  - [Modified `get_checkpoint_block`](#modified-get_checkpoint_block)
-  - [Modified `get_supported_node`](#modified-get_supported_node)
-  - [New `is_previous_slot_payload_decision`](#new-is_previous_slot_payload_decision)
-  - [New `should_build_on_full`](#new-should_build_on_full)
-  - [New `should_extend_payload`](#new-should_extend_payload)
-  - [New `get_payload_status_tiebreaker`](#new-get_payload_status_tiebreaker)
-  - [New `should_apply_proposer_boost`](#new-should_apply_proposer_boost)
-  - [Modified `get_weight`](#modified-get_weight)
-  - [Modified `get_filtered_node_tree`](#modified-get_filtered_node_tree)
-  - [Modified `get_node_children`](#modified-get_node_children)
-  - [Modified `get_head`](#modified-get_head)
-  - [Modified `get_latest_message_epoch`](#modified-get_latest_message_epoch)
-  - [New `execution_payload_envelope_matches_block`](#new-execution_payload_envelope_matches_block)
-  - [New `verify_execution_payload_envelope`](#new-verify_execution_payload_envelope)
-  - [New `is_valid_dependent_root`](#new-is_valid_dependent_root)
-  - [Modified `get_attestation_due_ms`](#modified-get_attestation_due_ms)
-  - [Modified `get_aggregate_due_ms`](#modified-get_aggregate_due_ms)
-  - [Modified `get_sync_message_due_ms`](#modified-get_sync_message_due_ms)
-  - [Modified `get_contribution_due_ms`](#modified-get_contribution_due_ms)
-  - [New `get_payload_due_ms`](#new-get_payload_due_ms)
-  - [New `get_payload_attestation_due_ms`](#new-get_payload_attestation_due_ms)
+  - [`ForkChoiceNode`](#forkchoicenode)
+  - [`PayloadAttributes`](#payloadattributes)
+  - [`LatestMessage`](#latestmessage)
+  - [`Store`](#store)
+  - [`get_forkchoice_store`](#get_forkchoice_store)
+  - [`get_custody_column_bits`](#get_custody_column_bits)
+  - [`notify_ptc_messages`](#notify_ptc_messages)
+  - [`is_data_available`](#is_data_available)
+  - [`is_payload_verified`](#is_payload_verified)
+  - [`payload_timeliness`](#payload_timeliness)
+  - [`payload_data_availability`](#payload_data_availability)
+  - [`get_parent_payload_status`](#get_parent_payload_status)
+  - [`is_parent_node_full`](#is_parent_node_full)
+  - [`get_ancestor`](#get_ancestor)
+  - [`is_ancestor`](#is_ancestor)
+  - [`get_checkpoint_block`](#get_checkpoint_block)
+  - [`get_supported_node`](#get_supported_node)
+  - [`is_previous_slot_payload_decision`](#is_previous_slot_payload_decision)
+  - [`should_build_on_full`](#should_build_on_full)
+  - [`should_extend_payload`](#should_extend_payload)
+  - [`get_payload_status_tiebreaker`](#get_payload_status_tiebreaker)
+  - [`should_apply_proposer_boost`](#should_apply_proposer_boost)
+  - [`get_weight`](#get_weight)
+  - [`get_filtered_node_tree`](#get_filtered_node_tree)
+  - [`get_node_children`](#get_node_children)
+  - [`get_head`](#get_head)
+  - [`get_latest_message_epoch`](#get_latest_message_epoch)
+  - [`execution_payload_envelope_matches_block`](#execution_payload_envelope_matches_block)
+  - [`verify_execution_payload_envelope`](#verify_execution_payload_envelope)
+  - [`is_valid_dependent_root`](#is_valid_dependent_root)
+  - [`get_attestation_due_ms`](#get_attestation_due_ms)
+  - [`get_aggregate_due_ms`](#get_aggregate_due_ms)
+  - [`get_sync_message_due_ms`](#get_sync_message_due_ms)
+  - [`get_contribution_due_ms`](#get_contribution_due_ms)
+  - [`get_payload_due_ms`](#get_payload_due_ms)
+  - [`get_payload_attestation_due_ms`](#get_payload_attestation_due_ms)
   - [Proposer head and reorg helpers](#proposer-head-and-reorg-helpers)
-    - [Modified `is_head_late`](#modified-is_head_late)
-    - [Modified `is_head_weak`](#modified-is_head_weak)
-    - [Modified `is_parent_strong`](#modified-is_parent_strong)
-    - [Modified `get_proposer_head`](#modified-get_proposer_head)
+    - [`is_head_late`](#is_head_late)
+    - [`is_head_weak`](#is_head_weak)
+    - [`is_parent_strong`](#is_parent_strong)
+    - [`get_proposer_head`](#get_proposer_head)
   - [`on_attestation` helpers](#on_attestation-helpers)
-    - [Modified `validate_on_attestation`](#modified-validate_on_attestation)
-    - [Modified `update_latest_messages`](#modified-update_latest_messages)
+    - [`validate_on_attestation`](#validate_on_attestation)
+    - [`update_latest_messages`](#update_latest_messages)
   - [`on_block` helpers](#on_block-helpers)
-    - [Modified `record_block_timeliness`](#modified-record_block_timeliness)
-    - [Modified `get_shuffling_dependent_root`](#modified-get_shuffling_dependent_root)
-    - [Modified `update_proposer_boost_root`](#modified-update_proposer_boost_root)
+    - [`record_block_timeliness`](#record_block_timeliness)
+    - [`get_shuffling_dependent_root`](#get_shuffling_dependent_root)
+    - [`update_proposer_boost_root`](#update_proposer_boost_root)
 - [Handlers](#handlers)
-  - [Modified `on_block`](#modified-on_block)
-  - [New `on_execution_payload_envelope`](#new-on_execution_payload_envelope)
-  - [New `on_payload_attestation_message`](#new-on_payload_attestation_message)
+  - [`on_block`](#on_block)
+  - [`on_execution_payload_envelope`](#on_execution_payload_envelope)
+  - [`on_payload_attestation_message`](#on_payload_attestation_message)
 
 <!-- mdformat-toc end -->
 
@@ -74,7 +74,9 @@ This is the modification of the fork-choice accompanying the Gloas upgrade.
 
 ## Types
 
-### New `PayloadStatus`
+### `PayloadStatus`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadStatus(Uint8):
@@ -84,7 +86,9 @@ class PayloadStatus(Uint8):
     """
 ```
 
-### New `CustodyColumnBits`
+### `CustodyColumnBits`
+
+*[New in Gloas:EIP8070]*
 
 ```python
 class CustodyColumnBits(BitVector):
@@ -96,6 +100,8 @@ class CustodyColumnBits(BitVector):
 ```
 
 ## Constants
+
+*[New in Gloas:EIP7732]*
 
 | Name                                      | Value              |
 | ----------------------------------------- | ------------------ |
@@ -112,7 +118,9 @@ class CustodyColumnBits(BitVector):
 
 ### `ExecutionEngine`
 
-#### Modified `notify_forkchoice_updated`
+#### `notify_forkchoice_updated`
+
+*[Modified in Gloas:EIP8070]*
 
 In Gloas, `finalized_block_hash` and `safe_block_hash` values **MUST** be
 computed as the following. All other semantics of `notify_forkchoice_updated`
@@ -127,7 +135,7 @@ Where:
 - `finalized_block_bid = finalized_block.body.signed_execution_payload_bid.message`.
 
 *Note*: `get_safe_execution_block_hash` is modified in Gloas, see
-[Fast Confirmation](./fast-confirmation.md#modified-get_safe_execution_block_hash).
+[Fast Confirmation](./fast-confirmation.md#get_safe_execution_block_hash).
 
 *Note*: The execution engine uses `custody_columns` as its sampling set for blob
 transactions in the transaction pool. This SHOULD be
@@ -148,7 +156,9 @@ def notify_forkchoice_updated(
 
 ## Helpers
 
-### Modified `ForkChoiceNode`
+### `ForkChoiceNode`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 @dataclass(eq=True, frozen=True)
@@ -158,7 +168,9 @@ class ForkChoiceNode:
     payload_status: PayloadStatus  # One of PAYLOAD_STATUS_* values
 ```
 
-### Modified `PayloadAttributes`
+### `PayloadAttributes`
+
+*[Modified in Gloas:EIP7843]*
 
 ```python
 @dataclass
@@ -174,7 +186,9 @@ class PayloadAttributes:
     target_gas_limit: Uint64
 ```
 
-### Modified `LatestMessage`
+### `LatestMessage`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: The class is modified to keep track of the slot instead of the epoch.
 
@@ -186,7 +200,9 @@ class LatestMessage:
     payload_present: bool
 ```
 
-### Modified `Store`
+### `Store`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 @dataclass
@@ -214,7 +230,9 @@ class Store:
     payload_data_availability_vote: dict[Root, list[Boolean | None]]
 ```
 
-### Modified `get_forkchoice_store`
+### `get_forkchoice_store`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_forkchoice_store(anchor_state: BeaconState, anchor_block: BeaconBlock) -> Store:
@@ -249,7 +267,9 @@ def get_forkchoice_store(anchor_state: BeaconState, anchor_block: BeaconBlock) -
     )
 ```
 
-### New `get_custody_column_bits`
+### `get_custody_column_bits`
+
+*[New in Gloas:EIP8070]*
 
 ```python
 def get_custody_column_bits(node_id: NodeID, custody_group_count: Uint64) -> CustodyColumnBits:
@@ -263,7 +283,9 @@ def get_custody_column_bits(node_id: NodeID, custody_group_count: Uint64) -> Cus
     return bits
 ```
 
-### New `notify_ptc_messages`
+### `notify_ptc_messages`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def notify_ptc_messages(
@@ -289,7 +311,9 @@ def notify_ptc_messages(
             )
 ```
 
-### Modified `is_data_available`
+### `is_data_available`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def is_data_available(beacon_block_root: Root) -> bool:
@@ -309,7 +333,9 @@ def is_data_available(beacon_block_root: Root) -> bool:
     )
 ```
 
-### New `is_payload_verified`
+### `is_payload_verified`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_payload_verified(store: Store, root: Root) -> bool:
@@ -321,7 +347,9 @@ def is_payload_verified(store: Store, root: Root) -> bool:
     return root in store.payloads
 ```
 
-### New `payload_timeliness`
+### `payload_timeliness`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def payload_timeliness(store: Store, root: Root, timely: bool) -> bool:
@@ -344,7 +372,9 @@ def payload_timeliness(store: Store, root: Root, timely: bool) -> bool:
     return sum(vote == timely for vote in votes) > threshold
 ```
 
-### New `payload_data_availability`
+### `payload_data_availability`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def payload_data_availability(store: Store, root: Root, available: bool) -> bool:
@@ -367,7 +397,9 @@ def payload_data_availability(store: Store, root: Root, available: bool) -> bool
     return sum(vote == available for vote in votes) > threshold
 ```
 
-### New `get_parent_payload_status`
+### `get_parent_payload_status`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_parent_payload_status(store: Store, block: BeaconBlock) -> PayloadStatus:
@@ -377,14 +409,18 @@ def get_parent_payload_status(store: Store, block: BeaconBlock) -> PayloadStatus
     return PAYLOAD_STATUS_FULL if parent_block_hash == message_block_hash else PAYLOAD_STATUS_EMPTY
 ```
 
-### New `is_parent_node_full`
+### `is_parent_node_full`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_parent_node_full(store: Store, block: BeaconBlock) -> bool:
     return get_parent_payload_status(store, block) == PAYLOAD_STATUS_FULL
 ```
 
-### Modified `get_ancestor`
+### `get_ancestor`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: `get_ancestor` is modified to return whether the chain is based on an
 *empty* or *full* block.
@@ -402,7 +438,9 @@ def get_ancestor(store: Store, node: ForkChoiceNode, slot: Slot) -> ForkChoiceNo
     return node
 ```
 
-### Modified `is_ancestor`
+### `is_ancestor`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This function is modified to handle relation between *pending*, *empty*
 and *full* fork choice nodes.
@@ -420,7 +458,9 @@ def is_ancestor(store: Store, node: ForkChoiceNode, ancestor: ForkChoiceNode) ->
     )
 ```
 
-### Modified `get_checkpoint_block`
+### `get_checkpoint_block`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_checkpoint_block(store: Store, root: Root, epoch: Epoch) -> Root:
@@ -433,7 +473,9 @@ def get_checkpoint_block(store: Store, root: Root, epoch: Epoch) -> Root:
     return get_ancestor(store, node, epoch_first_slot).root
 ```
 
-### Modified `get_supported_node`
+### `get_supported_node`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: `get_supported_node` is modified to set the `payload_status`.
 
@@ -456,7 +498,9 @@ def get_supported_node(store: Store, message: LatestMessage) -> ForkChoiceNode:
     return ForkChoiceNode(root=message.root, payload_status=payload_status)
 ```
 
-### New `is_previous_slot_payload_decision`
+### `is_previous_slot_payload_decision`
+
+*[New in Gloas:EIP7732]*
 
 *Note*: This predicate identifies the case where a block from the previous slot
 has not yet received the attestations that resolve its payload as *empty* or
@@ -469,7 +513,9 @@ def is_previous_slot_payload_decision(store: Store, node: ForkChoiceNode) -> boo
     return is_previous_slot and is_payload_decision
 ```
 
-### New `should_build_on_full`
+### `should_build_on_full`
+
+*[New in Gloas:EIP7732]*
 
 *Note*: This function is called by the proposer to decide whether to build on
 top of the *empty* or *full* parent node. For a node from an earlier slot, it
@@ -490,7 +536,9 @@ def should_build_on_full(store: Store, head: ForkChoiceNode, slot: Slot) -> bool
     return True
 ```
 
-### New `should_extend_payload`
+### `should_extend_payload`
+
+*[New in Gloas:EIP7732]*
 
 *Note*: This function decides whether to extend an available payload
 corresponding to the beacon block `root` from the previous slot. It extends the
@@ -514,7 +562,9 @@ def should_extend_payload(store: Store, root: Root) -> bool:
     )
 ```
 
-### New `get_payload_status_tiebreaker`
+### `get_payload_status_tiebreaker`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_payload_status_tiebreaker(store: Store, node: ForkChoiceNode) -> Uint8:
@@ -530,7 +580,9 @@ def get_payload_status_tiebreaker(store: Store, node: ForkChoiceNode) -> Uint8:
         return node.payload_status
 ```
 
-### New `should_apply_proposer_boost`
+### `should_apply_proposer_boost`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def should_apply_proposer_boost(store: Store) -> bool:
@@ -566,7 +618,9 @@ def should_apply_proposer_boost(store: Store) -> bool:
     return len(equivocations) == 0
 ```
 
-### Modified `get_weight`
+### `get_weight`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_weight(store: Store, node: ForkChoiceNode) -> Gwei:
@@ -594,7 +648,9 @@ def get_weight(store: Store, node: ForkChoiceNode) -> Gwei:
     return attestation_score + proposer_score
 ```
 
-### Modified `get_filtered_node_tree`
+### `get_filtered_node_tree`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_filtered_node_tree(store: Store) -> Sequence[ForkChoiceNode]:
@@ -610,7 +666,9 @@ def get_filtered_node_tree(store: Store) -> Sequence[ForkChoiceNode]:
     return filter_node_tree(store, base)
 ```
 
-### Modified `get_node_children`
+### `get_node_children`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This function is modified to introduce new type of children nodes
 representing *full* and *empty* blocks.
@@ -633,7 +691,9 @@ def get_node_children(store: Store, node: ForkChoiceNode) -> Sequence[ForkChoice
         ]
 ```
 
-### Modified `get_head`
+### `get_head`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: Modified to use `get_payload_status_tiebreaker` to break the ties
 between *full* and *empty* nodes including a guard that ensures that *pending*
@@ -675,14 +735,18 @@ def get_head(store: Store) -> ForkChoiceNode:
         )
 ```
 
-### Modified `get_latest_message_epoch`
+### `get_latest_message_epoch`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_latest_message_epoch(latest_message: LatestMessage) -> Epoch:
     return compute_epoch_at_slot(latest_message.slot)
 ```
 
-### New `execution_payload_envelope_matches_block`
+### `execution_payload_envelope_matches_block`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def execution_payload_envelope_matches_block(
@@ -715,7 +779,9 @@ def execution_payload_envelope_matches_block(
     return True
 ```
 
-### New `verify_execution_payload_envelope`
+### `verify_execution_payload_envelope`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def verify_execution_payload_envelope(
@@ -757,7 +823,9 @@ def verify_execution_payload_envelope(
     )
 ```
 
-### New `is_valid_dependent_root`
+### `is_valid_dependent_root`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_valid_dependent_root(store: Store, root: Root, dependent_slot: Slot) -> bool:
@@ -775,7 +843,9 @@ def is_valid_dependent_root(store: Store, root: Root, dependent_slot: Slot) -> b
     return False
 ```
 
-### Modified `get_attestation_due_ms`
+### `get_attestation_due_ms`
+
+*[Modified in Gloas]*
 
 ```python
 def get_attestation_due_ms() -> Uint64:
@@ -783,7 +853,9 @@ def get_attestation_due_ms() -> Uint64:
     return get_slot_component_duration_ms(ATTESTATION_DUE_BPS_GLOAS)
 ```
 
-### Modified `get_aggregate_due_ms`
+### `get_aggregate_due_ms`
+
+*[Modified in Gloas]*
 
 ```python
 def get_aggregate_due_ms() -> Uint64:
@@ -791,7 +863,9 @@ def get_aggregate_due_ms() -> Uint64:
     return get_slot_component_duration_ms(AGGREGATE_DUE_BPS_GLOAS)
 ```
 
-### Modified `get_sync_message_due_ms`
+### `get_sync_message_due_ms`
+
+*[Modified in Gloas]*
 
 ```python
 def get_sync_message_due_ms() -> Uint64:
@@ -799,7 +873,9 @@ def get_sync_message_due_ms() -> Uint64:
     return get_slot_component_duration_ms(SYNC_MESSAGE_DUE_BPS_GLOAS)
 ```
 
-### Modified `get_contribution_due_ms`
+### `get_contribution_due_ms`
+
+*[Modified in Gloas]*
 
 ```python
 def get_contribution_due_ms() -> Uint64:
@@ -807,14 +883,18 @@ def get_contribution_due_ms() -> Uint64:
     return get_slot_component_duration_ms(CONTRIBUTION_DUE_BPS_GLOAS)
 ```
 
-### New `get_payload_due_ms`
+### `get_payload_due_ms`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_payload_due_ms() -> Uint64:
     return get_slot_component_duration_ms(PAYLOAD_DUE_BPS)
 ```
 
-### New `get_payload_attestation_due_ms`
+### `get_payload_attestation_due_ms`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_payload_attestation_due_ms() -> Uint64:
@@ -823,7 +903,9 @@ def get_payload_attestation_due_ms() -> Uint64:
 
 ### Proposer head and reorg helpers
 
-#### Modified `is_head_late`
+#### `is_head_late`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: The only change is that `store.block_timeliness[root]` now records
 timeliness with respect to two different deadlines. `is_head_late` takes into
@@ -835,7 +917,9 @@ def is_head_late(store: Store, head_root: Root) -> bool:
     return not store.block_timeliness[head_root][ATTESTATION_TIMELINESS_INDEX]
 ```
 
-#### Modified `is_head_weak`
+#### `is_head_weak`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def is_head_weak(store: Store, head_root: Root) -> bool:
@@ -863,7 +947,9 @@ def is_head_weak(store: Store, head_root: Root) -> bool:
     return head_weight < reorg_threshold
 ```
 
-#### Modified `is_parent_strong`
+#### `is_parent_strong`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This function is modified to measure support for the parent beacon block
 root regardless of its payload status.
@@ -879,7 +965,9 @@ def is_parent_strong(store: Store, root: Root) -> bool:
     return parent_weight > parent_threshold
 ```
 
-#### Modified `get_proposer_head`
+#### `get_proposer_head`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This function is modified to preserve the payload status of the parent
 node when a proposer re-org is selected.
@@ -939,7 +1027,9 @@ def get_proposer_head(store: Store, head_node: ForkChoiceNode, slot: Slot) -> Fo
 
 ### `on_attestation` helpers
 
-#### Modified `validate_on_attestation`
+#### `validate_on_attestation`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def validate_on_attestation(store: Store, attestation: Attestation, is_from_block: bool) -> None:
@@ -984,7 +1074,9 @@ def validate_on_attestation(store: Store, attestation: Attestation, is_from_bloc
     assert get_current_slot(store) >= attestation.data.slot + 1
 ```
 
-#### Modified `update_latest_messages`
+#### `update_latest_messages`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: The function `update_latest_messages` is updated to use the attestation
 slot instead of target. Notice that this function is only called on validated
@@ -1014,7 +1106,9 @@ def update_latest_messages(
 
 ### `on_block` helpers
 
-#### Modified `record_block_timeliness`
+#### `record_block_timeliness`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def record_block_timeliness(store: Store, root: Root) -> None:
@@ -1031,7 +1125,9 @@ def record_block_timeliness(store: Store, root: Root) -> None:
     ]
 ```
 
-#### Modified `get_shuffling_dependent_root`
+#### `get_shuffling_dependent_root`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_shuffling_dependent_root(store: Store, root: Root, epoch: Epoch) -> Root:
@@ -1044,7 +1140,9 @@ def get_shuffling_dependent_root(store: Store, root: Root, epoch: Epoch) -> Root
     return get_ancestor(store, node, dependent_slot).root
 ```
 
-#### Modified `update_proposer_boost_root`
+#### `update_proposer_boost_root`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def update_proposer_boost_root(store: Store, head: Root, root: Root) -> None:
@@ -1064,7 +1162,9 @@ def update_proposer_boost_root(store: Store, head: Root, root: Root) -> None:
 
 ## Handlers
 
-### Modified `on_block`
+### `on_block`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: The handler `on_block` is modified to assert that the parent payload has
 been verified (`is_payload_verified`) when the block builds on a full parent. In
@@ -1135,7 +1235,9 @@ def on_block(store: Store, signed_block: SignedBeaconBlock) -> None:
     compute_pulled_up_tip(store, block_root)
 ```
 
-### New `on_execution_payload_envelope`
+### `on_execution_payload_envelope`
+
+*[New in Gloas:EIP7732]*
 
 The handler `on_execution_payload_envelope` is called when the node receives a
 `SignedExecutionPayloadEnvelope` to sync.
@@ -1164,7 +1266,9 @@ def on_execution_payload_envelope(
     store.payloads[envelope.beacon_block_root] = envelope
 ```
 
-### New `on_payload_attestation_message`
+### `on_payload_attestation_message`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def on_payload_attestation_message(

@@ -5,11 +5,11 @@
 - [Introduction](#introduction)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
-    - [Modified `notify_forkchoice_updated`](#modified-notify_forkchoice_updated)
+    - [`notify_forkchoice_updated`](#notify_forkchoice_updated)
 - [Helpers](#helpers)
-  - [Modified `PayloadAttributes`](#modified-payloadattributes)
+  - [`PayloadAttributes`](#payloadattributes)
 - [Handlers](#handlers)
-  - [Modified `on_block`](#modified-on_block)
+  - [`on_block`](#on_block)
 
 <!-- mdformat-toc end -->
 
@@ -24,7 +24,9 @@ Unless stated explicitly, all prior functionality from
 
 ### `ExecutionEngine`
 
-#### Modified `notify_forkchoice_updated`
+#### `notify_forkchoice_updated`
+
+*[Modified in Capella]*
 
 The only change made is to the `PayloadAttributes` container through the
 addition of `withdrawals`. Otherwise, `notify_forkchoice_updated` inherits all
@@ -42,7 +44,9 @@ def notify_forkchoice_updated(
 
 ## Helpers
 
-### Modified `PayloadAttributes`
+### `PayloadAttributes`
+
+*[Modified in Capella]*
 
 `PayloadAttributes` is extended with the `withdrawals` field.
 
@@ -58,7 +62,9 @@ class PayloadAttributes:
 
 ## Handlers
 
-### Modified `on_block`
+### `on_block`
+
+*[Modified in Capella]*
 
 *Note*: The only modification is the deletion of the verification of merge
 transition block conditions.

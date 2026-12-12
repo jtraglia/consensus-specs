@@ -6,10 +6,10 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [New `GetInclusionListResponse`](#new-getinclusionlistresponse)
+  - [`GetInclusionListResponse`](#getinclusionlistresponse)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
-    - [New `get_inclusion_list`](#new-get_inclusion_list)
+    - [`get_inclusion_list`](#get_inclusion_list)
 - [Validator assignments](#validator-assignments)
   - [Inclusion list committee](#inclusion-list-committee)
   - [Lookahead](#lookahead)
@@ -32,7 +32,9 @@ validator" to implement EIP-7805.
 
 ## Helpers
 
-### New `GetInclusionListResponse`
+### `GetInclusionListResponse`
+
+*[New in EIP7805]*
 
 ```python
 @dataclass
@@ -50,7 +52,9 @@ protocol for use as an inclusion list committee member.
 The body of this function is implementation dependent. The Engine API may be
 used to implement it with an external execution engine.
 
-#### New `get_inclusion_list`
+#### `get_inclusion_list`
+
+*[New in EIP7805]*
 
 *Note*: `get_inclusion_list` returns `GetInclusionListResponse` with the most
 recent inclusion list transactions that has been built based on the latest view
@@ -66,6 +70,8 @@ def get_inclusion_list(self: ExecutionEngine) -> GetInclusionListResponse:
 ## Validator assignments
 
 ### Inclusion list committee
+
+*[New in EIP7805]*
 
 A validator may be a member of the new inclusion list committee for a given
 slot. To check for inclusion list committee assignments, use
@@ -123,6 +129,8 @@ and non-equivocating inclusion lists they have observed.
   and `store` is the fork choice store.
 
 ##### ExecutionPayload
+
+*[Modified in EIP7805]*
 
 `prepare_execution_payload` is updated from the Gloas specification to provide
 the inclusion list transactions.
@@ -202,6 +210,8 @@ against the block for the current slot if it has been processed and confirmed as
 head, or against the local head returned by `get_head()` otherwise.
 
 #### Constructing the `SignedInclusionList`
+
+*[New in EIP7805]*
 
 A validator constructs the `signed_inclusion_list` with
 `get_signed_inclusion_list` for the assigned `slot` returned by

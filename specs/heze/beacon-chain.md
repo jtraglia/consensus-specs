@@ -6,47 +6,45 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `ValidatorPQRegistrationRequests`](#new-validatorpqregistrationrequests)
-  - [New `ValidatorPQRegistrations`](#new-validatorpqregistrations)
-  - [New `BuilderPQRegistrationRequests`](#new-builderpqregistrationrequests)
-  - [New `BuilderPQRegistrations`](#new-builderpqregistrations)
+  - [`ValidatorPQRegistrationRequests`](#validatorpqregistrationrequests)
+  - [`ValidatorPQRegistrations`](#validatorpqregistrations)
+  - [`BuilderPQRegistrationRequests`](#builderpqregistrationrequests)
+  - [`BuilderPQRegistrations`](#builderpqregistrations)
 - [Constants](#constants)
   - [Execution-layer triggered requests](#execution-layer-triggered-requests)
 - [Presets](#presets)
   - [Execution](#execution)
 - [Containers](#containers)
-  - [New containers](#new-containers)
-    - [`ValidatorPQRegistrationRequest`](#validatorpqregistrationrequest)
-    - [`ValidatorPQRegistration`](#validatorpqregistration)
-    - [`BuilderPQRegistrationRequest`](#builderpqregistrationrequest)
-    - [`BuilderPQRegistration`](#builderpqregistration)
-  - [Modified containers](#modified-containers)
-    - [`BeaconBlockBody`](#beaconblockbody)
-    - [`BeaconState`](#beaconstate)
-    - [`ExecutionRequests`](#executionrequests)
+  - [`ValidatorPQRegistrationRequest`](#validatorpqregistrationrequest)
+  - [`ValidatorPQRegistration`](#validatorpqregistration)
+  - [`BuilderPQRegistrationRequest`](#builderpqregistrationrequest)
+  - [`BuilderPQRegistration`](#builderpqregistration)
+  - [`BeaconBlockBody`](#beaconblockbody)
+  - [`BeaconState`](#beaconstate)
+  - [`ExecutionRequests`](#executionrequests)
 - [Helpers](#helpers)
   - [Beacon state mutators](#beacon-state-mutators)
-    - [New `remove_validator_pq_registration`](#new-remove_validator_pq_registration)
-    - [New `remove_builder_pq_registration`](#new-remove_builder_pq_registration)
-    - [Modified `initiate_validator_exit`](#modified-initiate_validator_exit)
-    - [Modified `initiate_validator_consolidation`](#modified-initiate_validator_consolidation)
-    - [Modified `initiate_builder_exit`](#modified-initiate_builder_exit)
+    - [`remove_validator_pq_registration`](#remove_validator_pq_registration)
+    - [`remove_builder_pq_registration`](#remove_builder_pq_registration)
+    - [`initiate_validator_exit`](#initiate_validator_exit)
+    - [`initiate_validator_consolidation`](#initiate_validator_consolidation)
+    - [`initiate_builder_exit`](#initiate_builder_exit)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Epoch processing](#epoch-processing)
-    - [Modified `apply_pending_deposit`](#modified-apply_pending_deposit)
-    - [Modified `process_epoch`](#modified-process_epoch)
+    - [`apply_pending_deposit`](#apply_pending_deposit)
+    - [`process_epoch`](#process_epoch)
   - [Block processing](#block-processing)
-    - [Modified `process_block`](#modified-process_block)
+    - [`process_block`](#process_block)
     - [Parent execution payload](#parent-execution-payload)
-      - [Modified `apply_parent_execution_payload`](#modified-apply_parent_execution_payload)
-      - [Modified `process_parent_execution_payload`](#modified-process_parent_execution_payload)
+      - [`apply_parent_execution_payload`](#apply_parent_execution_payload)
+      - [`process_parent_execution_payload`](#process_parent_execution_payload)
     - [Execution payload](#execution-payload)
-      - [Modified `get_execution_requests_list`](#modified-get_execution_requests_list)
+      - [`get_execution_requests_list`](#get_execution_requests_list)
     - [Operations](#operations)
       - [Validator PQ registration requests](#validator-pq-registration-requests)
-        - [New `process_validator_pq_registration_request`](#new-process_validator_pq_registration_request)
+        - [`process_validator_pq_registration_request`](#process_validator_pq_registration_request)
       - [Builder PQ registration requests](#builder-pq-registration-requests)
-        - [New `process_builder_pq_registration_request`](#new-process_builder_pq_registration_request)
+        - [`process_builder_pq_registration_request`](#process_builder_pq_registration_request)
 
 <!-- mdformat-toc end -->
 
@@ -67,7 +65,9 @@ from the latest published version of the EIPs.
 
 ## Types
 
-### New `ValidatorPQRegistrationRequests`
+### `ValidatorPQRegistrationRequests`
+
+*[New in Heze:EIP8483]*
 
 ```python
 class ValidatorPQRegistrationRequests(ProgressiveList[ValidatorPQRegistrationRequest]):
@@ -78,7 +78,9 @@ class ValidatorPQRegistrationRequests(ProgressiveList[ValidatorPQRegistrationReq
     LIMIT = MAX_VALIDATOR_PQ_REGISTRATION_REQUESTS_PER_PAYLOAD
 ```
 
-### New `ValidatorPQRegistrations`
+### `ValidatorPQRegistrations`
+
+*[New in Heze:EIP8483]*
 
 ```python
 class ValidatorPQRegistrations(ProgressiveList[ValidatorPQRegistration]):
@@ -89,7 +91,9 @@ class ValidatorPQRegistrations(ProgressiveList[ValidatorPQRegistration]):
     LIMIT = None
 ```
 
-### New `BuilderPQRegistrationRequests`
+### `BuilderPQRegistrationRequests`
+
+*[New in Heze:EIP8483]*
 
 ```python
 class BuilderPQRegistrationRequests(ProgressiveList[BuilderPQRegistrationRequest]):
@@ -100,7 +104,9 @@ class BuilderPQRegistrationRequests(ProgressiveList[BuilderPQRegistrationRequest
     LIMIT = MAX_BUILDER_PQ_REGISTRATION_REQUESTS_PER_PAYLOAD
 ```
 
-### New `BuilderPQRegistrations`
+### `BuilderPQRegistrations`
+
+*[New in Heze:EIP8483]*
 
 ```python
 class BuilderPQRegistrations(ProgressiveList[BuilderPQRegistration]):
@@ -115,6 +121,8 @@ class BuilderPQRegistrations(ProgressiveList[BuilderPQRegistration]):
 
 ### Execution-layer triggered requests
 
+*[New in Heze:EIP8483]*
+
 | Name                                     | Value            |
 | ---------------------------------------- | ---------------- |
 | `VALIDATOR_PQ_REGISTRATION_REQUEST_TYPE` | `Bytes1("0x05")` |
@@ -124,6 +132,8 @@ class BuilderPQRegistrations(ProgressiveList[BuilderPQRegistration]):
 
 ### Execution
 
+*[New in Heze:EIP8483]*
+
 | Name                                                 | Value                     |
 | ---------------------------------------------------- | ------------------------- |
 | `MAX_VALIDATOR_PQ_REGISTRATION_REQUESTS_PER_PAYLOAD` | `Uint64(2**10)` (= 1,024) |
@@ -131,9 +141,9 @@ class BuilderPQRegistrations(ProgressiveList[BuilderPQRegistration]):
 
 ## Containers
 
-### New containers
+### `ValidatorPQRegistrationRequest`
 
-#### `ValidatorPQRegistrationRequest`
+*[New in Heze:EIP8483]*
 
 *Note*: The SSZ serialization of `ValidatorPQRegistrationRequest` is the
 140-byte record returned by the validator predeploy contract. A validator
@@ -147,7 +157,9 @@ class ValidatorPQRegistrationRequest(Container):
     pq_data: Bytes72
 ```
 
-#### `ValidatorPQRegistration`
+### `ValidatorPQRegistration`
+
+*[New in Heze:EIP8483]*
 
 ```python
 class ValidatorPQRegistration(Container):
@@ -155,7 +167,9 @@ class ValidatorPQRegistration(Container):
     pq_data: Bytes72
 ```
 
-#### `BuilderPQRegistrationRequest`
+### `BuilderPQRegistrationRequest`
+
+*[New in Heze:EIP8483]*
 
 *Note*: The SSZ serialization of `BuilderPQRegistrationRequest` is the 104-byte
 record returned by the builder predeploy contract. A builder registers only 36
@@ -169,7 +183,9 @@ class BuilderPQRegistrationRequest(Container):
     pq_data: Bytes36
 ```
 
-#### `BuilderPQRegistration`
+### `BuilderPQRegistration`
+
+*[New in Heze:EIP8483]*
 
 *Note*: Builder registrations are keyed by public key rather than index, because
 a builder index is reused once its builder has withdrawn.
@@ -180,9 +196,9 @@ class BuilderPQRegistration(Container):
     pq_data: Bytes36
 ```
 
-### Modified containers
+### `BeaconBlockBody`
 
-#### `BeaconBlockBody`
+*[Modified in Heze:EIP8015]*
 
 ```python
 class BeaconBlockBody(ProgressiveContainer):
@@ -205,7 +221,9 @@ class BeaconBlockBody(ProgressiveContainer):
     parent_execution_requests: ExecutionRequests
 ```
 
-#### `BeaconState`
+### `BeaconState`
+
+*[Modified in Heze:EIP8015:EIP8483]*
 
 *Note*: This specification gives the PQ material in `validator_pq_registrations`
 and `builder_pq_registrations` no meaning beyond requiring its first 36 bytes to
@@ -272,7 +290,9 @@ class BeaconState(ProgressiveContainer):
     builder_pq_registrations: BuilderPQRegistrations
 ```
 
-#### `ExecutionRequests`
+### `ExecutionRequests`
+
+*[Modified in Heze:EIP8483]*
 
 ```python
 class ExecutionRequests(ProgressiveContainer):
@@ -293,7 +313,9 @@ class ExecutionRequests(ProgressiveContainer):
 
 ### Beacon state mutators
 
-#### New `remove_validator_pq_registration`
+#### `remove_validator_pq_registration`
+
+*[New in Heze:EIP8483]*
 
 ```python
 def remove_validator_pq_registration(state: BeaconState, validator_index: ValidatorIndex) -> None:
@@ -305,7 +327,9 @@ def remove_validator_pq_registration(state: BeaconState, validator_index: Valida
             return
 ```
 
-#### New `remove_builder_pq_registration`
+#### `remove_builder_pq_registration`
+
+*[New in Heze:EIP8483]*
 
 ```python
 def remove_builder_pq_registration(state: BeaconState, builder_pubkey: BLSPubkey) -> None:
@@ -317,7 +341,9 @@ def remove_builder_pq_registration(state: BeaconState, builder_pubkey: BLSPubkey
             return
 ```
 
-#### Modified `initiate_validator_exit`
+#### `initiate_validator_exit`
+
+*[Modified in Heze:EIP8483]*
 
 ```python
 def initiate_validator_exit(state: BeaconState, index: ValidatorIndex) -> None:
@@ -340,7 +366,9 @@ def initiate_validator_exit(state: BeaconState, index: ValidatorIndex) -> None:
     remove_validator_pq_registration(state, index)
 ```
 
-#### Modified `initiate_validator_consolidation`
+#### `initiate_validator_consolidation`
+
+*[Modified in Heze:EIP8483]*
 
 ```python
 def initiate_validator_consolidation(
@@ -365,7 +393,9 @@ def initiate_validator_consolidation(
     remove_validator_pq_registration(state, source_index)
 ```
 
-#### Modified `initiate_builder_exit`
+#### `initiate_builder_exit`
+
+*[Modified in Heze:EIP8483]*
 
 ```python
 def initiate_builder_exit(state: BeaconState, builder_index: BuilderIndex) -> None:
@@ -384,7 +414,9 @@ def initiate_builder_exit(state: BeaconState, builder_index: BuilderIndex) -> No
 
 ### Epoch processing
 
-#### Modified `apply_pending_deposit`
+#### `apply_pending_deposit`
+
+*[Modified in Heze:EIP8365]*
 
 *Note*: Deposits that would create new validators with BLS withdrawal
 credentials are skipped without a refund, including deposits submitted before
@@ -413,7 +445,9 @@ def apply_pending_deposit(state: BeaconState, deposit: PendingDeposit) -> None:
         increase_balance(state, validator_index, deposit.amount)
 ```
 
-#### Modified `process_epoch`
+#### `process_epoch`
+
+*[Modified in Heze:EIP8015]*
 
 *Note*: `process_epoch` removes call to `process_eth1_data_reset`.
 
@@ -441,7 +475,9 @@ def process_epoch(state: BeaconState) -> None:
 
 ### Block processing
 
-#### Modified `process_block`
+#### `process_block`
+
+*[Modified in Heze:EIP8015]*
 
 *Note*: `process_block` removes call to `process_eth1_data`.
 
@@ -462,7 +498,9 @@ def process_block(state: BeaconState, block: BeaconBlock) -> None:
 
 #### Parent execution payload
 
-##### Modified `apply_parent_execution_payload`
+##### `apply_parent_execution_payload`
+
+*[Modified in Heze:EIP8483]*
 
 *Note*: This function queues the builder payment, processes the parent's
 execution requests, updates payload availability, and updates the latest block
@@ -518,7 +556,9 @@ def apply_parent_execution_payload(
     state.latest_block_hash = parent_bid.block_hash
 ```
 
-##### Modified `process_parent_execution_payload`
+##### `process_parent_execution_payload`
+
+*[Modified in Heze:EIP8483]*
 
 *Note*: The first block after the fork may build on a full parent from before
 the fork, whose bid commits to the Gloas `ExecutionRequests` type. Its execution
@@ -561,7 +601,9 @@ def process_parent_execution_payload(state: BeaconState, block: BeaconBlock) -> 
 
 #### Execution payload
 
-##### Modified `get_execution_requests_list`
+##### `get_execution_requests_list`
+
+*[Modified in Heze:EIP8483]*
 
 ```python
 def get_execution_requests_list(execution_requests: ExecutionRequests) -> Sequence[bytes]:
@@ -588,7 +630,9 @@ def get_execution_requests_list(execution_requests: ExecutionRequests) -> Sequen
 
 ##### Validator PQ registration requests
 
-###### New `process_validator_pq_registration_request`
+###### `process_validator_pq_registration_request`
+
+*[New in Heze:EIP8483]*
 
 *Note*: Invalid requests are ignored. Validators with `0x00` withdrawal
 credentials cannot register, and must switch to `0x01` or `0x02` credentials
@@ -648,7 +692,9 @@ def process_validator_pq_registration_request(
 
 ##### Builder PQ registration requests
 
-###### New `process_builder_pq_registration_request`
+###### `process_builder_pq_registration_request`
+
+*[New in Heze:EIP8483]*
 
 *Note*: Invalid requests are ignored. Pending and active builders can register
 PQ material, as long as the request comes from their execution address and its

@@ -17,6 +17,8 @@ the Altair upgrade, introducing light client support and other improvements.
 
 ## Configs
 
+*[New in Altair]*
+
 | Name                  | Value                                         |
 | --------------------- | --------------------------------------------- |
 | `ALTAIR_FORK_VERSION` | `Version("0x01000000")`                       |
@@ -32,6 +34,8 @@ The fork is triggered at epoch `ALTAIR_FORK_EPOCH`.
 applied to transition the genesis state to this fork.
 
 ### Upgrading the state
+
+*[New in Altair]*
 
 If `state.slot % SLOTS_PER_EPOCH == 0` and
 `compute_epoch_at_slot(state.slot) == ALTAIR_FORK_EPOCH`, an irregular state

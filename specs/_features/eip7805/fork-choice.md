@@ -9,19 +9,19 @@
   - [Time parameters](#time-parameters)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
-    - [New `is_inclusion_list_satisfied`](#new-is_inclusion_list_satisfied)
-    - [Modified `notify_forkchoice_updated`](#modified-notify_forkchoice_updated)
+    - [`is_inclusion_list_satisfied`](#is_inclusion_list_satisfied)
+    - [`notify_forkchoice_updated`](#notify_forkchoice_updated)
 - [Helpers](#helpers)
-  - [Modified `PayloadAttributes`](#modified-payloadattributes)
-  - [Modified `Store`](#modified-store)
-  - [Modified `get_forkchoice_store`](#modified-get_forkchoice_store)
-  - [New `record_payload_inclusion_list_satisfaction`](#new-record_payload_inclusion_list_satisfaction)
-  - [New `is_payload_inclusion_list_satisfied`](#new-is_payload_inclusion_list_satisfied)
-  - [Modified `should_extend_payload`](#modified-should_extend_payload)
-  - [New `get_inclusion_list_due_ms`](#new-get_inclusion_list_due_ms)
+  - [`PayloadAttributes`](#payloadattributes)
+  - [`Store`](#store)
+  - [`get_forkchoice_store`](#get_forkchoice_store)
+  - [`record_payload_inclusion_list_satisfaction`](#record_payload_inclusion_list_satisfaction)
+  - [`is_payload_inclusion_list_satisfied`](#is_payload_inclusion_list_satisfied)
+  - [`should_extend_payload`](#should_extend_payload)
+  - [`get_inclusion_list_due_ms`](#get_inclusion_list_due_ms)
 - [Handlers](#handlers)
-  - [New `on_inclusion_list`](#new-on_inclusion_list)
-  - [Modified `on_execution_payload_envelope`](#modified-on_execution_payload_envelope)
+  - [`on_inclusion_list`](#on_inclusion_list)
+  - [`on_execution_payload_envelope`](#on_execution_payload_envelope)
 
 <!-- mdformat-toc end -->
 
@@ -32,6 +32,8 @@ This is the modification of the fork choice accompanying EIP-7805.
 ## Configs
 
 ### Time parameters
+
+*[New in EIP7805]*
 
 | Name                     | Value          | Duration                  |
 | ------------------------ | -------------- | ------------------------- |
@@ -48,7 +50,9 @@ validation.
 The body of this function is implementation dependent. The Engine API may be
 used to implement it with an external execution engine.
 
-#### New `is_inclusion_list_satisfied`
+#### `is_inclusion_list_satisfied`
+
+*[New in EIP7805]*
 
 ```python
 def is_inclusion_list_satisfied(
@@ -62,7 +66,9 @@ def is_inclusion_list_satisfied(
     """
 ```
 
-#### Modified `notify_forkchoice_updated`
+#### `notify_forkchoice_updated`
+
+*[Modified in EIP7805]*
 
 *Note*: The only change made is to the `PayloadAttributes` container through the
 addition of `inclusion_list_transactions`. Otherwise,
@@ -86,7 +92,9 @@ def notify_forkchoice_updated(
 
 ## Helpers
 
-### Modified `PayloadAttributes`
+### `PayloadAttributes`
+
+*[Modified in EIP7805]*
 
 `PayloadAttributes` is extended with the `inclusion_list_transactions` field.
 
@@ -104,7 +112,9 @@ class PayloadAttributes:
     inclusion_list_transactions: Sequence[Transaction]
 ```
 
-### Modified `Store`
+### `Store`
+
+*[Modified in EIP7805]*
 
 *Note*: `Store` is modified to track whether the execution payloads satisfy the
 inclusion list constraints.
@@ -133,7 +143,9 @@ class Store:
     payload_inclusion_list_satisfaction: dict[Root, bool]
 ```
 
-### Modified `get_forkchoice_store`
+### `get_forkchoice_store`
+
+*[Modified in EIP7805]*
 
 ```python
 def get_forkchoice_store(anchor_state: BeaconState, anchor_block: BeaconBlock) -> Store:
@@ -166,7 +178,9 @@ def get_forkchoice_store(anchor_state: BeaconState, anchor_block: BeaconBlock) -
     )
 ```
 
-### New `record_payload_inclusion_list_satisfaction`
+### `record_payload_inclusion_list_satisfaction`
+
+*[New in EIP7805]*
 
 *Note*: Payloads declared `VALID` by an execution engine and recorded as
 satisfying the inclusion list constraints SHOULD NOT be marked as unsatisfied
@@ -176,7 +190,7 @@ even if their associated `InclusionList`s have subsequently been pruned.
 inclusion list constraints. When the `NOT_VALIDATED` payload transitions to
 `VALID`, whether the payload satisfies the inclusion list constraints MUST be
 recorded according to the
-[Optimistic sync](./optimistic-sync.md#new-how-to-track-inclusion-list-satisfaction)
+[Optimistic sync](./optimistic-sync.md#how-to-track-inclusion-list-satisfaction)
 specification.
 
 *Note*: Whether a payload satisfies the inclusion list constraints MUST NOT
@@ -201,7 +215,9 @@ def record_payload_inclusion_list_satisfaction(
     store.payload_inclusion_list_satisfaction[root] = is_inclusion_list_satisfied
 ```
 
-### New `is_payload_inclusion_list_satisfied`
+### `is_payload_inclusion_list_satisfied`
+
+*[New in EIP7805]*
 
 ```python
 def is_payload_inclusion_list_satisfied(store: Store, root: Root) -> bool:
@@ -220,7 +236,9 @@ def is_payload_inclusion_list_satisfied(store: Store, root: Root) -> bool:
     return store.payload_inclusion_list_satisfaction[root]
 ```
 
-### Modified `should_extend_payload`
+### `should_extend_payload`
+
+*[Modified in EIP7805]*
 
 *Note*: `should_extend_payload` is modified to not extend a payload if it does
 not satisfy the inclusion list constraints.
@@ -244,7 +262,9 @@ def should_extend_payload(store: Store, root: Root) -> bool:
     )
 ```
 
-### New `get_inclusion_list_due_ms`
+### `get_inclusion_list_due_ms`
+
+*[New in EIP7805]*
 
 ```python
 def get_inclusion_list_due_ms() -> Uint64:
@@ -253,7 +273,9 @@ def get_inclusion_list_due_ms() -> Uint64:
 
 ## Handlers
 
-### New `on_inclusion_list`
+### `on_inclusion_list`
+
+*[New in EIP7805]*
 
 *Note*: A new handler `on_inclusion_list` is called whenever an inclusion list
 is received. Any call to this handler that triggers an unhandled exception
@@ -312,7 +334,9 @@ def on_inclusion_list(store: Store, signed_inclusion_list: SignedInclusionList) 
     process_inclusion_list(get_inclusion_list_store(), signed_inclusion_list, is_timely)
 ```
 
-### Modified `on_execution_payload_envelope`
+### `on_execution_payload_envelope`
+
+*[Modified in EIP7805]*
 
 ```python
 def on_execution_payload_envelope(

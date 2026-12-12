@@ -9,7 +9,7 @@
 - [Table of contents](#table-of-contents)
 - [Introduction](#introduction)
 - [Proof engine](#proof-engine)
-  - [New `verify_execution_proof`](#new-verify_execution_proof)
+  - [`verify_execution_proof`](#verify_execution_proof)
 
 <!-- mdformat-toc end -->
 
@@ -23,7 +23,9 @@ stateless validation of execution payloads through execution proofs.
 The implementation-dependent `ProofEngine` protocol encapsulates proof
 verification through `self.verify_execution_proof`.
 
-### New `verify_execution_proof`
+### `verify_execution_proof`
+
+*[New in EIP8025]*
 
 ```python
 def verify_execution_proof(

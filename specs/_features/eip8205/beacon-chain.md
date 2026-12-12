@@ -6,41 +6,39 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `PreregistrationRequests`](#new-preregistrationrequests)
-  - [New `ValidatorPreregistrations`](#new-validatorpreregistrations)
+  - [`PreregistrationRequests`](#preregistrationrequests)
+  - [`ValidatorPreregistrations`](#validatorpreregistrations)
 - [Constants](#constants)
   - [Domains](#domains)
   - [Execution-layer triggered requests](#execution-layer-triggered-requests)
 - [Presets](#presets)
   - [Execution](#execution)
 - [Containers](#containers)
-  - [Modified containers](#modified-containers)
-    - [`BeaconState`](#beaconstate)
-    - [`ExecutionRequests`](#executionrequests)
-  - [New containers](#new-containers)
-    - [`ValidatorPreregistration`](#validatorpreregistration)
-    - [`PreregistrationRequest`](#preregistrationrequest)
-    - [`StoredPreregistration`](#storedpreregistration)
+  - [`BeaconState`](#beaconstate)
+  - [`ExecutionRequests`](#executionrequests)
+  - [`ValidatorPreregistration`](#validatorpreregistration)
+  - [`PreregistrationRequest`](#preregistrationrequest)
+  - [`StoredPreregistration`](#storedpreregistration)
 - [Helper functions](#helper-functions)
   - [Predicates](#predicates)
-    - [New `is_valid_preregistration_signature`](#new-is_valid_preregistration_signature)
-    - [New `is_active_preregistration`](#new-is_active_preregistration)
+    - [`is_valid_preregistration_signature`](#is_valid_preregistration_signature)
+    - [`is_active_preregistration`](#is_active_preregistration)
   - [Misc](#misc)
-    - [New `get_stored_preregistration_index`](#new-get_stored_preregistration_index)
-    - [New `get_active_preregistration`](#new-get_active_preregistration)
-    - [New `remove_stored_preregistration`](#new-remove_stored_preregistration)
+    - [`get_stored_preregistration_index`](#get_stored_preregistration_index)
+    - [`get_active_preregistration`](#get_active_preregistration)
+    - [`remove_stored_preregistration`](#remove_stored_preregistration)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Epoch processing](#epoch-processing)
-    - [Modified `process_epoch`](#modified-process_epoch)
-    - [New `process_preregistration_expiry`](#new-process_preregistration_expiry)
+    - [`process_epoch`](#process_epoch)
+    - [`process_preregistration_expiry`](#process_preregistration_expiry)
   - [Block processing](#block-processing)
     - [Execution payload](#execution-payload)
-      - [Modified `get_execution_requests_list`](#modified-get_execution_requests_list)
+      - [`get_execution_requests_list`](#get_execution_requests_list)
     - [Operations](#operations)
-      - [New `process_preregistration_request`](#new-process_preregistration_request)
-      - [Modified `process_deposit_request`](#modified-process_deposit_request)
+      - [`process_preregistration_request`](#process_preregistration_request)
+      - [`process_deposit_request`](#process_deposit_request)
     - [Parent execution payload](#parent-execution-payload)
-      - [Modified `apply_parent_execution_payload`](#modified-apply_parent_execution_payload)
+      - [`apply_parent_execution_payload`](#apply_parent_execution_payload)
 
 <!-- mdformat-toc end -->
 
@@ -62,7 +60,9 @@ withdrawal credentials match the binding and its signature is valid.
 
 ## Types
 
-### New `PreregistrationRequests`
+### `PreregistrationRequests`
+
+*[New in EIP8205]*
 
 ```python
 class PreregistrationRequests(ProgressiveList[PreregistrationRequest]):
@@ -73,7 +73,9 @@ class PreregistrationRequests(ProgressiveList[PreregistrationRequest]):
     LIMIT = MAX_PREREGISTRATION_REQUESTS_PER_PAYLOAD
 ```
 
-### New `ValidatorPreregistrations`
+### `ValidatorPreregistrations`
+
+*[New in EIP8205]*
 
 ```python
 class ValidatorPreregistrations(ProgressiveList[StoredPreregistration]):
@@ -89,6 +91,8 @@ class ValidatorPreregistrations(ProgressiveList[StoredPreregistration]):
 
 ### Domains
 
+*[New in EIP8205]*
+
 *Note*: Preregistration signatures use a fork-agnostic domain computed with
 `compute_domain`, so a preregistration signed once remains valid across fork
 boundaries, like a deposit signature. Unlike deposit signatures, the domain is
@@ -101,6 +105,8 @@ cross-network replay.
 
 ### Execution-layer triggered requests
 
+*[New in EIP8205]*
+
 | Name                           | Value            |
 | ------------------------------ | ---------------- |
 | `PREREGISTRATION_REQUEST_TYPE` | `Bytes1("0x07")` |
@@ -108,6 +114,8 @@ cross-network replay.
 ## Presets
 
 ### Execution
+
+*[New in EIP8205]*
 
 | Name                                       | Value                       |
 | ------------------------------------------ | --------------------------- |
@@ -117,9 +125,9 @@ cross-network replay.
 
 ## Containers
 
-### Modified containers
+### `BeaconState`
 
-#### `BeaconState`
+*[Modified in EIP8205]*
 
 ```python
 class BeaconState(ProgressiveContainer):
@@ -173,7 +181,9 @@ class BeaconState(ProgressiveContainer):
     validator_preregistrations: ValidatorPreregistrations
 ```
 
-#### `ExecutionRequests`
+### `ExecutionRequests`
+
+*[Modified in EIP8205]*
 
 ```python
 class ExecutionRequests(ProgressiveContainer):
@@ -190,9 +200,9 @@ class ExecutionRequests(ProgressiveContainer):
     preregistrations: PreregistrationRequests
 ```
 
-### New containers
+### `ValidatorPreregistration`
 
-#### `ValidatorPreregistration`
+*[New in EIP8205]*
 
 *Note*: This is the signing container for preregistration signatures.
 
@@ -202,7 +212,9 @@ class ValidatorPreregistration(Container):
     withdrawal_credentials: Bytes32
 ```
 
-#### `PreregistrationRequest`
+### `PreregistrationRequest`
+
+*[New in EIP8205]*
 
 ```python
 class PreregistrationRequest(Container):
@@ -211,7 +223,9 @@ class PreregistrationRequest(Container):
     signature: BLSSignature
 ```
 
-#### `StoredPreregistration`
+### `StoredPreregistration`
+
+*[New in EIP8205]*
 
 *Note*: `expiry_slot` is the absolute deadline computed when the preregistration
 is stored. A later change to `PREREGISTRATION_EXPIRY_SLOTS` therefore affects
@@ -228,7 +242,9 @@ class StoredPreregistration(Container):
 
 ### Predicates
 
-#### New `is_valid_preregistration_signature`
+#### `is_valid_preregistration_signature`
+
+*[New in EIP8205]*
 
 ```python
 def is_valid_preregistration_signature(state: BeaconState, request: PreregistrationRequest) -> bool:
@@ -244,7 +260,9 @@ def is_valid_preregistration_signature(state: BeaconState, request: Preregistrat
     return bls.Verify(request.pubkey, signing_root, request.signature)
 ```
 
-#### New `is_active_preregistration`
+#### `is_active_preregistration`
+
+*[New in EIP8205]*
 
 *Note*: Activity is evaluated against the slot of the outstanding parent
 payload, whose execution requests are the ones being applied during block
@@ -269,7 +287,9 @@ removed record: consumed records can be tombstoned during request processing and
 the list compacted in a single pass per block, which produces an identical
 post-state.
 
-#### New `get_stored_preregistration_index`
+#### `get_stored_preregistration_index`
+
+*[New in EIP8205]*
 
 ```python
 def get_stored_preregistration_index(state: BeaconState, pubkey: BLSPubkey) -> Uint64 | None:
@@ -279,7 +299,9 @@ def get_stored_preregistration_index(state: BeaconState, pubkey: BLSPubkey) -> U
     return None
 ```
 
-#### New `get_active_preregistration`
+#### `get_active_preregistration`
+
+*[New in EIP8205]*
 
 ```python
 def get_active_preregistration(
@@ -294,7 +316,9 @@ def get_active_preregistration(
     return preregistration
 ```
 
-#### New `remove_stored_preregistration`
+#### `remove_stored_preregistration`
+
+*[New in EIP8205]*
 
 ```python
 def remove_stored_preregistration(state: BeaconState, pubkey: BLSPubkey) -> None:
@@ -311,7 +335,9 @@ def remove_stored_preregistration(state: BeaconState, pubkey: BLSPubkey) -> None
 
 ### Epoch processing
 
-#### Modified `process_epoch`
+#### `process_epoch`
+
+*[Modified in EIP8205]*
 
 ```python
 def process_epoch(state: BeaconState) -> None:
@@ -335,7 +361,9 @@ def process_epoch(state: BeaconState) -> None:
     process_preregistration_expiry(state)
 ```
 
-#### New `process_preregistration_expiry`
+#### `process_preregistration_expiry`
+
+*[New in EIP8205]*
 
 *Note*: The sweep is garbage collection only: bindings are enforced through
 `is_active_preregistration`, so its timing has no effect on whether a binding is
@@ -360,7 +388,9 @@ def process_preregistration_expiry(state: BeaconState) -> None:
 
 #### Execution payload
 
-##### Modified `get_execution_requests_list`
+##### `get_execution_requests_list`
+
+*[Modified in EIP8205]*
 
 ```python
 def get_execution_requests_list(execution_requests: ExecutionRequests) -> Sequence[bytes]:
@@ -385,7 +415,9 @@ def get_execution_requests_list(execution_requests: ExecutionRequests) -> Sequen
 
 #### Operations
 
-##### New `process_preregistration_request`
+##### `process_preregistration_request`
+
+*[New in EIP8205]*
 
 ```python
 def process_preregistration_request(state: BeaconState, request: PreregistrationRequest) -> None:
@@ -431,7 +463,9 @@ def process_preregistration_request(state: BeaconState, request: Preregistration
         state.validator_preregistrations.append(preregistration)
 ```
 
-##### Modified `process_deposit_request`
+##### `process_deposit_request`
+
+*[Modified in EIP8205]*
 
 *Note*: The function `process_deposit_request` is modified to enforce an active
 preregistration binding.
@@ -467,7 +501,9 @@ def process_deposit_request(state: BeaconState, deposit_request: DepositRequest)
 
 #### Parent execution payload
 
-##### Modified `apply_parent_execution_payload`
+##### `apply_parent_execution_payload`
+
+*[Modified in EIP8205]*
 
 *Note*: Preregistrations are processed last so that a deposit and a
 preregistration for the same pubkey in one execution payload retain the

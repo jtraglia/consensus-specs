@@ -6,31 +6,31 @@
 - [Presets](#presets)
 - [Configs](#configs)
 - [Types](#types)
-  - [Modified `BeaconBlockRoots`](#modified-beaconblockroots)
-  - [Modified `SignedBeaconBlocks`](#modified-signedbeaconblocks)
-  - [New `BlobIdentifiers`](#new-blobidentifiers)
-  - [New `BlobSidecars`](#new-blobsidecars)
-  - [New `KZGCommitmentInclusionProof`](#new-kzgcommitmentinclusionproof)
+  - [`BeaconBlockRoots`](#beaconblockroots)
+  - [`SignedBeaconBlocks`](#signedbeaconblocks)
+  - [`BlobIdentifiers`](#blobidentifiers)
+  - [`BlobSidecars`](#blobsidecars)
+  - [`KZGCommitmentInclusionProof`](#kzgcommitmentinclusionproof)
 - [Containers](#containers)
-  - [New `BlobSidecar`](#new-blobsidecar)
-  - [New `BlobIdentifier`](#new-blobidentifier)
+  - [`BlobSidecar`](#blobsidecar)
+  - [`BlobIdentifier`](#blobidentifier)
 - [Helpers](#helpers)
-  - [Modified `Seen`](#modified-seen)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
-  - [New `is_within_epoch`](#new-is_within_epoch)
-  - [New `is_current_or_previous_epoch`](#new-is_current_or_previous_epoch)
-  - [New `compute_max_request_blob_sidecars`](#new-compute_max_request_blob_sidecars)
-  - [New `verify_blob_sidecar_inclusion_proof`](#new-verify_blob_sidecar_inclusion_proof)
+  - [`Seen`](#seen)
+  - [`compute_fork_version`](#compute_fork_version)
+  - [`is_within_epoch`](#is_within_epoch)
+  - [`is_current_or_previous_epoch`](#is_current_or_previous_epoch)
+  - [`compute_max_request_blob_sidecars`](#compute_max_request_blob_sidecars)
+  - [`verify_blob_sidecar_inclusion_proof`](#verify_blob_sidecar_inclusion_proof)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [Modified `beacon_block`](#modified-beacon_block)
-      - [Modified `beacon_aggregate_and_proof`](#modified-beacon_aggregate_and_proof)
-      - [Modified `voluntary_exit`](#modified-voluntary_exit)
+      - [`beacon_block`](#beacon_block)
+      - [`beacon_aggregate_and_proof`](#beacon_aggregate_and_proof)
+      - [`voluntary_exit`](#voluntary_exit)
     - [Attestation subnets](#attestation-subnets)
-      - [Modified `beacon_attestation_{subnet_id}`](#modified-beacon_attestation_subnet_id)
+      - [`beacon_attestation_{subnet_id}`](#beacon_attestation_subnet_id)
     - [Blob subnets](#blob-subnets)
-      - [New `blob_sidecar_{subnet_id}`](#new-blob_sidecar_subnet_id)
+      - [`blob_sidecar_{subnet_id}`](#blob_sidecar_subnet_id)
       - [Blob retrieval via local execution-layer client](#blob-retrieval-via-local-execution-layer-client)
   - [Transitioning the gossip](#transitioning-the-gossip)
 - [The Req/Resp domain](#the-reqresp-domain)
@@ -71,32 +71,38 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Types
 
-### Modified `BeaconBlockRoots`
+### `BeaconBlockRoots`
+
+*[Modified in Deneb:EIP4844]*
 
 ```python
-# [Modified in Deneb:EIP4844]
 class BeaconBlockRoots(List[Root]):
     """
     Beacon block roots requested in a ``BeaconBlocksByRoot`` request.
     """
 
+    # [Modified in Deneb:EIP4844]
     LIMIT = MAX_REQUEST_BLOCKS_DENEB
 ```
 
-### Modified `SignedBeaconBlocks`
+### `SignedBeaconBlocks`
+
+*[Modified in Deneb:EIP4844]*
 
 ```python
-# [Modified in Deneb:EIP4844]
 class SignedBeaconBlocks(List[SignedBeaconBlock]):
     """
     Signed beacon blocks returned in a ``BeaconBlocksByRange`` or
     ``BeaconBlocksByRoot`` response.
     """
 
+    # [Modified in Deneb:EIP4844]
     LIMIT = MAX_REQUEST_BLOCKS_DENEB
 ```
 
-### New `BlobIdentifiers`
+### `BlobIdentifiers`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class BlobIdentifiers(List[BlobIdentifier]):
@@ -108,7 +114,9 @@ class BlobIdentifiers(List[BlobIdentifier]):
     LIMIT = compute_max_request_blob_sidecars()
 ```
 
-### New `BlobSidecars`
+### `BlobSidecars`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class BlobSidecars(List[BlobSidecar]):
@@ -120,7 +128,9 @@ class BlobSidecars(List[BlobSidecar]):
     LIMIT = compute_max_request_blob_sidecars()
 ```
 
-### New `KZGCommitmentInclusionProof`
+### `KZGCommitmentInclusionProof`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class KZGCommitmentInclusionProof(Vector[Bytes32]):
@@ -134,7 +144,7 @@ class KZGCommitmentInclusionProof(Vector[Bytes32]):
 
 ## Containers
 
-### New `BlobSidecar`
+### `BlobSidecar`
 
 *[New in Deneb:EIP4844]*
 
@@ -150,7 +160,7 @@ class BlobSidecar(Container):
     kzg_commitment_inclusion_proof: KZGCommitmentInclusionProof
 ```
 
-### New `BlobIdentifier`
+### `BlobIdentifier`
 
 *[New in Deneb:EIP4844]*
 
@@ -162,7 +172,9 @@ class BlobIdentifier(Container):
 
 ## Helpers
 
-### Modified `Seen`
+### `Seen`
+
+*[Modified in Deneb]*
 
 ```python
 @dataclass
@@ -182,7 +194,9 @@ class Seen:
     blob_sidecar_tuples: set[tuple[Slot, ValidatorIndex, BlobIndex]]
 ```
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in Deneb]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -200,7 +214,9 @@ def compute_fork_version(epoch: Epoch) -> Version:
     return GENESIS_FORK_VERSION
 ```
 
-### New `is_within_epoch`
+### `is_within_epoch`
+
+*[New in Deneb:EIP7045]*
 
 ```python
 def is_within_epoch(
@@ -220,7 +236,9 @@ def is_within_epoch(
     )
 ```
 
-### New `is_current_or_previous_epoch`
+### `is_current_or_previous_epoch`
+
+*[New in Deneb:EIP7045]*
 
 ```python
 def is_current_or_previous_epoch(
@@ -237,7 +255,9 @@ def is_current_or_previous_epoch(
     return is_current or is_previous
 ```
 
-### New `compute_max_request_blob_sidecars`
+### `compute_max_request_blob_sidecars`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 def compute_max_request_blob_sidecars() -> Uint64:
@@ -247,7 +267,9 @@ def compute_max_request_blob_sidecars() -> Uint64:
     return MAX_REQUEST_BLOCKS_DENEB * MAX_BLOBS_PER_BLOCK
 ```
 
-### New `verify_blob_sidecar_inclusion_proof`
+### `verify_blob_sidecar_inclusion_proof`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 def verify_blob_sidecar_inclusion_proof(blob_sidecar: BlobSidecar) -> bool:
@@ -296,7 +318,9 @@ are given in this table:
 
 #### Global topics
 
-##### Modified `beacon_block`
+##### `beacon_block`
+
+*[Modified in Deneb:EIP4844]*
 
 *Note*: This function is modified to validate the number of blob kzg commitments
 included in the beacon block body.
@@ -398,7 +422,9 @@ def validate_beacon_block_gossip(
     seen.proposer_slots.add(proposer_slot_key)
 ```
 
-##### Modified `beacon_aggregate_and_proof`
+##### `beacon_aggregate_and_proof`
+
+*[Modified in Deneb:EIP7045]*
 
 *Note*: This function is modified to ignore aggregate attestations from future
 slots and ignore aggregate attestations whose epoch is not the current or
@@ -520,7 +546,9 @@ def validate_beacon_aggregate_and_proof_gossip(
     seen.aggregate_data_roots[aggregate_data_root].add(aggregate_bits)
 ```
 
-##### Modified `voluntary_exit`
+##### `voluntary_exit`
+
+*[Modified in Deneb:EIP7044]*
 
 *Note*: This function is modified to use `CAPELLA_FORK_VERSION` in the signature
 domain computation so that voluntary exits remain valid across fork boundaries.
@@ -583,11 +611,13 @@ def validate_voluntary_exit_gossip(
 
 #### Attestation subnets
 
-##### Modified `beacon_attestation_{subnet_id}`
+##### `beacon_attestation_{subnet_id}`
 
-*[Modified in Deneb:EIP7045]* Attestations from the previous epoch are now
-propagated through the entire current epoch rather than only the next
-`ATTESTATION_PROPAGATION_SLOT_RANGE` slots.
+*[Modified in Deneb:EIP7045]*
+
+Attestations from the previous epoch are now propagated through the entire
+current epoch rather than only the next `ATTESTATION_PROPAGATION_SLOT_RANGE`
+slots.
 
 *Note*: This function is modified to ignore attestations from future slots and
 ignore attestations whose epoch is not the current or previous epoch relative to
@@ -689,7 +719,9 @@ def validate_beacon_attestation_gossip(
 
 #### Blob subnets
 
-##### New `blob_sidecar_{subnet_id}`
+##### `blob_sidecar_{subnet_id}`
+
+*[New in Deneb:EIP4844]*
 
 The `blob_sidecar_{subnet_id}` topics, where each blob index maps to some
 `subnet_id`, are used solely for propagating new blob sidecars to all nodes on

@@ -16,6 +16,8 @@ This document describes the process of Deneb upgrade.
 
 ## Configs
 
+*[New in Deneb]*
+
 Warning: this configuration is not definitive.
 
 | Name                 | Value                                            |
@@ -33,6 +35,8 @@ The fork is triggered at epoch `DENEB_FORK_EPOCH`.
 to transition the genesis state to this fork.
 
 ### Upgrading the state
+
+*[New in Deneb:EIP4844]*
 
 ```python
 def upgrade_to_deneb(pre: capella.BeaconState) -> BeaconState:

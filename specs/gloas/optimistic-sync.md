@@ -6,9 +6,9 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `OptimisticStore`](#modified-optimisticstore)
-  - [Modified `is_optimistic`](#modified-is_optimistic)
-  - [Modified `latest_verified_ancestor`](#modified-latest_verified_ancestor)
+  - [`OptimisticStore`](#optimisticstore)
+  - [`is_optimistic`](#is_optimistic)
+  - [`latest_verified_ancestor`](#latest_verified_ancestor)
 - [Mechanisms](#mechanisms)
   - [How to optimistically import payloads](#how-to-optimistically-import-payloads)
   - [How to apply `latestValidHash` when payload status is `INVALID`](#how-to-apply-latestvalidhash-when-payload-status-is-invalid)
@@ -32,7 +32,9 @@ payload. Optimistic status is tracked per payload.
 
 ## Helpers
 
-### Modified `OptimisticStore`
+### `OptimisticStore`
+
+*[Modified in Gloas:EIP7732]*
 
 Let `optimistic_payloads: set[Hash32]` be the set of `block_hash` for all
 optimistically imported execution payloads which have only received a
@@ -52,7 +54,9 @@ class OptimisticStore:
 
 Payloads of pre-Gloas blocks are tracked by `body.execution_payload.block_hash`.
 
-### Modified `is_optimistic`
+### `is_optimistic`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: `is_optimistic` is modified to take a `ForkChoiceNode`. A `full` node
 references the block's own payload, a `pending` or `empty` node references the
@@ -66,7 +70,9 @@ def is_optimistic(opt_store: OptimisticStore, node: ForkChoiceNode) -> bool:
     return bid.parent_block_hash in opt_store.optimistic_payloads
 ```
 
-### Modified `latest_verified_ancestor`
+### `latest_verified_ancestor`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def latest_verified_ancestor(opt_store: OptimisticStore, node: ForkChoiceNode) -> ForkChoiceNode:
@@ -103,7 +109,7 @@ Blocks are imported without consulting an execution engine. The optimistically
 imported unit is the execution payload envelope. To optimistically import an
 envelope:
 
-- [`verify_and_notify_new_payload`](../electra/beacon-chain.md#modified-verify_and_notify_new_payload)
+- [`verify_and_notify_new_payload`](../electra/beacon-chain.md#verify_and_notify_new_payload)
   MUST return `True` if the execution engine returns `NOT_VALIDATED` or `VALID`.
   An `INVALIDATED` response MUST return `False`.
 - The payload the block builds on, `bid.parent_block_hash`, MUST NOT be

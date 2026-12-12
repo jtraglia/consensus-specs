@@ -7,7 +7,7 @@
 - [Introduction](#introduction)
 - [Configs](#configs)
 - [Helper functions](#helper-functions)
-  - [New `get_fork_initial_smoothed_offline_balance`](#new-get_fork_initial_smoothed_offline_balance)
+  - [`get_fork_initial_smoothed_offline_balance`](#get_fork_initial_smoothed_offline_balance)
 - [Fork to EIP-7716](#fork-to-eip-7716)
 
 <!-- mdformat-toc end -->
@@ -18,6 +18,8 @@ This document describes the process of the EIP-7716 upgrade.
 
 ## Configs
 
+*[New in EIP7716]*
+
 Warning: this configuration is not definitive.
 
 | Name                   | Value                                 |
@@ -27,7 +29,9 @@ Warning: this configuration is not definitive.
 
 ## Helper functions
 
-### New `get_fork_initial_smoothed_offline_balance`
+### `get_fork_initial_smoothed_offline_balance`
+
+*[New in EIP7716]*
 
 The moving average is seeded with the observed mean per-slot offline balance of
 the epoch preceding the fork, so that no spurious penalty factor occurs at
@@ -44,6 +48,8 @@ def get_fork_initial_smoothed_offline_balance(state: BeaconState) -> Gwei:
 ```
 
 ## Fork to EIP-7716
+
+*[New in EIP7716]*
 
 If `state.slot % SLOTS_PER_EPOCH == 0` and
 `compute_epoch_at_slot(state.slot) == EIP7716_FORK_EPOCH`, an irregular state

@@ -24,6 +24,8 @@ light clients to sync with the network.
 
 ### `compute_merkle_proof`
 
+*[New in Altair]*
+
 This function return the Merkle proof of the given SSZ object `object` at
 generalized index `index`.
 
@@ -32,6 +34,8 @@ def compute_merkle_proof(object: SSZObject, index: GeneralizedIndex) -> Sequence
 ```
 
 ### `block_to_light_client_header`
+
+*[New in Altair]*
 
 ```python
 def block_to_light_client_header(block: SignedBeaconBlock) -> LightClientHeader:
@@ -52,6 +56,8 @@ Full nodes are expected to derive light client data from historic blocks and
 states and provide it to other clients.
 
 ### `create_light_client_bootstrap`
+
+*[New in Altair]*
 
 To form a `LightClientBootstrap`, the following objects are needed:
 
@@ -93,6 +99,8 @@ empty (no block proposed / orphaned).
 (without applying empty slots).
 
 ### `create_light_client_update`
+
+*[New in Altair]*
 
 To form a `LightClientUpdate`, the following historical states and blocks are
 needed:
@@ -189,6 +197,8 @@ also provide `LightClientUpdate` for other sync committee periods.
 
 ### `create_light_client_finality_update`
 
+*[New in Altair]*
+
 ```python
 def create_light_client_finality_update(update: LightClientUpdate) -> LightClientFinalityUpdate:
     return LightClientFinalityUpdate(
@@ -209,6 +219,8 @@ participation, a second `LightClientFinalityUpdate` SHOULD be delivered for the
 same `finalized_header` once supermajority participation is obtained.
 
 ### `create_light_client_optimistic_update`
+
+*[New in Altair]*
 
 ```python
 def create_light_client_optimistic_update(update: LightClientUpdate) -> LightClientOptimisticUpdate:

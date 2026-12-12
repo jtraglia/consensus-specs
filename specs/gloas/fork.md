@@ -7,8 +7,8 @@
 - [Introduction](#introduction)
 - [Configs](#configs)
 - [Helpers](#helpers)
-  - [New `initialize_ptc_window`](#new-initialize_ptc_window)
-  - [New `onboard_builders_from_pending_deposits`](#new-onboard_builders_from_pending_deposits)
+  - [`initialize_ptc_window`](#initialize_ptc_window)
+  - [`onboard_builders_from_pending_deposits`](#onboard_builders_from_pending_deposits)
 - [Fork to Gloas](#fork-to-gloas)
   - [Fork trigger](#fork-trigger)
   - [Upgrading the state](#upgrading-the-state)
@@ -22,6 +22,8 @@ This document describes the process of the Gloas upgrade.
 
 ## Configs
 
+*[New in Gloas]*
+
 Warning: this configuration is not definitive.
 
 | Name                 | Value                                 |
@@ -31,7 +33,9 @@ Warning: this configuration is not definitive.
 
 ## Helpers
 
-### New `initialize_ptc_window`
+### `initialize_ptc_window`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def initialize_ptc_window(
@@ -56,7 +60,9 @@ def initialize_ptc_window(
     return PayloadTimelinessCommitteeWindow(data=empty_previous_epoch + ptcs)
 ```
 
-### New `onboard_builders_from_pending_deposits`
+### `onboard_builders_from_pending_deposits`
+
+*[New in Gloas:EIP7732]*
 
 *Note*: This one-time onboarding is the only path through the validator deposit
 contract that creates builders. From the fork onward, builders are created and
@@ -128,6 +134,8 @@ def onboard_builders_from_pending_deposits(state: BeaconState) -> None:
 The fork is triggered at epoch `GLOAS_FORK_EPOCH`.
 
 ### Upgrading the state
+
+*[New in Gloas:EIP7688:EIP7732]*
 
 If `state.slot % SLOTS_PER_EPOCH == 0` and
 `compute_epoch_at_slot(state.slot) == GLOAS_FORK_EPOCH`, an irregular state
@@ -240,6 +248,8 @@ def upgrade_to_gloas(pre: fulu.BeaconState) -> BeaconState:
 ```
 
 ### Upgrading attestations and attester slashings
+
+*[New in Gloas:EIP7688]*
 
 A Gloas `BeaconBlockBody` can still contain earlier attestations and attester
 slashings. In order to pack them, the pre-Gloas data needs to be locally

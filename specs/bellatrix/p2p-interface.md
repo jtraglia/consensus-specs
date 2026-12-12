@@ -4,14 +4,14 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `PayloadValidationStatus`](#new-payloadvalidationstatus)
+  - [`PayloadValidationStatus`](#payloadvalidationstatus)
 - [Constants](#constants)
 - [Helpers](#helpers)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
+  - [`compute_fork_version`](#compute_fork_version)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [Modified `beacon_block`](#modified-beacon_block)
+      - [`beacon_block`](#beacon_block)
   - [Transitioning the gossip](#transitioning-the-gossip)
 - [The Req/Resp domain](#the-reqresp-domain)
   - [Messages](#messages)
@@ -41,7 +41,9 @@ understand the changes outlined in this document.
 
 ## Types
 
-### New `PayloadValidationStatus`
+### `PayloadValidationStatus`
+
+*[New in Bellatrix]*
 
 ```python
 class PayloadValidationStatus(Uint8):
@@ -52,6 +54,8 @@ class PayloadValidationStatus(Uint8):
 
 ## Constants
 
+*[New in Bellatrix]*
+
 | Name                           | Value                        |
 | ------------------------------ | ---------------------------- |
 | `PAYLOAD_STATUS_VALID`         | `PayloadValidationStatus(0)` |
@@ -60,7 +64,9 @@ class PayloadValidationStatus(Uint8):
 
 ## Helpers
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in Bellatrix]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -102,7 +108,9 @@ the new `beacon_block` topics.
 
 Bellatrix changes the type of the global beacon block topic.
 
-##### Modified `beacon_block`
+##### `beacon_block`
+
+*[Modified in Bellatrix]*
 
 The `beacon_block` topic is used solely for propagating new signed beacon blocks
 to all nodes on the networks. Signed blocks are sent in their entirety.

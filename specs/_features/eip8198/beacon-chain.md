@@ -9,25 +9,25 @@
   - [Time parameters](#time-parameters)
 - [Helpers](#helpers)
   - [Misc](#misc)
-    - [New `get_slot_durations`](#new-get_slot_durations)
-    - [New `get_slot_duration_ms`](#new-get_slot_duration_ms)
-    - [Modified `compute_time_at_slot_ms`](#modified-compute_time_at_slot_ms)
-    - [Modified `compute_slot_at_time_ms`](#modified-compute_slot_at_time_ms)
+    - [`get_slot_durations`](#get_slot_durations)
+    - [`get_slot_duration_ms`](#get_slot_duration_ms)
+    - [`compute_time_at_slot_ms`](#compute_time_at_slot_ms)
+    - [`compute_slot_at_time_ms`](#compute_slot_at_time_ms)
   - [Beacon state accessors](#beacon-state-accessors)
-    - [Modified `get_base_reward_per_increment`](#modified-get_base_reward_per_increment)
-    - [Modified `get_base_reward`](#modified-get_base_reward)
-    - [Modified `get_flag_index_deltas`](#modified-get_flag_index_deltas)
-    - [Modified `get_inactivity_penalty_deltas`](#modified-get_inactivity_penalty_deltas)
-    - [Modified `get_activation_churn_limit`](#modified-get_activation_churn_limit)
-    - [Modified `get_exit_churn_limit`](#modified-get_exit_churn_limit)
-    - [Modified `get_consolidation_churn_limit`](#modified-get_consolidation_churn_limit)
+    - [`get_base_reward_per_increment`](#get_base_reward_per_increment)
+    - [`get_base_reward`](#get_base_reward)
+    - [`get_flag_index_deltas`](#get_flag_index_deltas)
+    - [`get_inactivity_penalty_deltas`](#get_inactivity_penalty_deltas)
+    - [`get_activation_churn_limit`](#get_activation_churn_limit)
+    - [`get_exit_churn_limit`](#get_exit_churn_limit)
+    - [`get_consolidation_churn_limit`](#get_consolidation_churn_limit)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Block processing](#block-processing)
     - [Operations](#operations)
       - [Attestations](#attestations)
-        - [Modified `process_attestation`](#modified-process_attestation)
+        - [`process_attestation`](#process_attestation)
     - [Sync aggregate processing](#sync-aggregate-processing)
-      - [Modified `process_sync_aggregate`](#modified-process_sync_aggregate)
+      - [`process_sync_aggregate`](#process_sync_aggregate)
 
 <!-- mdformat-toc end -->
 
@@ -53,6 +53,8 @@ counts, so their wall-clock spans scale with the slot duration.
 
 ### Time parameters
 
+*[New in EIP8198]*
+
 | Name                       | Value           |
 | -------------------------- | --------------- |
 | `SLOT_DURATION_MS_EIP8198` | `Uint64(10000)` |
@@ -71,7 +73,9 @@ throughput per unit time.
 
 ### Misc
 
-#### New `get_slot_durations`
+#### `get_slot_durations`
+
+*[New in EIP8198]*
 
 *Note*: This function returns slot durations with their activation epochs. A
 fork that changes the slot duration MUST add an entry with its activation epoch
@@ -92,7 +96,9 @@ def get_slot_durations() -> Sequence[tuple[Epoch, Uint64]]:
     ]
 ```
 
-#### New `get_slot_duration_ms`
+#### `get_slot_duration_ms`
+
+*[New in EIP8198]*
 
 ```python
 def get_slot_duration_ms(epoch: Epoch) -> Uint64:
@@ -105,7 +111,9 @@ def get_slot_duration_ms(epoch: Epoch) -> Uint64:
     return slot_duration_ms
 ```
 
-#### Modified `compute_time_at_slot_ms`
+#### `compute_time_at_slot_ms`
+
+*[Modified in EIP8198]*
 
 ```python
 def compute_time_at_slot_ms(genesis_time_ms: Uint64, slot: Slot) -> Uint64:
@@ -124,7 +132,9 @@ def compute_time_at_slot_ms(genesis_time_ms: Uint64, slot: Slot) -> Uint64:
     return time_ms
 ```
 
-#### Modified `compute_slot_at_time_ms`
+#### `compute_slot_at_time_ms`
+
+*[Modified in EIP8198]*
 
 ```python
 def compute_slot_at_time_ms(genesis_time_ms: Uint64, time_ms: Uint64) -> Slot:
@@ -146,7 +156,9 @@ def compute_slot_at_time_ms(genesis_time_ms: Uint64, time_ms: Uint64) -> Slot:
 
 ### Beacon state accessors
 
-#### Modified `get_base_reward_per_increment`
+#### `get_base_reward_per_increment`
+
+*[Modified in EIP8198]*
 
 *Note*: Rewards, penalties and churn limits are scaled relative to
 `SLOT_DURATION_MS` rather than the slot duration at genesis, so they are also
@@ -172,7 +184,9 @@ def get_base_reward_per_increment(
     )
 ```
 
-#### Modified `get_base_reward`
+#### `get_base_reward`
+
+*[Modified in EIP8198]*
 
 ```python
 def get_base_reward(
@@ -190,7 +204,9 @@ def get_base_reward(
     return increments * get_base_reward_per_increment(state, epoch)
 ```
 
-#### Modified `get_flag_index_deltas`
+#### `get_flag_index_deltas`
+
+*[Modified in EIP8198]*
 
 *Note*: Participation deltas pay for the previous epoch, so they are priced at
 the slot duration in effect at that epoch, which differs from the current one in
@@ -227,7 +243,9 @@ def get_flag_index_deltas(
     return rewards, penalties
 ```
 
-#### Modified `get_inactivity_penalty_deltas`
+#### `get_inactivity_penalty_deltas`
+
+*[Modified in EIP8198]*
 
 *Note*: The inactivity penalty is calculated for the previous epoch and scales
 with the square of the slot duration ratio, so the cumulative penalty over the
@@ -261,7 +279,9 @@ def get_inactivity_penalty_deltas(state: BeaconState) -> tuple[Sequence[Gwei], S
     return rewards, penalties
 ```
 
-#### Modified `get_activation_churn_limit`
+#### `get_activation_churn_limit`
+
+*[Modified in EIP8198]*
 
 *Note*: The cap is applied before scaling, so the maximum activation rate is
 scaled too, and the increment rounding is applied once, after scaling.
@@ -282,7 +302,9 @@ def get_activation_churn_limit(state: BeaconState) -> Gwei:
     return churn - churn % EFFECTIVE_BALANCE_INCREMENT
 ```
 
-#### Modified `get_exit_churn_limit`
+#### `get_exit_churn_limit`
+
+*[Modified in EIP8198]*
 
 *Note*: Exit and consolidation epochs assigned before a duration change keep
 their assigned epochs and consumed quota.
@@ -302,7 +324,9 @@ def get_exit_churn_limit(state: BeaconState) -> Gwei:
     return churn - churn % EFFECTIVE_BALANCE_INCREMENT
 ```
 
-#### Modified `get_consolidation_churn_limit`
+#### `get_consolidation_churn_limit`
+
+*[Modified in EIP8198]*
 
 ```python
 def get_consolidation_churn_limit(state: BeaconState) -> Gwei:
@@ -325,7 +349,9 @@ def get_consolidation_churn_limit(state: BeaconState) -> Gwei:
 
 ##### Attestations
 
-###### Modified `process_attestation`
+###### `process_attestation`
+
+*[Modified in EIP8198]*
 
 *Note*: The proposer reward for a newly included attestation is priced at the
 attestation's target epoch, so around a slot duration change the proposer's
@@ -416,7 +442,9 @@ def process_attestation(
 
 #### Sync aggregate processing
 
-##### Modified `process_sync_aggregate`
+##### `process_sync_aggregate`
+
+*[Modified in EIP8198]*
 
 ```python
 def process_sync_aggregate(state: BeaconState, sync_aggregate: SyncAggregate) -> None:

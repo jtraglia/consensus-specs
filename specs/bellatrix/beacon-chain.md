@@ -4,10 +4,10 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `ExtraData`](#new-extradata)
-  - [New `LogsBloom`](#new-logsbloom)
-  - [New `Transaction`](#new-transaction)
-  - [New `Transactions`](#new-transactions)
+  - [`ExtraData`](#extradata)
+  - [`LogsBloom`](#logsbloom)
+  - [`Transaction`](#transaction)
+  - [`Transactions`](#transactions)
 - [Constants](#constants)
 - [Presets](#presets)
   - [Rewards and penalties](#rewards-and-penalties)
@@ -15,22 +15,20 @@
 - [Configs](#configs)
   - [Transition settings](#transition-settings)
 - [Containers](#containers)
-  - [Modified containers](#modified-containers)
-    - [`BeaconBlockBody`](#beaconblockbody)
-    - [`BeaconState`](#beaconstate)
-  - [New containers](#new-containers)
-    - [`ExecutionPayload`](#executionpayload)
-    - [`ExecutionPayloadHeader`](#executionpayloadheader)
-    - [`NewPayloadRequest`](#newpayloadrequest)
+  - [`BeaconBlockBody`](#beaconblockbody)
+  - [`BeaconState`](#beaconstate)
+  - [`ExecutionPayload`](#executionpayload)
+  - [`ExecutionPayloadHeader`](#executionpayloadheader)
+  - [`NewPayloadRequest`](#newpayloadrequest)
 - [Helpers](#helpers)
   - [Predicates](#predicates)
     - [`is_merge_transition_complete`](#is_merge_transition_complete)
     - [`is_merge_transition_block`](#is_merge_transition_block)
     - [`is_execution_enabled`](#is_execution_enabled)
   - [Beacon state accessors](#beacon-state-accessors)
-    - [Modified `get_inactivity_penalty_deltas`](#modified-get_inactivity_penalty_deltas)
+    - [`get_inactivity_penalty_deltas`](#get_inactivity_penalty_deltas)
   - [Beacon state mutators](#beacon-state-mutators)
-    - [Modified `slash_validator`](#modified-slash_validator)
+    - [`slash_validator`](#slash_validator)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Execution engine](#execution-engine)
     - [Engine APIs](#engine-apis)
@@ -55,7 +53,9 @@ Including:
 
 ## Types
 
-### New `ExtraData`
+### `ExtraData`
+
+*[New in Bellatrix]*
 
 ```python
 class ExtraData(ByteList):
@@ -66,7 +66,9 @@ class ExtraData(ByteList):
     LIMIT = MAX_EXTRA_DATA_BYTES
 ```
 
-### New `LogsBloom`
+### `LogsBloom`
+
+*[New in Bellatrix]*
 
 ```python
 class LogsBloom(ByteVector):
@@ -77,7 +79,9 @@ class LogsBloom(ByteVector):
     LENGTH = BYTES_PER_LOGS_BLOOM
 ```
 
-### New `Transaction`
+### `Transaction`
+
+*[New in Bellatrix]*
 
 *Note*: The `Transaction` type is a stub which is not final.
 
@@ -95,7 +99,9 @@ class Transaction(ByteList):
     LIMIT = MAX_BYTES_PER_TRANSACTION
 ```
 
-### New `Transactions`
+### `Transactions`
+
+*[New in Bellatrix]*
 
 ```python
 class Transactions(List[Transaction]):
@@ -108,6 +114,8 @@ class Transactions(List[Transaction]):
 
 ## Constants
 
+*[New in Bellatrix]*
+
 | Name               | Value      |
 | ------------------ | ---------- |
 | `EMPTY_BLOCK_HASH` | `Hash32()` |
@@ -115,6 +123,8 @@ class Transactions(List[Transaction]):
 ## Presets
 
 ### Rewards and penalties
+
+*[New in Bellatrix]*
 
 Bellatrix updates a few configuration values to move penalty parameters to their
 final, maximum security values.
@@ -127,6 +137,8 @@ final, maximum security values.
 
 ### Execution
 
+*[New in Bellatrix]*
+
 | Name                           | Value                             |
 | ------------------------------ | --------------------------------- |
 | `MAX_BYTES_PER_TRANSACTION`    | `Uint64(2**30)` (= 1,073,741,824) |
@@ -138,6 +150,8 @@ final, maximum security values.
 
 ### Transition settings
 
+*[New in Bellatrix]*
+
 | Name                                   | Value                              |
 | -------------------------------------- | ---------------------------------- |
 | `TERMINAL_TOTAL_DIFFICULTY`            | `Uint256(58750000000000000000000)` |
@@ -146,9 +160,9 @@ final, maximum security values.
 
 ## Containers
 
-### Modified containers
+### `BeaconBlockBody`
 
-#### `BeaconBlockBody`
+*[Modified in Bellatrix]*
 
 ```python
 class BeaconBlockBody(Container):
@@ -165,7 +179,9 @@ class BeaconBlockBody(Container):
     execution_payload: ExecutionPayload
 ```
 
-#### `BeaconState`
+### `BeaconState`
+
+*[Modified in Bellatrix]*
 
 ```python
 class BeaconState(Container):
@@ -197,9 +213,9 @@ class BeaconState(Container):
     latest_execution_payload_header: ExecutionPayloadHeader
 ```
 
-### New containers
+### `ExecutionPayload`
 
-#### `ExecutionPayload`
+*[New in Bellatrix]*
 
 *Note*: `fee_recipient`, `prev_randao`, and `block_number` correspond to
 `beneficiary`, `difficulty`, and `number` in
@@ -224,7 +240,9 @@ class ExecutionPayload(Container):
     transactions: Transactions
 ```
 
-#### `ExecutionPayloadHeader`
+### `ExecutionPayloadHeader`
+
+*[New in Bellatrix]*
 
 *Note*: `block_hash` is the hash of the execution block.
 
@@ -246,7 +264,9 @@ class ExecutionPayloadHeader(Container):
     transactions_root: Root
 ```
 
-#### `NewPayloadRequest`
+### `NewPayloadRequest`
+
+*[New in Bellatrix]*
 
 ```python
 class NewPayloadRequest(Container):
@@ -259,12 +279,16 @@ class NewPayloadRequest(Container):
 
 #### `is_merge_transition_complete`
 
+*[New in Bellatrix]*
+
 ```python
 def is_merge_transition_complete(state: BeaconState) -> bool:
     return state.latest_execution_payload_header != ExecutionPayloadHeader.empty()
 ```
 
 #### `is_merge_transition_block`
+
+*[New in Bellatrix]*
 
 ```python
 def is_merge_transition_block(state: BeaconState, body: BeaconBlockBody) -> bool:
@@ -276,6 +300,8 @@ def is_merge_transition_block(state: BeaconState, body: BeaconBlockBody) -> bool
 
 #### `is_execution_enabled`
 
+*[New in Bellatrix]*
+
 ```python
 def is_execution_enabled(state: BeaconState, body: BeaconBlockBody) -> bool:
     return is_merge_transition_block(state, body) or is_merge_transition_complete(state)
@@ -283,7 +309,9 @@ def is_execution_enabled(state: BeaconState, body: BeaconBlockBody) -> bool:
 
 ### Beacon state accessors
 
-#### Modified `get_inactivity_penalty_deltas`
+#### `get_inactivity_penalty_deltas`
+
+*[Modified in Bellatrix]*
 
 *Note*: The function `get_inactivity_penalty_deltas` is modified to use
 `INACTIVITY_PENALTY_QUOTIENT_BELLATRIX`.
@@ -312,7 +340,9 @@ def get_inactivity_penalty_deltas(state: BeaconState) -> tuple[Sequence[Gwei], S
 
 ### Beacon state mutators
 
-#### Modified `slash_validator`
+#### `slash_validator`
+
+*[Modified in Bellatrix]*
 
 *Note*: The function `slash_validator` is modified to use
 `MIN_SLASHING_PENALTY_QUOTIENT_BELLATRIX`.
@@ -367,6 +397,8 @@ engine.
 
 #### `notify_new_payload`
 
+*[New in Bellatrix]*
+
 `notify_new_payload` is a function accessed through the `EXECUTION_ENGINE`
 module which instantiates the `ExecutionEngine` protocol.
 
@@ -379,6 +411,8 @@ def notify_new_payload(self: ExecutionEngine, execution_payload: ExecutionPayloa
 
 #### `is_valid_block_hash`
 
+*[New in Bellatrix]*
+
 ```python
 def is_valid_block_hash(self: ExecutionEngine, execution_payload: ExecutionPayload) -> bool:
     """
@@ -387,6 +421,8 @@ def is_valid_block_hash(self: ExecutionEngine, execution_payload: ExecutionPaylo
 ```
 
 #### `verify_and_notify_new_payload`
+
+*[New in Bellatrix]*
 
 ```python
 def verify_and_notify_new_payload(
@@ -411,6 +447,8 @@ def verify_and_notify_new_payload(
 
 ### Block processing
 
+*[Modified in Bellatrix]*
+
 *Note*: The call to the `process_execution_payload` must happen before the call
 to the `process_randao` as the former depends on the `randao_mix` computed with
 the reveal of the previous block.
@@ -430,6 +468,8 @@ def process_block(state: BeaconState, block: BeaconBlock) -> None:
 #### Execution payload
 
 ##### `process_execution_payload`
+
+*[New in Bellatrix]*
 
 ```python
 def process_execution_payload(
@@ -470,6 +510,8 @@ def process_execution_payload(
 ### Epoch processing
 
 #### Slashings
+
+*[Modified in Bellatrix]*
 
 *Note*: The function `process_slashings` is modified to use
 `PROPORTIONAL_SLASHING_MULTIPLIER_BELLATRIX`.

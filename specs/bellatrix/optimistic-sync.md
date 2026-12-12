@@ -45,6 +45,8 @@ statelessness).
 
 ## Constants
 
+*[New in Bellatrix]*
+
 | Name                                  | Value       |
 | ------------------------------------- | ----------- |
 | `SAFE_SLOTS_TO_IMPORT_OPTIMISTICALLY` | `Slot(128)` |
@@ -53,6 +55,8 @@ statelessness).
 [Fork Choice Poisoning](#fork-choice-poisoning).*
 
 ## Helpers
+
+*[New in Bellatrix]*
 
 For brevity, we define two aliases for values of the `status` field on
 `PayloadStatusV1`:

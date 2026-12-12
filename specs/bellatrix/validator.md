@@ -39,6 +39,8 @@ specifications before continuing and use them as a reference throughout.
 
 ### `GetPayloadResponse`
 
+*[New in Bellatrix]*
+
 ```python
 @dataclass
 class GetPayloadResponse:
@@ -46,6 +48,8 @@ class GetPayloadResponse:
 ```
 
 ### `get_pow_block_at_terminal_total_difficulty`
+
+*[New in Bellatrix]*
 
 ```python
 def get_pow_block_at_terminal_total_difficulty(
@@ -67,6 +71,8 @@ def get_pow_block_at_terminal_total_difficulty(
 ```
 
 ### `get_terminal_pow_block`
+
+*[New in Bellatrix]*
 
 ```python
 def get_terminal_pow_block(pow_chain: dict[Hash32, PowBlock]) -> PowBlock | None:
@@ -95,6 +101,8 @@ used to implement it with an external execution engine.
 
 #### `get_payload`
 
+*[New in Bellatrix]*
+
 *Note*: Given the `payload_id`, the `get_payload` function returns
 `GetPayloadResponse` with the most recent version of the execution payload that
 has been built since the corresponding call to `notify_forkchoice_updated`
@@ -122,6 +130,8 @@ integrated to prevent outsourcing of execution payload validations.
 #### Constructing the `BeaconBlockBody`
 
 ##### ExecutionPayload
+
+*[New in Bellatrix]*
 
 To obtain an execution payload, a block proposer building a block on top of a
 `state` must take the following actions:

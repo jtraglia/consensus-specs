@@ -4,8 +4,8 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `get_lc_execution_root`](#modified-get_lc_execution_root)
-  - [Modified `is_valid_light_client_header`](#modified-is_valid_light_client_header)
+  - [`get_lc_execution_root`](#get_lc_execution_root)
+  - [`is_valid_light_client_header`](#is_valid_light_client_header)
 
 <!-- mdformat-toc end -->
 
@@ -24,7 +24,9 @@ Additional documents describe the impact of the upgrade on certain roles:
 
 ## Helpers
 
-### Modified `get_lc_execution_root`
+### `get_lc_execution_root`
+
+*[Modified in Deneb]*
 
 ```python
 def get_lc_execution_root(header: LightClientHeader) -> Root:
@@ -58,7 +60,9 @@ def get_lc_execution_root(header: LightClientHeader) -> Root:
     return Root()
 ```
 
-### Modified `is_valid_light_client_header`
+### `is_valid_light_client_header`
+
+*[Modified in Deneb:EIP4844]*
 
 ```python
 def is_valid_light_client_header(header: LightClientHeader) -> bool:

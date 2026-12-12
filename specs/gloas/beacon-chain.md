@@ -6,41 +6,41 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [Modified `AggregationBits`](#modified-aggregationbits)
-  - [Modified `Attestations`](#modified-attestations)
-  - [Modified `AttesterSlashings`](#modified-attesterslashings)
-  - [Modified `AttestingIndices`](#modified-attestingindices)
-  - [Modified `Balances`](#modified-balances)
-  - [Modified `BlobKZGCommitments`](#modified-blobkzgcommitments)
-  - [Modified `BLSToExecutionChanges`](#modified-blstoexecutionchanges)
-  - [Modified `ConsolidationRequests`](#modified-consolidationrequests)
-  - [Modified `DepositRequests`](#modified-depositrequests)
-  - [Modified `Deposits`](#modified-deposits)
-  - [Modified `EpochParticipation`](#modified-epochparticipation)
-  - [Modified `InactivityScores`](#modified-inactivityscores)
-  - [Modified `PendingConsolidations`](#modified-pendingconsolidations)
-  - [Modified `PendingDeposits`](#modified-pendingdeposits)
-  - [Modified `PendingPartialWithdrawals`](#modified-pendingpartialwithdrawals)
-  - [Modified `ProposerSlashings`](#modified-proposerslashings)
-  - [Modified `Transaction`](#modified-transaction)
-  - [Modified `Transactions`](#modified-transactions)
-  - [Modified `Validators`](#modified-validators)
-  - [Modified `VoluntaryExits`](#modified-voluntaryexits)
-  - [Modified `WithdrawalRequests`](#modified-withdrawalrequests)
-  - [Modified `Withdrawals`](#modified-withdrawals)
-  - [New `BlockAccessList`](#new-blockaccesslist)
-  - [New `BuilderDepositRequests`](#new-builderdepositrequests)
-  - [New `BuilderExitRequests`](#new-builderexitrequests)
-  - [New `BuilderIndex`](#new-builderindex)
-  - [New `BuilderPendingPayments`](#new-builderpendingpayments)
-  - [New `BuilderPendingWithdrawals`](#new-builderpendingwithdrawals)
-  - [New `Builders`](#new-builders)
-  - [New `ExecutionPayloadAvailability`](#new-executionpayloadavailability)
-  - [New `PayloadAttestations`](#new-payloadattestations)
-  - [New `PayloadTimelinessCommittee`](#new-payloadtimelinesscommittee)
-  - [New `PayloadTimelinessCommitteeIndices`](#new-payloadtimelinesscommitteeindices)
-  - [New `PayloadTimelinessCommitteeBits`](#new-payloadtimelinesscommitteebits)
-  - [New `PayloadTimelinessCommitteeWindow`](#new-payloadtimelinesscommitteewindow)
+  - [`AggregationBits`](#aggregationbits)
+  - [`Attestations`](#attestations)
+  - [`AttesterSlashings`](#attesterslashings)
+  - [`AttestingIndices`](#attestingindices)
+  - [`Balances`](#balances)
+  - [`BlobKZGCommitments`](#blobkzgcommitments)
+  - [`BLSToExecutionChanges`](#blstoexecutionchanges)
+  - [`ConsolidationRequests`](#consolidationrequests)
+  - [`DepositRequests`](#depositrequests)
+  - [`Deposits`](#deposits)
+  - [`EpochParticipation`](#epochparticipation)
+  - [`InactivityScores`](#inactivityscores)
+  - [`PendingConsolidations`](#pendingconsolidations)
+  - [`PendingDeposits`](#pendingdeposits)
+  - [`PendingPartialWithdrawals`](#pendingpartialwithdrawals)
+  - [`ProposerSlashings`](#proposerslashings)
+  - [`Transaction`](#transaction)
+  - [`Transactions`](#transactions)
+  - [`Validators`](#validators)
+  - [`VoluntaryExits`](#voluntaryexits)
+  - [`WithdrawalRequests`](#withdrawalrequests)
+  - [`Withdrawals`](#withdrawals)
+  - [`BlockAccessList`](#blockaccesslist)
+  - [`BuilderDepositRequests`](#builderdepositrequests)
+  - [`BuilderExitRequests`](#builderexitrequests)
+  - [`BuilderIndex`](#builderindex)
+  - [`BuilderPendingPayments`](#builderpendingpayments)
+  - [`BuilderPendingWithdrawals`](#builderpendingwithdrawals)
+  - [`Builders`](#builders)
+  - [`ExecutionPayloadAvailability`](#executionpayloadavailability)
+  - [`PayloadAttestations`](#payloadattestations)
+  - [`PayloadTimelinessCommittee`](#payloadtimelinesscommittee)
+  - [`PayloadTimelinessCommitteeIndices`](#payloadtimelinesscommitteeindices)
+  - [`PayloadTimelinessCommitteeBits`](#payloadtimelinesscommitteebits)
+  - [`PayloadTimelinessCommitteeWindow`](#payloadtimelinesscommitteewindow)
 - [Constants](#constants)
   - [Index flags](#index-flags)
   - [Domains](#domains)
@@ -58,104 +58,101 @@
   - [Time parameters](#time-parameters)
   - [Gas limit schedule](#gas-limit-schedule)
 - [Containers](#containers)
-  - [New containers](#new-containers)
-    - [`Builder`](#builder)
-    - [`BuilderPendingPayment`](#builderpendingpayment)
-    - [`BuilderPendingWithdrawal`](#builderpendingwithdrawal)
-    - [`BuilderDepositRequest`](#builderdepositrequest)
-    - [`BuilderExitRequest`](#builderexitrequest)
-    - [`PayloadAttestationData`](#payloadattestationdata)
-    - [`PayloadAttestation`](#payloadattestation)
-    - [`PayloadAttestationMessage`](#payloadattestationmessage)
-    - [`IndexedPayloadAttestation`](#indexedpayloadattestation)
-    - [`ExecutionPayloadBid`](#executionpayloadbid)
-    - [`SignedExecutionPayloadBid`](#signedexecutionpayloadbid)
-    - [`ExecutionPayloadEnvelope`](#executionpayloadenvelope)
-    - [`SignedExecutionPayloadEnvelope`](#signedexecutionpayloadenvelope)
-  - [Modified containers](#modified-containers)
-    - [`Attestation`](#attestation)
-    - [`IndexedAttestation`](#indexedattestation)
-    - [`BeaconBlockBody`](#beaconblockbody)
-    - [`BeaconState`](#beaconstate)
-    - [`ExecutionPayload`](#executionpayload)
-    - [`ExecutionRequests`](#executionrequests)
-    - [`NewPayloadRequest`](#newpayloadrequest)
+  - [`Builder`](#builder)
+  - [`BuilderPendingPayment`](#builderpendingpayment)
+  - [`BuilderPendingWithdrawal`](#builderpendingwithdrawal)
+  - [`BuilderDepositRequest`](#builderdepositrequest)
+  - [`BuilderExitRequest`](#builderexitrequest)
+  - [`PayloadAttestationData`](#payloadattestationdata)
+  - [`PayloadAttestation`](#payloadattestation)
+  - [`PayloadAttestationMessage`](#payloadattestationmessage)
+  - [`IndexedPayloadAttestation`](#indexedpayloadattestation)
+  - [`ExecutionPayloadBid`](#executionpayloadbid)
+  - [`SignedExecutionPayloadBid`](#signedexecutionpayloadbid)
+  - [`ExecutionPayloadEnvelope`](#executionpayloadenvelope)
+  - [`SignedExecutionPayloadEnvelope`](#signedexecutionpayloadenvelope)
+  - [`Attestation`](#attestation)
+  - [`IndexedAttestation`](#indexedattestation)
+  - [`BeaconBlockBody`](#beaconblockbody)
+  - [`BeaconState`](#beaconstate)
+  - [`ExecutionPayload`](#executionpayload)
+  - [`ExecutionRequests`](#executionrequests)
+  - [`NewPayloadRequest`](#newpayloadrequest)
 - [Dataclasses](#dataclasses)
-  - [Modified dataclasses](#modified-dataclasses)
-    - [`ExpectedWithdrawals`](#expectedwithdrawals)
+  - [`ExpectedWithdrawals`](#expectedwithdrawals)
 - [Helpers](#helpers)
   - [Predicates](#predicates)
-    - [New `is_builder_index`](#new-is_builder_index)
-    - [New `is_active_builder`](#new-is_active_builder)
-    - [New `is_builder_withdrawal_credential`](#new-is_builder_withdrawal_credential)
-    - [New `is_attestation_same_slot`](#new-is_attestation_same_slot)
-    - [New `is_valid_indexed_payload_attestation`](#new-is_valid_indexed_payload_attestation)
-    - [New `is_pending_validator`](#new-is_pending_validator)
+    - [`is_builder_index`](#is_builder_index)
+    - [`is_active_builder`](#is_active_builder)
+    - [`is_builder_withdrawal_credential`](#is_builder_withdrawal_credential)
+    - [`is_attestation_same_slot`](#is_attestation_same_slot)
+    - [`is_valid_indexed_payload_attestation`](#is_valid_indexed_payload_attestation)
+    - [`is_pending_validator`](#is_pending_validator)
   - [Misc](#misc-2)
-    - [New `convert_builder_index_to_validator_index`](#new-convert_builder_index_to_validator_index)
-    - [New `convert_validator_index_to_builder_index`](#new-convert_validator_index_to_builder_index)
-    - [New `get_scheduled_gas_limit`](#new-get_scheduled_gas_limit)
-    - [New `get_pending_balance_to_withdraw_for_builder`](#new-get_pending_balance_to_withdraw_for_builder)
-    - [New `can_builder_cover_bid`](#new-can_builder_cover_bid)
-    - [New `compute_balance_weighted_selection`](#new-compute_balance_weighted_selection)
-    - [Modified `compute_proposer_indices`](#modified-compute_proposer_indices)
-    - [New `compute_ptc`](#new-compute_ptc)
+    - [`convert_builder_index_to_validator_index`](#convert_builder_index_to_validator_index)
+    - [`convert_validator_index_to_builder_index`](#convert_validator_index_to_builder_index)
+    - [`get_scheduled_gas_limit`](#get_scheduled_gas_limit)
+    - [`get_pending_balance_to_withdraw_for_builder`](#get_pending_balance_to_withdraw_for_builder)
+    - [`can_builder_cover_bid`](#can_builder_cover_bid)
+    - [`compute_balance_weighted_selection`](#compute_balance_weighted_selection)
+    - [`compute_proposer_indices`](#compute_proposer_indices)
+    - [`compute_ptc`](#compute_ptc)
   - [Beacon state accessors](#beacon-state-accessors)
-    - [Modified `get_beacon_proposer_indices`](#modified-get_beacon_proposer_indices)
-    - [Modified `get_next_sync_committee_indices`](#modified-get_next_sync_committee_indices)
-    - [Modified `get_attestation_participation_flag_indices`](#modified-get_attestation_participation_flag_indices)
-    - [New `get_ptc`](#new-get_ptc)
-    - [New `get_indexed_payload_attestation`](#new-get_indexed_payload_attestation)
-    - [New `get_builder_payment_quorum_threshold`](#new-get_builder_payment_quorum_threshold)
-    - [New `get_activation_churn_limit`](#new-get_activation_churn_limit)
-    - [New `get_exit_churn_limit`](#new-get_exit_churn_limit)
-    - [Modified `get_consolidation_churn_limit`](#modified-get_consolidation_churn_limit)
-    - [Modified `compute_exit_epoch_and_update_churn`](#modified-compute_exit_epoch_and_update_churn)
+    - [`get_beacon_proposer_indices`](#get_beacon_proposer_indices)
+    - [`get_next_sync_committee_indices`](#get_next_sync_committee_indices)
+    - [`get_attestation_participation_flag_indices`](#get_attestation_participation_flag_indices)
+    - [`get_ptc`](#get_ptc)
+    - [`get_indexed_payload_attestation`](#get_indexed_payload_attestation)
+    - [`get_builder_payment_quorum_threshold`](#get_builder_payment_quorum_threshold)
+    - [`get_activation_churn_limit`](#get_activation_churn_limit)
+    - [`get_exit_churn_limit`](#get_exit_churn_limit)
+    - [`get_consolidation_churn_limit`](#get_consolidation_churn_limit)
+    - [`compute_exit_epoch_and_update_churn`](#compute_exit_epoch_and_update_churn)
   - [Beacon state mutators](#beacon-state-mutators)
-    - [New `initiate_builder_exit`](#new-initiate_builder_exit)
-    - [New `settle_builder_payment`](#new-settle_builder_payment)
-    - [Modified `slash_validator`](#modified-slash_validator)
+    - [`initiate_builder_exit`](#initiate_builder_exit)
+    - [`settle_builder_payment`](#settle_builder_payment)
+    - [`slash_validator`](#slash_validator)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
-  - [Modified `process_slot`](#modified-process_slot)
+  - [`process_slot`](#process_slot)
   - [Epoch processing](#epoch-processing)
-    - [Modified `process_epoch`](#modified-process_epoch)
-    - [Modified `process_pending_deposits`](#modified-process_pending_deposits)
-    - [New `process_builder_pending_payments`](#new-process_builder_pending_payments)
-    - [New `process_ptc_window`](#new-process_ptc_window)
+    - [`process_epoch`](#process_epoch)
+    - [`process_pending_deposits`](#process_pending_deposits)
+    - [`process_builder_pending_payments`](#process_builder_pending_payments)
+    - [`process_ptc_window`](#process_ptc_window)
   - [Block processing](#block-processing)
     - [Parent execution payload](#parent-execution-payload)
-      - [New `apply_parent_execution_payload`](#new-apply_parent_execution_payload)
-      - [New `process_parent_execution_payload`](#new-process_parent_execution_payload)
+      - [`apply_parent_execution_payload`](#apply_parent_execution_payload)
+      - [`process_parent_execution_payload`](#process_parent_execution_payload)
     - [Withdrawals](#withdrawals)
-      - [New `get_builder_withdrawals`](#new-get_builder_withdrawals)
-      - [New `get_builder_balance_after_withdrawals`](#new-get_builder_balance_after_withdrawals)
-      - [New `get_builders_sweep_withdrawals`](#new-get_builders_sweep_withdrawals)
-      - [Modified `get_expected_withdrawals`](#modified-get_expected_withdrawals)
-      - [Modified `apply_withdrawals`](#modified-apply_withdrawals)
-      - [New `update_payload_expected_withdrawals`](#new-update_payload_expected_withdrawals)
-      - [New `update_builder_pending_withdrawals`](#new-update_builder_pending_withdrawals)
-      - [New `update_next_withdrawal_builder_index`](#new-update_next_withdrawal_builder_index)
-      - [Modified `process_withdrawals`](#modified-process_withdrawals)
+      - [`get_builder_withdrawals`](#get_builder_withdrawals)
+      - [`get_builder_balance_after_withdrawals`](#get_builder_balance_after_withdrawals)
+      - [`get_builders_sweep_withdrawals`](#get_builders_sweep_withdrawals)
+      - [`get_expected_withdrawals`](#get_expected_withdrawals)
+      - [`apply_withdrawals`](#apply_withdrawals)
+      - [`update_payload_expected_withdrawals`](#update_payload_expected_withdrawals)
+      - [`update_builder_pending_withdrawals`](#update_builder_pending_withdrawals)
+      - [`update_next_withdrawal_builder_index`](#update_next_withdrawal_builder_index)
+      - [`process_withdrawals`](#process_withdrawals)
     - [Execution payload](#execution-payload)
       - [Removed `process_execution_payload`](#removed-process_execution_payload)
-      - [New `verify_execution_payload_envelope_signature`](#new-verify_execution_payload_envelope_signature)
-      - [Modified `get_execution_requests_list`](#modified-get_execution_requests_list)
+      - [`verify_execution_payload_envelope_signature`](#verify_execution_payload_envelope_signature)
+      - [`get_execution_requests_list`](#get_execution_requests_list)
     - [Execution payload bid](#execution-payload-bid)
-      - [New `verify_execution_payload_bid_signature`](#new-verify_execution_payload_bid_signature)
-      - [New `process_execution_payload_bid`](#new-process_execution_payload_bid)
+      - [`verify_execution_payload_bid_signature`](#verify_execution_payload_bid_signature)
+      - [`process_execution_payload_bid`](#process_execution_payload_bid)
     - [Operations](#operations)
-      - [Modified `process_operations`](#modified-process_operations)
+      - [`process_operations`](#process_operations)
       - [Builder deposit requests](#builder-deposit-requests)
-        - [New `is_valid_builder_deposit_signature`](#new-is_valid_builder_deposit_signature)
-        - [New `get_index_for_new_builder`](#new-get_index_for_new_builder)
-        - [New `add_builder_to_registry`](#new-add_builder_to_registry)
-        - [New `process_builder_deposit_request`](#new-process_builder_deposit_request)
+        - [`is_valid_builder_deposit_signature`](#is_valid_builder_deposit_signature)
+        - [`get_index_for_new_builder`](#get_index_for_new_builder)
+        - [`add_builder_to_registry`](#add_builder_to_registry)
+        - [`process_builder_deposit_request`](#process_builder_deposit_request)
       - [Builder exit requests](#builder-exit-requests)
-        - [New `process_builder_exit_request`](#new-process_builder_exit_request)
+        - [`process_builder_exit_request`](#process_builder_exit_request)
       - [Attestations](#attestations)
-        - [Modified `process_attestation`](#modified-process_attestation)
+        - [`process_attestation`](#process_attestation)
       - [Payload attestations](#payload-attestations)
-        - [New `process_payload_attestation`](#new-process_payload_attestation)
+        - [`process_payload_attestation`](#process_payload_attestation)
 
 <!-- mdformat-toc end -->
 
@@ -186,10 +183,13 @@ from the latest published version of the EIPs.
 
 ## Types
 
-### Modified `AggregationBits`
+### `AggregationBits`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `BitList` to `ProgressiveBitList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class AggregationBits(ProgressiveBitList):
     """
     The participation bits of all committees participating in an attestation,
@@ -199,10 +199,13 @@ class AggregationBits(ProgressiveBitList):
     LIMIT = MAX_VALIDATORS_PER_COMMITTEE * MAX_COMMITTEES_PER_SLOT
 ```
 
-### Modified `Attestations`
+### `Attestations`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class Attestations(ProgressiveList[Attestation]):
     """
     The attestations included in a beacon block.
@@ -211,10 +214,13 @@ class Attestations(ProgressiveList[Attestation]):
     LIMIT = MAX_ATTESTATIONS_ELECTRA
 ```
 
-### Modified `AttesterSlashings`
+### `AttesterSlashings`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class AttesterSlashings(ProgressiveList[AttesterSlashing]):
     """
     The attester slashings included in a beacon block.
@@ -223,10 +229,13 @@ class AttesterSlashings(ProgressiveList[AttesterSlashing]):
     LIMIT = MAX_ATTESTER_SLASHINGS_ELECTRA
 ```
 
-### Modified `AttestingIndices`
+### `AttestingIndices`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class AttestingIndices(ProgressiveList[ValidatorIndex]):
     """
     The indices of the validators participating in an attestation.
@@ -235,10 +244,13 @@ class AttestingIndices(ProgressiveList[ValidatorIndex]):
     LIMIT = MAX_VALIDATORS_PER_COMMITTEE * MAX_COMMITTEES_PER_SLOT
 ```
 
-### Modified `Balances`
+### `Balances`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class Balances(ProgressiveList[Gwei]):
     """
     The balances of all validators.
@@ -248,10 +260,13 @@ class Balances(ProgressiveList[Gwei]):
     LIMIT = None
 ```
 
-### Modified `BlobKZGCommitments`
+### `BlobKZGCommitments`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class BlobKZGCommitments(ProgressiveList[KZGCommitment]):
     """
     The KZG commitments to the blobs of a beacon block.
@@ -260,10 +275,13 @@ class BlobKZGCommitments(ProgressiveList[KZGCommitment]):
     LIMIT = MAX_BLOB_COMMITMENTS_PER_BLOCK
 ```
 
-### Modified `BLSToExecutionChanges`
+### `BLSToExecutionChanges`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class BLSToExecutionChanges(ProgressiveList[SignedBLSToExecutionChange]):
     """
     The signed BLS-to-execution credential changes included in a beacon
@@ -273,10 +291,13 @@ class BLSToExecutionChanges(ProgressiveList[SignedBLSToExecutionChange]):
     LIMIT = MAX_BLS_TO_EXECUTION_CHANGES
 ```
 
-### Modified `ConsolidationRequests`
+### `ConsolidationRequests`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class ConsolidationRequests(ProgressiveList[ConsolidationRequest]):
     """
     The consolidation requests pertaining to a single execution payload.
@@ -285,10 +306,13 @@ class ConsolidationRequests(ProgressiveList[ConsolidationRequest]):
     LIMIT = MAX_CONSOLIDATION_REQUESTS_PER_PAYLOAD
 ```
 
-### Modified `DepositRequests`
+### `DepositRequests`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class DepositRequests(ProgressiveList[DepositRequest]):
     """
     The deposit requests pertaining to a single execution payload.
@@ -298,10 +322,13 @@ class DepositRequests(ProgressiveList[DepositRequest]):
     LIMIT = None
 ```
 
-### Modified `Deposits`
+### `Deposits`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class Deposits(ProgressiveList[Deposit]):
     """
     The deposits included in a beacon block.
@@ -311,10 +338,13 @@ class Deposits(ProgressiveList[Deposit]):
     LIMIT = 0
 ```
 
-### Modified `EpochParticipation`
+### `EpochParticipation`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class EpochParticipation(ProgressiveList[ParticipationFlags]):
     """
     The participation flags of each validator for an epoch.
@@ -324,10 +354,13 @@ class EpochParticipation(ProgressiveList[ParticipationFlags]):
     LIMIT = None
 ```
 
-### Modified `InactivityScores`
+### `InactivityScores`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class InactivityScores(ProgressiveList[Uint64]):
     """
     Each validator's inactivity score, tracking missed timely target votes.
@@ -337,10 +370,13 @@ class InactivityScores(ProgressiveList[Uint64]):
     LIMIT = None
 ```
 
-### Modified `PendingConsolidations`
+### `PendingConsolidations`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class PendingConsolidations(ProgressiveList[PendingConsolidation]):
     """
     The queue of consolidations awaiting processing.
@@ -350,10 +386,13 @@ class PendingConsolidations(ProgressiveList[PendingConsolidation]):
     LIMIT = None
 ```
 
-### Modified `PendingDeposits`
+### `PendingDeposits`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class PendingDeposits(ProgressiveList[PendingDeposit]):
     """
     The queue of deposits awaiting processing.
@@ -363,10 +402,13 @@ class PendingDeposits(ProgressiveList[PendingDeposit]):
     LIMIT = None
 ```
 
-### Modified `PendingPartialWithdrawals`
+### `PendingPartialWithdrawals`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class PendingPartialWithdrawals(ProgressiveList[PendingPartialWithdrawal]):
     """
     The queue of partial withdrawals awaiting processing.
@@ -376,10 +418,13 @@ class PendingPartialWithdrawals(ProgressiveList[PendingPartialWithdrawal]):
     LIMIT = None
 ```
 
-### Modified `ProposerSlashings`
+### `ProposerSlashings`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class ProposerSlashings(ProgressiveList[ProposerSlashing]):
     """
     The proposer slashings included in a beacon block.
@@ -388,10 +433,13 @@ class ProposerSlashings(ProgressiveList[ProposerSlashing]):
     LIMIT = MAX_PROPOSER_SLASHINGS
 ```
 
-### Modified `Transaction`
+### `Transaction`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `ByteList` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class Transaction(ProgressiveList[Byte]):
     """
     An opaque execution-layer transaction, either a typed transaction
@@ -402,10 +450,13 @@ class Transaction(ProgressiveList[Byte]):
     LIMIT = None
 ```
 
-### Modified `Transactions`
+### `Transactions`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class Transactions(ProgressiveList[Transaction]):
     """
     A list of execution-layer transactions.
@@ -414,10 +465,13 @@ class Transactions(ProgressiveList[Transaction]):
     LIMIT = MAX_TRANSACTIONS_PER_PAYLOAD
 ```
 
-### Modified `Validators`
+### `Validators`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class Validators(ProgressiveList[Validator]):
     """
     The validator registry.
@@ -427,10 +481,13 @@ class Validators(ProgressiveList[Validator]):
     LIMIT = None
 ```
 
-### Modified `VoluntaryExits`
+### `VoluntaryExits`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class VoluntaryExits(ProgressiveList[SignedVoluntaryExit]):
     """
     The signed voluntary exits included in a beacon block.
@@ -439,10 +496,13 @@ class VoluntaryExits(ProgressiveList[SignedVoluntaryExit]):
     LIMIT = MAX_VOLUNTARY_EXITS
 ```
 
-### Modified `WithdrawalRequests`
+### `WithdrawalRequests`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class WithdrawalRequests(ProgressiveList[WithdrawalRequest]):
     """
     The withdrawal requests pertaining to a single execution payload.
@@ -451,10 +511,13 @@ class WithdrawalRequests(ProgressiveList[WithdrawalRequest]):
     LIMIT = MAX_WITHDRAWAL_REQUESTS_PER_PAYLOAD
 ```
 
-### Modified `Withdrawals`
+### `Withdrawals`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class Withdrawals(ProgressiveList[Withdrawal]):
     """
     A list of withdrawals.
@@ -463,7 +526,9 @@ class Withdrawals(ProgressiveList[Withdrawal]):
     LIMIT = MAX_WITHDRAWALS_PER_PAYLOAD
 ```
 
-### New `BlockAccessList`
+### `BlockAccessList`
+
+*[New in Gloas:EIP7928]*
 
 ```python
 class BlockAccessList(ProgressiveList[Byte]):
@@ -474,7 +539,9 @@ class BlockAccessList(ProgressiveList[Byte]):
     LIMIT = None
 ```
 
-### New `BuilderDepositRequests`
+### `BuilderDepositRequests`
+
+*[New in Gloas:EIP8282]*
 
 ```python
 class BuilderDepositRequests(ProgressiveList[BuilderDepositRequest]):
@@ -485,7 +552,9 @@ class BuilderDepositRequests(ProgressiveList[BuilderDepositRequest]):
     LIMIT = MAX_BUILDER_DEPOSIT_REQUESTS_PER_PAYLOAD
 ```
 
-### New `BuilderExitRequests`
+### `BuilderExitRequests`
+
+*[New in Gloas:EIP8282]*
 
 ```python
 class BuilderExitRequests(ProgressiveList[BuilderExitRequest]):
@@ -496,7 +565,9 @@ class BuilderExitRequests(ProgressiveList[BuilderExitRequest]):
     LIMIT = MAX_BUILDER_EXIT_REQUESTS_PER_PAYLOAD
 ```
 
-### New `BuilderIndex`
+### `BuilderIndex`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class BuilderIndex(Uint64):
@@ -505,7 +576,9 @@ class BuilderIndex(Uint64):
     """
 ```
 
-### New `BuilderPendingPayments`
+### `BuilderPendingPayments`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class BuilderPendingPayments(Vector[BuilderPendingPayment]):
@@ -516,7 +589,9 @@ class BuilderPendingPayments(Vector[BuilderPendingPayment]):
     LENGTH = 2 * SLOTS_PER_EPOCH
 ```
 
-### New `BuilderPendingWithdrawals`
+### `BuilderPendingWithdrawals`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class BuilderPendingWithdrawals(ProgressiveList[BuilderPendingWithdrawal]):
@@ -527,7 +602,9 @@ class BuilderPendingWithdrawals(ProgressiveList[BuilderPendingWithdrawal]):
     LIMIT = None
 ```
 
-### New `Builders`
+### `Builders`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class Builders(ProgressiveList[Builder]):
@@ -538,7 +615,9 @@ class Builders(ProgressiveList[Builder]):
     LIMIT = None
 ```
 
-### New `ExecutionPayloadAvailability`
+### `ExecutionPayloadAvailability`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class ExecutionPayloadAvailability(BitVector):
@@ -550,7 +629,9 @@ class ExecutionPayloadAvailability(BitVector):
     LENGTH = SLOTS_PER_HISTORICAL_ROOT
 ```
 
-### New `PayloadAttestations`
+### `PayloadAttestations`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadAttestations(ProgressiveList[PayloadAttestation]):
@@ -561,7 +642,9 @@ class PayloadAttestations(ProgressiveList[PayloadAttestation]):
     LIMIT = MAX_PAYLOAD_ATTESTATIONS
 ```
 
-### New `PayloadTimelinessCommittee`
+### `PayloadTimelinessCommittee`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadTimelinessCommittee(Vector[ValidatorIndex]):
@@ -572,7 +655,9 @@ class PayloadTimelinessCommittee(Vector[ValidatorIndex]):
     LENGTH = PTC_SIZE
 ```
 
-### New `PayloadTimelinessCommitteeIndices`
+### `PayloadTimelinessCommitteeIndices`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadTimelinessCommitteeIndices(List[ValidatorIndex]):
@@ -584,7 +669,9 @@ class PayloadTimelinessCommitteeIndices(List[ValidatorIndex]):
     LIMIT = PTC_SIZE
 ```
 
-### New `PayloadTimelinessCommitteeBits`
+### `PayloadTimelinessCommitteeBits`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadTimelinessCommitteeBits(BitVector):
@@ -596,7 +683,9 @@ class PayloadTimelinessCommitteeBits(BitVector):
     LENGTH = PTC_SIZE
 ```
 
-### New `PayloadTimelinessCommitteeWindow`
+### `PayloadTimelinessCommitteeWindow`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadTimelinessCommitteeWindow(Vector[PayloadTimelinessCommittee]):
@@ -612,6 +701,8 @@ class PayloadTimelinessCommitteeWindow(Vector[PayloadTimelinessCommittee]):
 
 ### Index flags
 
+*[New in Gloas:EIP7732]*
+
 *Note*: The `BUILDER_INDEX_FLAG` is a bitwise flag which indicates that a
 `ValidatorIndex` should be treated as a `BuilderIndex`. This exists so that the
 same `Withdrawal` container can be used for validators and builders.
@@ -622,14 +713,23 @@ same `Withdrawal` container can be used for validators and builders.
 
 ### Domains
 
+*[New in Gloas:EIP7732]*
+
 | Name                          | Value                      |
 | ----------------------------- | -------------------------- |
 | `DOMAIN_BEACON_BUILDER`       | `DomainType("0x0B000000")` |
 | `DOMAIN_PTC_ATTESTER`         | `DomainType("0x0C000000")` |
 | `DOMAIN_PROPOSER_PREFERENCES` | `DomainType("0x0D000000")` |
-| `DOMAIN_BUILDER_DEPOSIT`      | `DomainType("0x0E000000")` |
+
+*[New in Gloas:EIP8282]*
+
+| Name                     | Value                      |
+| ------------------------ | -------------------------- |
+| `DOMAIN_BUILDER_DEPOSIT` | `DomainType("0x0E000000")` |
 
 ### Misc
+
+*[New in Gloas:EIP7732]*
 
 | Name                                    | Value                      |
 | --------------------------------------- | -------------------------- |
@@ -639,17 +739,23 @@ same `Withdrawal` container can be used for validators and builders.
 
 ### Withdrawal prefixes
 
+*[New in Gloas:EIP7732]*
+
 | Name                        | Value            |
 | --------------------------- | ---------------- |
 | `BUILDER_WITHDRAWAL_PREFIX` | `Bytes1("0xB0")` |
 
 ### Builder versions
 
+*[New in Gloas:EIP7732]*
+
 | Name                      | Value      |
 | ------------------------- | ---------- |
 | `PAYLOAD_BUILDER_VERSION` | `Uint8(0)` |
 
 ### Execution-layer triggered requests
+
+*[New in Gloas:EIP8282]*
 
 | Name                           | Value            |
 | ------------------------------ | ---------------- |
@@ -660,11 +766,15 @@ same `Withdrawal` container can be used for validators and builders.
 
 ### Misc
 
+*[New in Gloas:EIP7732]*
+
 | Name       | Value                  |
 | ---------- | ---------------------- |
 | `PTC_SIZE` | `Uint64(2**9)` (= 512) |
 
 ### Max operations per block
+
+*[New in Gloas:EIP7732]*
 
 | Name                       | Value                |
 | -------------------------- | -------------------- |
@@ -672,12 +782,16 @@ same `Withdrawal` container can be used for validators and builders.
 
 ### Execution
 
+*[New in Gloas:EIP8282]*
+
 | Name                                       | Value                 |
 | ------------------------------------------ | --------------------- |
 | `MAX_BUILDER_DEPOSIT_REQUESTS_PER_PAYLOAD` | `Uint64(2**6)` (= 64) |
 | `MAX_BUILDER_EXIT_REQUESTS_PER_PAYLOAD`    | `Uint64(2**4)` (= 16) |
 
 ### Withdrawals processing
+
+*[New in Gloas:EIP7732]*
 
 | Name                                 | Value                      |
 | ------------------------------------ | -------------------------- |
@@ -687,6 +801,8 @@ same `Withdrawal` container can be used for validators and builders.
 
 ### Validator cycle
 
+*[New in Gloas:EIP8061]*
+
 | Name                                         | Value                                    |
 | -------------------------------------------- | ---------------------------------------- |
 | `CHURN_LIMIT_QUOTIENT_GLOAS`                 | `Uint64(2**15)` (= 32,768)               |
@@ -695,15 +811,19 @@ same `Withdrawal` container can be used for validators and builders.
 
 ### Time parameters
 
+*[New in Gloas:EIP7732]*
+
 | Name                                | Value                |
 | ----------------------------------- | -------------------- |
 | `MIN_BUILDER_WITHDRAWABILITY_DELAY` | `Epoch(2**6)` (= 64) |
 
 ### Gas limit schedule
 
-*[New in Gloas:EIP8261]* This schedule defines the default and recommended
-maximum gas limit for a given epoch. The field is optional: clients that do not
-support it ignore it, and it introduces no new validity rules.
+*[New in Gloas:EIP8261]*
+
+This schedule defines the default and recommended maximum gas limit for a given
+epoch. The field is optional: clients that do not support it ignore it, and it
+introduces no new validity rules.
 
 There MUST NOT exist multiple gas limit schedule entries with the same epoch
 value. The epoch value in each entry MUST be greater than or equal to
@@ -717,9 +837,9 @@ ascending order. The gas limit schedule MAY be empty.
 
 ## Containers
 
-### New containers
+### `Builder`
 
-#### `Builder`
+*[New in Gloas:EIP7732]*
 
 ```python
 class Builder(Container):
@@ -731,7 +851,9 @@ class Builder(Container):
     withdrawable_epoch: Epoch
 ```
 
-#### `BuilderPendingPayment`
+### `BuilderPendingPayment`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class BuilderPendingPayment(Container):
@@ -740,7 +862,9 @@ class BuilderPendingPayment(Container):
     proposer_index: ValidatorIndex
 ```
 
-#### `BuilderPendingWithdrawal`
+### `BuilderPendingWithdrawal`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class BuilderPendingWithdrawal(Container):
@@ -749,7 +873,9 @@ class BuilderPendingWithdrawal(Container):
     builder_index: BuilderIndex
 ```
 
-#### `BuilderDepositRequest`
+### `BuilderDepositRequest`
+
+*[New in Gloas:EIP8282]*
 
 ```python
 class BuilderDepositRequest(Container):
@@ -759,7 +885,9 @@ class BuilderDepositRequest(Container):
     signature: BLSSignature
 ```
 
-#### `BuilderExitRequest`
+### `BuilderExitRequest`
+
+*[New in Gloas:EIP8282]*
 
 ```python
 class BuilderExitRequest(Container):
@@ -767,7 +895,9 @@ class BuilderExitRequest(Container):
     pubkey: BLSPubkey
 ```
 
-#### `PayloadAttestationData`
+### `PayloadAttestationData`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadAttestationData(Container):
@@ -777,7 +907,9 @@ class PayloadAttestationData(Container):
     blob_data_available: Boolean
 ```
 
-#### `PayloadAttestation`
+### `PayloadAttestation`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadAttestation(ProgressiveContainer):
@@ -788,7 +920,9 @@ class PayloadAttestation(ProgressiveContainer):
     signature: BLSSignature
 ```
 
-#### `PayloadAttestationMessage`
+### `PayloadAttestationMessage`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class PayloadAttestationMessage(Container):
@@ -797,7 +931,9 @@ class PayloadAttestationMessage(Container):
     signature: BLSSignature
 ```
 
-#### `IndexedPayloadAttestation`
+### `IndexedPayloadAttestation`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class IndexedPayloadAttestation(ProgressiveContainer):
@@ -808,7 +944,9 @@ class IndexedPayloadAttestation(ProgressiveContainer):
     signature: BLSSignature
 ```
 
-#### `ExecutionPayloadBid`
+### `ExecutionPayloadBid`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class ExecutionPayloadBid(ProgressiveContainer):
@@ -828,7 +966,9 @@ class ExecutionPayloadBid(ProgressiveContainer):
     execution_requests_root: Root
 ```
 
-#### `SignedExecutionPayloadBid`
+### `SignedExecutionPayloadBid`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class SignedExecutionPayloadBid(Container):
@@ -836,7 +976,9 @@ class SignedExecutionPayloadBid(Container):
     signature: BLSSignature
 ```
 
-#### `ExecutionPayloadEnvelope`
+### `ExecutionPayloadEnvelope`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class ExecutionPayloadEnvelope(ProgressiveContainer):
@@ -849,7 +991,9 @@ class ExecutionPayloadEnvelope(ProgressiveContainer):
     parent_beacon_block_root: Root
 ```
 
-#### `SignedExecutionPayloadEnvelope`
+### `SignedExecutionPayloadEnvelope`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class SignedExecutionPayloadEnvelope(Container):
@@ -857,12 +1001,13 @@ class SignedExecutionPayloadEnvelope(Container):
     signature: BLSSignature
 ```
 
-### Modified containers
+### `Attestation`
 
-#### `Attestation`
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `Container` to `ProgressiveContainer`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class Attestation(ProgressiveContainer):
     ACTIVE_FIELDS = active_fields(width=4)
 
@@ -872,10 +1017,13 @@ class Attestation(ProgressiveContainer):
     committee_bits: CommitteeBits
 ```
 
-#### `IndexedAttestation`
+### `IndexedAttestation`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `Container` to `ProgressiveContainer`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class IndexedAttestation(ProgressiveContainer):
     ACTIVE_FIELDS = active_fields(width=3)
 
@@ -884,14 +1032,17 @@ class IndexedAttestation(ProgressiveContainer):
     signature: BLSSignature
 ```
 
-#### `BeaconBlockBody`
+### `BeaconBlockBody`
+
+*[Modified in Gloas:EIP7688:EIP7732]*
+
+*Note*: The base type changed from `Container` to `ProgressiveContainer`.
 
 *Note*: The removed fields `execution_payload` and `execution_requests` now
 exist in `ExecutionPayloadEnvelope`, and `blob_kzg_commitments` is in
 `ExecutionPayloadBid`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class BeaconBlockBody(ProgressiveContainer):
     ACTIVE_FIELDS = active_fields(width=13)
 
@@ -925,10 +1076,13 @@ class BeaconBlockBody(ProgressiveContainer):
     parent_execution_requests: ExecutionRequests
 ```
 
-#### `BeaconState`
+### `BeaconState`
+
+*[Modified in Gloas:EIP7688:EIP7732]*
+
+*Note*: The base type changed from `Container` to `ProgressiveContainer`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class BeaconState(ProgressiveContainer):
     ACTIVE_FIELDS = active_fields(width=46)
 
@@ -999,10 +1153,13 @@ class BeaconState(ProgressiveContainer):
     ptc_window: PayloadTimelinessCommitteeWindow
 ```
 
-#### `ExecutionPayload`
+### `ExecutionPayload`
+
+*[Modified in Gloas:EIP7688:EIP7843:EIP7928]*
+
+*Note*: The base type changed from `Container` to `ProgressiveContainer`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class ExecutionPayload(ProgressiveContainer):
     ACTIVE_FIELDS = active_fields(width=19)
 
@@ -1031,10 +1188,13 @@ class ExecutionPayload(ProgressiveContainer):
     slot_number: Uint64
 ```
 
-#### `ExecutionRequests`
+### `ExecutionRequests`
+
+*[Modified in Gloas:EIP7688:EIP8282]*
+
+*Note*: The base type changed from `Container` to `ProgressiveContainer`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class ExecutionRequests(ProgressiveContainer):
     ACTIVE_FIELDS = active_fields(width=5)
 
@@ -1047,10 +1207,13 @@ class ExecutionRequests(ProgressiveContainer):
     builder_exits: BuilderExitRequests
 ```
 
-#### `NewPayloadRequest`
+### `NewPayloadRequest`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `Container` to `ProgressiveContainer`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class NewPayloadRequest(ProgressiveContainer):
     ACTIVE_FIELDS = active_fields(width=4)
 
@@ -1062,9 +1225,9 @@ class NewPayloadRequest(ProgressiveContainer):
 
 ## Dataclasses
 
-### Modified dataclasses
+### `ExpectedWithdrawals`
 
-#### `ExpectedWithdrawals`
+*[Modified in Gloas:EIP7732]*
 
 ```python
 @dataclass
@@ -1082,14 +1245,18 @@ class ExpectedWithdrawals:
 
 ### Predicates
 
-#### New `is_builder_index`
+#### `is_builder_index`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_builder_index(validator_index: ValidatorIndex) -> bool:
     return (validator_index & BUILDER_INDEX_FLAG) != 0
 ```
 
-#### New `is_active_builder`
+#### `is_active_builder`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_active_builder(state: BeaconState, builder_index: BuilderIndex) -> bool:
@@ -1105,14 +1272,18 @@ def is_active_builder(state: BeaconState, builder_index: BuilderIndex) -> bool:
     )
 ```
 
-#### New `is_builder_withdrawal_credential`
+#### `is_builder_withdrawal_credential`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_builder_withdrawal_credential(withdrawal_credentials: Bytes32) -> bool:
     return withdrawal_credentials[:1] == BUILDER_WITHDRAWAL_PREFIX
 ```
 
-#### New `is_attestation_same_slot`
+#### `is_attestation_same_slot`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_attestation_same_slot(state: BeaconState, data: AttestationData) -> bool:
@@ -1129,7 +1300,9 @@ def is_attestation_same_slot(state: BeaconState, data: AttestationData) -> bool:
     return blockroot == slot_blockroot and blockroot != prev_blockroot
 ```
 
-#### New `is_valid_indexed_payload_attestation`
+#### `is_valid_indexed_payload_attestation`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_valid_indexed_payload_attestation(
@@ -1151,7 +1324,9 @@ def is_valid_indexed_payload_attestation(
     return bls.FastAggregateVerify(pubkeys, signing_root, attestation.signature)
 ```
 
-#### New `is_pending_validator`
+#### `is_pending_validator`
+
+*[New in Gloas:EIP7732]*
 
 *Note*: This function naively revalidates deposit signatures on every call.
 Implementations SHOULD cache verification results to avoid repeated work.
@@ -1176,21 +1351,27 @@ def is_pending_validator(pending_deposits: Sequence[PendingDeposit], pubkey: BLS
 
 ### Misc
 
-#### New `convert_builder_index_to_validator_index`
+#### `convert_builder_index_to_validator_index`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def convert_builder_index_to_validator_index(builder_index: BuilderIndex) -> ValidatorIndex:
     return ValidatorIndex(builder_index | BUILDER_INDEX_FLAG)
 ```
 
-#### New `convert_validator_index_to_builder_index`
+#### `convert_validator_index_to_builder_index`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def convert_validator_index_to_builder_index(validator_index: ValidatorIndex) -> BuilderIndex:
     return BuilderIndex(validator_index & ~BUILDER_INDEX_FLAG)
 ```
 
-#### New `get_scheduled_gas_limit`
+#### `get_scheduled_gas_limit`
+
+*[New in Gloas:EIP8261]*
 
 ```python
 def get_scheduled_gas_limit(epoch: Epoch) -> Uint64 | None:
@@ -1203,7 +1384,9 @@ def get_scheduled_gas_limit(epoch: Epoch) -> Uint64 | None:
     return None
 ```
 
-#### New `get_pending_balance_to_withdraw_for_builder`
+#### `get_pending_balance_to_withdraw_for_builder`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_pending_balance_to_withdraw_for_builder(
@@ -1219,7 +1402,9 @@ def get_pending_balance_to_withdraw_for_builder(
     return balance
 ```
 
-#### New `can_builder_cover_bid`
+#### `can_builder_cover_bid`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def can_builder_cover_bid(
@@ -1233,7 +1418,9 @@ def can_builder_cover_bid(
     return builder_balance - min_balance >= bid_amount
 ```
 
-#### New `compute_balance_weighted_selection`
+#### `compute_balance_weighted_selection`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def compute_balance_weighted_selection(
@@ -1271,7 +1458,9 @@ def compute_balance_weighted_selection(
     return selected
 ```
 
-#### Modified `compute_proposer_indices`
+#### `compute_proposer_indices`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: `compute_proposer_indices` is modified to use
 `compute_balance_weighted_selection` as a helper for the balance-weighted
@@ -1301,7 +1490,9 @@ def compute_proposer_indices(
     )
 ```
 
-#### New `compute_ptc`
+#### `compute_ptc`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def compute_ptc(state: BeaconState, slot: Slot) -> PayloadTimelinessCommittee:
@@ -1325,7 +1516,9 @@ def compute_ptc(state: BeaconState, slot: Slot) -> PayloadTimelinessCommittee:
 
 ### Beacon state accessors
 
-#### Modified `get_beacon_proposer_indices`
+#### `get_beacon_proposer_indices`
+
+*[Modified in Gloas:EIP8045]*
 
 *Note*: `get_beacon_proposer_indices` is modified to exclude slashed validators
 from the candidate pool before invoking `compute_proposer_indices`, so the newly
@@ -1346,7 +1539,9 @@ def get_beacon_proposer_indices(state: BeaconState, epoch: Epoch) -> ProposerInd
     return compute_proposer_indices(state, epoch, seed, indices)
 ```
 
-#### Modified `get_next_sync_committee_indices`
+#### `get_next_sync_committee_indices`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: `get_next_sync_committee_indices` is modified to use
 `compute_balance_weighted_selection` as a helper for the balance-weighted
@@ -1365,7 +1560,9 @@ def get_next_sync_committee_indices(state: BeaconState) -> Sequence[ValidatorInd
     )
 ```
 
-#### Modified `get_attestation_participation_flag_indices`
+#### `get_attestation_participation_flag_indices`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: The function `get_attestation_participation_flag_indices` is modified to
 include a new payload matching constraint to `is_matching_head`. The new
@@ -1427,7 +1624,9 @@ def get_attestation_participation_flag_indices(
     return participation_flag_indices
 ```
 
-#### New `get_ptc`
+#### `get_ptc`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_ptc(state: BeaconState, slot: Slot) -> PayloadTimelinessCommittee:
@@ -1445,7 +1644,9 @@ def get_ptc(state: BeaconState, slot: Slot) -> PayloadTimelinessCommittee:
     return state.ptc_window[offset + slot % SLOTS_PER_EPOCH]
 ```
 
-#### New `get_indexed_payload_attestation`
+#### `get_indexed_payload_attestation`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_indexed_payload_attestation(
@@ -1468,7 +1669,9 @@ def get_indexed_payload_attestation(
     )
 ```
 
-#### New `get_builder_payment_quorum_threshold`
+#### `get_builder_payment_quorum_threshold`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_builder_payment_quorum_threshold(state: BeaconState) -> Gwei:
@@ -1480,7 +1683,9 @@ def get_builder_payment_quorum_threshold(state: BeaconState) -> Gwei:
     return quorum // BUILDER_PAYMENT_THRESHOLD_DENOMINATOR
 ```
 
-#### New `get_activation_churn_limit`
+#### `get_activation_churn_limit`
+
+*[New in Gloas:EIP8061]*
 
 ```python
 def get_activation_churn_limit(state: BeaconState) -> Gwei:
@@ -1496,7 +1701,9 @@ def get_activation_churn_limit(state: BeaconState) -> Gwei:
     return min(MAX_PER_EPOCH_ACTIVATION_CHURN_LIMIT_GLOAS, churn)
 ```
 
-#### New `get_exit_churn_limit`
+#### `get_exit_churn_limit`
+
+*[New in Gloas:EIP8061]*
 
 ```python
 def get_exit_churn_limit(state: BeaconState) -> Gwei:
@@ -1511,7 +1718,9 @@ def get_exit_churn_limit(state: BeaconState) -> Gwei:
     return churn - churn % EFFECTIVE_BALANCE_INCREMENT
 ```
 
-#### Modified `get_consolidation_churn_limit`
+#### `get_consolidation_churn_limit`
+
+*[Modified in Gloas:EIP8061]*
 
 *Note*: Consolidation churn is now independently derived from the total active
 balance using `CONSOLIDATION_CHURN_LIMIT_QUOTIENT`.
@@ -1527,7 +1736,9 @@ def get_consolidation_churn_limit(state: BeaconState) -> Gwei:
     return churn - churn % EFFECTIVE_BALANCE_INCREMENT
 ```
 
-#### Modified `compute_exit_epoch_and_update_churn`
+#### `compute_exit_epoch_and_update_churn`
+
+*[Modified in Gloas:EIP8061]*
 
 *Note*: Exit processing now uses the uncapped exit churn, while deposit
 processing remains capped by `get_activation_churn_limit`.
@@ -1561,7 +1772,9 @@ def compute_exit_epoch_and_update_churn(state: BeaconState, exit_balance: Gwei) 
 
 ### Beacon state mutators
 
-#### New `initiate_builder_exit`
+#### `initiate_builder_exit`
+
+*[New in Gloas:EIP8282]*
 
 ```python
 def initiate_builder_exit(state: BeaconState, builder_index: BuilderIndex) -> None:
@@ -1573,7 +1786,9 @@ def initiate_builder_exit(state: BeaconState, builder_index: BuilderIndex) -> No
     builder.withdrawable_epoch = get_current_epoch(state) + MIN_BUILDER_WITHDRAWABILITY_DELAY
 ```
 
-#### New `settle_builder_payment`
+#### `settle_builder_payment`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def settle_builder_payment(state: BeaconState, payment_index: Uint64) -> None:
@@ -1584,7 +1799,9 @@ def settle_builder_payment(state: BeaconState, payment_index: Uint64) -> None:
     state.builder_pending_payments[payment_index] = BuilderPendingPayment.empty()
 ```
 
-#### Modified `slash_validator`
+#### `slash_validator`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def slash_validator(
@@ -1643,7 +1860,9 @@ Payload processing is deferred to the next beacon block via
 Payloads that cause a `Uint64` overflow or underflow are also considered
 invalid.
 
-### Modified `process_slot`
+### `process_slot`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def process_slot(state: BeaconState) -> None:
@@ -1665,7 +1884,9 @@ def process_slot(state: BeaconState) -> None:
 
 ### Epoch processing
 
-#### Modified `process_epoch`
+#### `process_epoch`
+
+*[Modified in Gloas:EIP7732:EIP8061]*
 
 *Note*: The function `process_epoch` is modified in Gloas to call the new
 helpers `process_builder_pending_payments` and `process_ptc_window`.
@@ -1694,7 +1915,9 @@ def process_epoch(state: BeaconState) -> None:
     process_ptc_window(state)
 ```
 
-#### Modified `process_pending_deposits`
+#### `process_pending_deposits`
+
+*[Modified in Gloas:EIP8061]*
 
 ```python
 def process_pending_deposits(state: BeaconState) -> None:
@@ -1754,7 +1977,9 @@ def process_pending_deposits(state: BeaconState) -> None:
         state.deposit_balance_to_consume = Gwei(0)
 ```
 
-#### New `process_builder_pending_payments`
+#### `process_builder_pending_payments`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def process_builder_pending_payments(state: BeaconState) -> None:
@@ -1772,7 +1997,9 @@ def process_builder_pending_payments(state: BeaconState) -> None:
     state.builder_pending_payments[SLOTS_PER_EPOCH:] = new_payments
 ```
 
-#### New `process_ptc_window`
+#### `process_ptc_window`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def process_ptc_window(state: BeaconState) -> None:
@@ -1790,6 +2017,8 @@ def process_ptc_window(state: BeaconState) -> None:
 ```
 
 ### Block processing
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def process_block(state: BeaconState, block: BeaconBlock) -> None:
@@ -1814,7 +2043,9 @@ def process_block(state: BeaconState, block: BeaconBlock) -> None:
 
 #### Parent execution payload
 
-##### New `apply_parent_execution_payload`
+##### `apply_parent_execution_payload`
+
+*[New in Gloas:EIP7732]*
 
 *Note*: This function queues the builder payment, processes the parent's
 execution requests, updates payload availability, and updates the latest block
@@ -1866,7 +2097,9 @@ def apply_parent_execution_payload(
     state.latest_block_hash = parent_bid.block_hash
 ```
 
-##### New `process_parent_execution_payload`
+##### `process_parent_execution_payload`
+
+*[New in Gloas:EIP7732]*
 
 *Note*: This function validates and processes the parent's execution payload.
 `process_parent_execution_payload` must be called before
@@ -1891,7 +2124,9 @@ def process_parent_execution_payload(state: BeaconState, block: BeaconBlock) -> 
 
 #### Withdrawals
 
-##### New `get_builder_withdrawals`
+##### `get_builder_withdrawals`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_builder_withdrawals(
@@ -1925,7 +2160,9 @@ def get_builder_withdrawals(
     return withdrawals, withdrawal_index, processed_count
 ```
 
-##### New `get_builder_balance_after_withdrawals`
+##### `get_builder_balance_after_withdrawals`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_builder_balance_after_withdrawals(
@@ -1942,7 +2179,9 @@ def get_builder_balance_after_withdrawals(
     return saturating_sub(state.builders[builder_index].balance, withdrawn)
 ```
 
-##### New `get_builders_sweep_withdrawals`
+##### `get_builders_sweep_withdrawals`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_builders_sweep_withdrawals(
@@ -1983,7 +2222,9 @@ def get_builders_sweep_withdrawals(
     return withdrawals, withdrawal_index, processed_count
 ```
 
-##### Modified `get_expected_withdrawals`
+##### `get_expected_withdrawals`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_expected_withdrawals(state: BeaconState) -> ExpectedWithdrawals:
@@ -2027,7 +2268,9 @@ def get_expected_withdrawals(state: BeaconState) -> ExpectedWithdrawals:
     )
 ```
 
-##### Modified `apply_withdrawals`
+##### `apply_withdrawals`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def apply_withdrawals(state: BeaconState, withdrawals: Sequence[Withdrawal]) -> None:
@@ -2042,7 +2285,9 @@ def apply_withdrawals(state: BeaconState, withdrawals: Sequence[Withdrawal]) -> 
             decrease_balance(state, withdrawal.validator_index, withdrawal.amount)
 ```
 
-##### New `update_payload_expected_withdrawals`
+##### `update_payload_expected_withdrawals`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def update_payload_expected_withdrawals(
@@ -2051,7 +2296,9 @@ def update_payload_expected_withdrawals(
     state.payload_expected_withdrawals = Withdrawals(data=withdrawals)
 ```
 
-##### New `update_builder_pending_withdrawals`
+##### `update_builder_pending_withdrawals`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def update_builder_pending_withdrawals(
@@ -2062,7 +2309,9 @@ def update_builder_pending_withdrawals(
     ]
 ```
 
-##### New `update_next_withdrawal_builder_index`
+##### `update_next_withdrawal_builder_index`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def update_next_withdrawal_builder_index(
@@ -2075,7 +2324,9 @@ def update_next_withdrawal_builder_index(
         state.next_withdrawal_builder_index = next_builder_index
 ```
 
-##### Modified `process_withdrawals`
+##### `process_withdrawals`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This is modified to only take the `state` as parameter. Withdrawals are
 deterministic given the beacon state, any execution payload that has the
@@ -2137,7 +2388,9 @@ def process_withdrawals(
 `on_execution_payload_envelope`. Payload processing is deferred to the next
 beacon block via `process_parent_execution_payload`.
 
-##### New `verify_execution_payload_envelope_signature`
+##### `verify_execution_payload_envelope_signature`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def verify_execution_payload_envelope_signature(
@@ -2156,7 +2409,9 @@ def verify_execution_payload_envelope_signature(
     return bls.Verify(pubkey, signing_root, signed_envelope.signature)
 ```
 
-##### Modified `get_execution_requests_list`
+##### `get_execution_requests_list`
+
+*[Modified in Gloas:EIP8282]*
 
 ```python
 def get_execution_requests_list(execution_requests: ExecutionRequests) -> Sequence[bytes]:
@@ -2179,7 +2434,9 @@ def get_execution_requests_list(execution_requests: ExecutionRequests) -> Sequen
 
 #### Execution payload bid
 
-##### New `verify_execution_payload_bid_signature`
+##### `verify_execution_payload_bid_signature`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def verify_execution_payload_bid_signature(
@@ -2192,7 +2449,9 @@ def verify_execution_payload_bid_signature(
     return bls.Verify(builder.pubkey, signing_root, signed_bid.signature)
 ```
 
-##### New `process_execution_payload_bid`
+##### `process_execution_payload_bid`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def process_execution_payload_bid(
@@ -2253,7 +2512,9 @@ def process_execution_payload_bid(
 
 #### Operations
 
-##### Modified `process_operations`
+##### `process_operations`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: `process_operations` is modified to process PTC attestations, to pass
 the parent block's slot to `process_attestation`, and removes calls to
@@ -2291,7 +2552,9 @@ def process_operations(
 
 ##### Builder deposit requests
 
-###### New `is_valid_builder_deposit_signature`
+###### `is_valid_builder_deposit_signature`
+
+*[New in Gloas:EIP8282]*
 
 *Note*: Builder deposits are signed over the `DepositMessage` under
 `DOMAIN_BUILDER_DEPOSIT`. The dedicated domain ensures that validator deposit
@@ -2310,7 +2573,9 @@ def is_valid_builder_deposit_signature(request: BuilderDepositRequest) -> bool:
     return bls.Verify(request.pubkey, signing_root, request.signature)
 ```
 
-###### New `get_index_for_new_builder`
+###### `get_index_for_new_builder`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_index_for_new_builder(state: BeaconState) -> BuilderIndex:
@@ -2320,7 +2585,9 @@ def get_index_for_new_builder(state: BeaconState) -> BuilderIndex:
     return BuilderIndex(len(state.builders))
 ```
 
-###### New `add_builder_to_registry`
+###### `add_builder_to_registry`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def add_builder_to_registry(
@@ -2345,7 +2612,9 @@ def add_builder_to_registry(
     )
 ```
 
-###### New `process_builder_deposit_request`
+###### `process_builder_deposit_request`
+
+*[New in Gloas:EIP8282]*
 
 *Note*: Builder indices are reusable. When a builder exits, its index may later
 be reassigned to a different builder with a new public key. A deposit for an
@@ -2388,7 +2657,9 @@ def process_builder_deposit_request(state: BeaconState, request: BuilderDepositR
 
 ##### Builder exit requests
 
-###### New `process_builder_exit_request`
+###### `process_builder_exit_request`
+
+*[New in Gloas:EIP8282]*
 
 ```python
 def process_builder_exit_request(state: BeaconState, request: BuilderExitRequest) -> None:
@@ -2411,7 +2682,9 @@ def process_builder_exit_request(state: BeaconState, request: BuilderExitRequest
 
 ##### Attestations
 
-###### Modified `process_attestation`
+###### `process_attestation`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: The function is modified to track the weight for pending builder
 payments and to use the `index` field in the `AttestationData` to signal the
@@ -2508,7 +2781,9 @@ def process_attestation(
 
 ##### Payload attestations
 
-###### New `process_payload_attestation`
+###### `process_payload_attestation`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def process_payload_attestation(

@@ -22,6 +22,8 @@ protocols uses the original format.
 
 ### `normalize_merkle_branch`
 
+*[New in Electra]*
+
 ```python
 def normalize_merkle_branch(
     branch: Sequence[Bytes32], gindex: GeneralizedIndex
@@ -32,6 +34,8 @@ def normalize_merkle_branch(
 ```
 
 ## Upgrading light client data
+
+*[New in Electra]*
 
 An Electra `LightClientStore` can still process earlier light client data. In
 order to do so, that pre-Electra data needs to be locally upgraded to Electra
@@ -105,6 +109,8 @@ def upgrade_lc_optimistic_update_to_electra(
 ```
 
 ## Upgrading the store
+
+*[New in Electra]*
 
 Existing `LightClientStore` objects based on Deneb MUST be upgraded to Electra
 before Electra based light client data can be processed. The `LightClientStore`

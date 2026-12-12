@@ -16,6 +16,8 @@ This document describes the process of the Capella upgrade.
 
 ## Configs
 
+*[New in Capella]*
+
 | Name                   | Value                                            |
 | ---------------------- | ------------------------------------------------ |
 | `CAPELLA_FORK_VERSION` | `Version("0x03000000")`                          |
@@ -31,6 +33,8 @@ The fork is triggered at epoch `CAPELLA_FORK_EPOCH`.
 applied to transition the genesis state to this fork.
 
 ### Upgrading the state
+
+*[New in Capella]*
 
 If `state.slot % SLOTS_PER_EPOCH == 0` and
 `compute_epoch_at_slot(state.slot) == CAPELLA_FORK_EPOCH`, an irregular state

@@ -4,10 +4,10 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `BLSToExecutionChanges`](#new-blstoexecutionchanges)
-  - [New `HistoricalSummaries`](#new-historicalsummaries)
-  - [New `WithdrawalIndex`](#new-withdrawalindex)
-  - [New `Withdrawals`](#new-withdrawals)
+  - [`BLSToExecutionChanges`](#blstoexecutionchanges)
+  - [`HistoricalSummaries`](#historicalsummaries)
+  - [`WithdrawalIndex`](#withdrawalindex)
+  - [`Withdrawals`](#withdrawals)
 - [Constants](#constants)
   - [Domains](#domains)
 - [Presets](#presets)
@@ -15,19 +15,16 @@
   - [Execution](#execution)
   - [Withdrawals processing](#withdrawals-processing)
 - [Containers](#containers)
-  - [New containers](#new-containers)
-    - [`Withdrawal`](#withdrawal)
-    - [`BLSToExecutionChange`](#blstoexecutionchange)
-    - [`SignedBLSToExecutionChange`](#signedblstoexecutionchange)
-    - [`HistoricalSummary`](#historicalsummary)
-  - [Modified containers](#modified-containers)
-    - [`ExecutionPayload`](#executionpayload)
-    - [`ExecutionPayloadHeader`](#executionpayloadheader)
-    - [`BeaconBlockBody`](#beaconblockbody)
-    - [`BeaconState`](#beaconstate)
+  - [`Withdrawal`](#withdrawal)
+  - [`BLSToExecutionChange`](#blstoexecutionchange)
+  - [`SignedBLSToExecutionChange`](#signedblstoexecutionchange)
+  - [`HistoricalSummary`](#historicalsummary)
+  - [`ExecutionPayload`](#executionpayload)
+  - [`ExecutionPayloadHeader`](#executionpayloadheader)
+  - [`BeaconBlockBody`](#beaconblockbody)
+  - [`BeaconState`](#beaconstate)
 - [Dataclasses](#dataclasses)
-  - [New dataclasses](#new-dataclasses)
-    - [`ExpectedWithdrawals`](#expectedwithdrawals)
+  - [`ExpectedWithdrawals`](#expectedwithdrawals)
 - [Helpers](#helpers)
   - [Predicates](#predicates)
     - [`has_eth1_withdrawal_credential`](#has_eth1_withdrawal_credential)
@@ -37,16 +34,16 @@
   - [Epoch processing](#epoch-processing)
     - [Historical summaries updates](#historical-summaries-updates)
   - [Block processing](#block-processing)
-    - [New `get_balance_after_withdrawals`](#new-get_balance_after_withdrawals)
-    - [New `get_validators_sweep_withdrawals`](#new-get_validators_sweep_withdrawals)
-    - [New `get_expected_withdrawals`](#new-get_expected_withdrawals)
-    - [New `apply_withdrawals`](#new-apply_withdrawals)
-    - [New `update_next_withdrawal_index`](#new-update_next_withdrawal_index)
-    - [New `update_next_withdrawal_validator_index`](#new-update_next_withdrawal_validator_index)
-    - [New `process_withdrawals`](#new-process_withdrawals)
-    - [Modified `process_execution_payload`](#modified-process_execution_payload)
-    - [Modified `process_operations`](#modified-process_operations)
-    - [New `process_bls_to_execution_change`](#new-process_bls_to_execution_change)
+    - [`get_balance_after_withdrawals`](#get_balance_after_withdrawals)
+    - [`get_validators_sweep_withdrawals`](#get_validators_sweep_withdrawals)
+    - [`get_expected_withdrawals`](#get_expected_withdrawals)
+    - [`apply_withdrawals`](#apply_withdrawals)
+    - [`update_next_withdrawal_index`](#update_next_withdrawal_index)
+    - [`update_next_withdrawal_validator_index`](#update_next_withdrawal_validator_index)
+    - [`process_withdrawals`](#process_withdrawals)
+    - [`process_execution_payload`](#process_execution_payload)
+    - [`process_operations`](#process_operations)
+    - [`process_bls_to_execution_change`](#process_bls_to_execution_change)
 
 <!-- mdformat-toc end -->
 
@@ -72,7 +69,9 @@ and the blocks.
 
 We define the following Python custom types for type hinting and readability:
 
-### New `BLSToExecutionChanges`
+### `BLSToExecutionChanges`
+
+*[New in Capella]*
 
 ```python
 class BLSToExecutionChanges(List[SignedBLSToExecutionChange]):
@@ -84,7 +83,9 @@ class BLSToExecutionChanges(List[SignedBLSToExecutionChange]):
     LIMIT = MAX_BLS_TO_EXECUTION_CHANGES
 ```
 
-### New `HistoricalSummaries`
+### `HistoricalSummaries`
+
+*[New in Capella]*
 
 ```python
 class HistoricalSummaries(List[HistoricalSummary]):
@@ -95,7 +96,9 @@ class HistoricalSummaries(List[HistoricalSummary]):
     LIMIT = HISTORICAL_ROOTS_LIMIT
 ```
 
-### New `WithdrawalIndex`
+### `WithdrawalIndex`
+
+*[New in Capella]*
 
 ```python
 class WithdrawalIndex(Uint64):
@@ -104,7 +107,9 @@ class WithdrawalIndex(Uint64):
     """
 ```
 
-### New `Withdrawals`
+### `Withdrawals`
+
+*[New in Capella]*
 
 ```python
 class Withdrawals(List[Withdrawal]):
@@ -119,6 +124,8 @@ class Withdrawals(List[Withdrawal]):
 
 ### Domains
 
+*[New in Capella]*
+
 | Name                             | Value                      |
 | -------------------------------- | -------------------------- |
 | `DOMAIN_BLS_TO_EXECUTION_CHANGE` | `DomainType("0x0A000000")` |
@@ -127,11 +134,15 @@ class Withdrawals(List[Withdrawal]):
 
 ### Max operations per block
 
+*[New in Capella]*
+
 | Name                           | Value                 |
 | ------------------------------ | --------------------- |
 | `MAX_BLS_TO_EXECUTION_CHANGES` | `Uint64(2**4)` (= 16) |
 
 ### Execution
+
+*[New in Capella]*
 
 | Name                          | Value                 |
 | ----------------------------- | --------------------- |
@@ -139,15 +150,17 @@ class Withdrawals(List[Withdrawal]):
 
 ### Withdrawals processing
 
+*[New in Capella]*
+
 | Name                                   | Value                      |
 | -------------------------------------- | -------------------------- |
 | `MAX_VALIDATORS_PER_WITHDRAWALS_SWEEP` | `Uint64(2**14)` (= 16,384) |
 
 ## Containers
 
-### New containers
+### `Withdrawal`
 
-#### `Withdrawal`
+*[New in Capella]*
 
 ```python
 class Withdrawal(Container):
@@ -157,7 +170,9 @@ class Withdrawal(Container):
     amount: Gwei
 ```
 
-#### `BLSToExecutionChange`
+### `BLSToExecutionChange`
+
+*[New in Capella]*
 
 ```python
 class BLSToExecutionChange(Container):
@@ -166,7 +181,9 @@ class BLSToExecutionChange(Container):
     to_execution_address: ExecutionAddress
 ```
 
-#### `SignedBLSToExecutionChange`
+### `SignedBLSToExecutionChange`
+
+*[New in Capella]*
 
 ```python
 class SignedBLSToExecutionChange(Container):
@@ -174,7 +191,9 @@ class SignedBLSToExecutionChange(Container):
     signature: BLSSignature
 ```
 
-#### `HistoricalSummary`
+### `HistoricalSummary`
+
+*[New in Capella]*
 
 *Note*: `HistoricalSummary` matches the components of the phase0
 `HistoricalBatch` making the two \*hash_tree_root-compatible.
@@ -185,9 +204,9 @@ class HistoricalSummary(Container):
     state_summary_root: Root
 ```
 
-### Modified containers
+### `ExecutionPayload`
 
-#### `ExecutionPayload`
+*[Modified in Capella]*
 
 ```python
 class ExecutionPayload(Container):
@@ -209,7 +228,9 @@ class ExecutionPayload(Container):
     withdrawals: Withdrawals
 ```
 
-#### `ExecutionPayloadHeader`
+### `ExecutionPayloadHeader`
+
+*[Modified in Capella]*
 
 ```python
 class ExecutionPayloadHeader(Container):
@@ -231,7 +252,9 @@ class ExecutionPayloadHeader(Container):
     withdrawals_root: Root
 ```
 
-#### `BeaconBlockBody`
+### `BeaconBlockBody`
+
+*[Modified in Capella]*
 
 ```python
 class BeaconBlockBody(Container):
@@ -249,7 +272,9 @@ class BeaconBlockBody(Container):
     bls_to_execution_changes: BLSToExecutionChanges
 ```
 
-#### `BeaconState`
+### `BeaconState`
+
+*[Modified in Capella]*
 
 *Note*: `historical_roots` is frozen in Capella and is replaced by
 `historical_summaries`.
@@ -292,9 +317,9 @@ class BeaconState(Container):
 
 ## Dataclasses
 
-### New dataclasses
+### `ExpectedWithdrawals`
 
-#### `ExpectedWithdrawals`
+*[New in Capella]*
 
 ```python
 @dataclass
@@ -309,6 +334,8 @@ class ExpectedWithdrawals:
 
 #### `has_eth1_withdrawal_credential`
 
+*[New in Capella]*
+
 ```python
 def has_eth1_withdrawal_credential(validator: Validator) -> bool:
     """
@@ -318,6 +345,8 @@ def has_eth1_withdrawal_credential(validator: Validator) -> bool:
 ```
 
 #### `is_fully_withdrawable_validator`
+
+*[New in Capella]*
 
 ```python
 def is_fully_withdrawable_validator(validator: Validator, balance: Gwei, epoch: Epoch) -> bool:
@@ -332,6 +361,8 @@ def is_fully_withdrawable_validator(validator: Validator, balance: Gwei, epoch: 
 ```
 
 #### `is_partially_withdrawable_validator`
+
+*[New in Capella]*
 
 ```python
 def is_partially_withdrawable_validator(validator: Validator, balance: Gwei) -> bool:
@@ -350,6 +381,8 @@ def is_partially_withdrawable_validator(validator: Validator, balance: Gwei) -> 
 ## Beacon chain state transition function
 
 ### Epoch processing
+
+*[Modified in Capella]*
 
 *Note*: The function `process_historical_summaries_update` replaces
 `process_historical_roots_update` in Capella.
@@ -375,6 +408,8 @@ def process_epoch(state: BeaconState) -> None:
 
 #### Historical summaries updates
 
+*[New in Capella]*
+
 ```python
 def process_historical_summaries_update(state: BeaconState) -> None:
     # Set historical block root accumulator.
@@ -388,6 +423,8 @@ def process_historical_summaries_update(state: BeaconState) -> None:
 ```
 
 ### Block processing
+
+*[Modified in Capella]*
 
 ```python
 def process_block(state: BeaconState, block: BeaconBlock) -> None:
@@ -405,7 +442,9 @@ def process_block(state: BeaconState, block: BeaconBlock) -> None:
     process_sync_aggregate(state, block.body.sync_aggregate)
 ```
 
-#### New `get_balance_after_withdrawals`
+#### `get_balance_after_withdrawals`
+
+*[New in Capella]*
 
 ```python
 def get_balance_after_withdrawals(
@@ -421,7 +460,9 @@ def get_balance_after_withdrawals(
     return state.balances[validator_index] - withdrawn
 ```
 
-#### New `get_validators_sweep_withdrawals`
+#### `get_validators_sweep_withdrawals`
+
+*[New in Capella]*
 
 ```python
 def get_validators_sweep_withdrawals(
@@ -473,7 +514,9 @@ def get_validators_sweep_withdrawals(
     return withdrawals, withdrawal_index, processed_count
 ```
 
-#### New `get_expected_withdrawals`
+#### `get_expected_withdrawals`
+
+*[New in Capella]*
 
 ```python
 def get_expected_withdrawals(state: BeaconState) -> ExpectedWithdrawals:
@@ -492,7 +535,9 @@ def get_expected_withdrawals(state: BeaconState) -> ExpectedWithdrawals:
     )
 ```
 
-#### New `apply_withdrawals`
+#### `apply_withdrawals`
+
+*[New in Capella]*
 
 ```python
 def apply_withdrawals(state: BeaconState, withdrawals: Sequence[Withdrawal]) -> None:
@@ -500,7 +545,9 @@ def apply_withdrawals(state: BeaconState, withdrawals: Sequence[Withdrawal]) -> 
         decrease_balance(state, withdrawal.validator_index, withdrawal.amount)
 ```
 
-#### New `update_next_withdrawal_index`
+#### `update_next_withdrawal_index`
+
+*[New in Capella]*
 
 ```python
 def update_next_withdrawal_index(state: BeaconState, withdrawals: Sequence[Withdrawal]) -> None:
@@ -510,7 +557,9 @@ def update_next_withdrawal_index(state: BeaconState, withdrawals: Sequence[Withd
         state.next_withdrawal_index = latest_withdrawal.index + 1
 ```
 
-#### New `update_next_withdrawal_validator_index`
+#### `update_next_withdrawal_validator_index`
+
+*[New in Capella]*
 
 ```python
 def update_next_withdrawal_validator_index(
@@ -528,7 +577,9 @@ def update_next_withdrawal_validator_index(
         state.next_withdrawal_validator_index = next_validator_index
 ```
 
-#### New `process_withdrawals`
+#### `process_withdrawals`
+
+*[New in Capella]*
 
 ```python
 def process_withdrawals(state: BeaconState, payload: ExecutionPayload) -> None:
@@ -544,7 +595,9 @@ def process_withdrawals(state: BeaconState, payload: ExecutionPayload) -> None:
     update_next_withdrawal_validator_index(state, expected.withdrawals)
 ```
 
-#### Modified `process_execution_payload`
+#### `process_execution_payload`
+
+*[Modified in Capella]*
 
 *Note*: The function `process_execution_payload` is modified to use the new
 `ExecutionPayloadHeader` type and removed the `is_merge_transition_complete`
@@ -588,7 +641,9 @@ def process_execution_payload(
     )
 ```
 
-#### Modified `process_operations`
+#### `process_operations`
+
+*[Modified in Capella]*
 
 *Note*: The function `process_operations` is modified to process
 `BLSToExecutionChange` operations included in the block.
@@ -613,7 +668,9 @@ def process_operations(state: BeaconState, body: BeaconBlockBody) -> None:
     for_ops(body.bls_to_execution_changes, process_bls_to_execution_change)
 ```
 
-#### New `process_bls_to_execution_change`
+#### `process_bls_to_execution_change`
+
+*[New in Capella]*
 
 ```python
 def process_bls_to_execution_change(

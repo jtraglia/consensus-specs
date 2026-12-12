@@ -46,6 +46,8 @@
 
 ### `Cell`
 
+*[New in Fulu:EIP7594]*
+
 ```python
 class Cell(ByteVector):
     """
@@ -57,6 +59,8 @@ class Cell(ByteVector):
 
 ### `CellIndex`
 
+*[New in Fulu:EIP7594]*
+
 ```python
 class CellIndex(Uint64):
     """
@@ -65,6 +69,8 @@ class CellIndex(Uint64):
 ```
 
 ### `Cells`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class Cells(Vector[Cell]):
@@ -77,6 +83,8 @@ class Cells(Vector[Cell]):
 
 ### `ColumnIndex`
 
+*[New in Fulu:EIP7594]*
+
 ```python
 class ColumnIndex(Uint64):
     """
@@ -86,6 +94,8 @@ class ColumnIndex(Uint64):
 
 ### `CustodyIndex`
 
+*[New in Fulu:EIP7594]*
+
 ```python
 class CustodyIndex(Uint64):
     """
@@ -94,6 +104,8 @@ class CustodyIndex(Uint64):
 ```
 
 ### `DataColumn`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class DataColumn(List[Cell]):
@@ -105,6 +117,8 @@ class DataColumn(List[Cell]):
 ```
 
 ### `KZGCommitmentsInclusionProof`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class KZGCommitmentsInclusionProof(Vector[Bytes32]):
@@ -118,6 +132,8 @@ class KZGCommitmentsInclusionProof(Vector[Bytes32]):
 
 ### `Proofs`
 
+*[New in Fulu:EIP7594]*
+
 ```python
 class Proofs(Vector[KZGProof]):
     """
@@ -128,6 +144,8 @@ class Proofs(Vector[KZGProof]):
 ```
 
 ### `RowIndex`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class RowIndex(Uint64):
@@ -143,6 +161,8 @@ specification.
 
 ### Misc
 
+*[New in Fulu:EIP7594]*
+
 | Name          | Value                 |
 | ------------- | --------------------- |
 | `UINT256_MAX` | `Uint256(2**256 - 1)` |
@@ -150,6 +170,8 @@ specification.
 ## Presets
 
 ### Blob
+
+*[New in Fulu:EIP7594]*
 
 | Name                          | Value                                                    |
 | ----------------------------- | -------------------------------------------------------- |
@@ -159,6 +181,8 @@ specification.
 
 ### Size parameters
 
+*[New in Fulu:EIP7594]*
+
 | Name                | Value                                |
 | ------------------- | ------------------------------------ |
 | `NUMBER_OF_COLUMNS` | `Uint64(CELLS_PER_EXT_BLOB)` (= 128) |
@@ -166,6 +190,8 @@ specification.
 ## Configs
 
 ### Custody setting
+
+*[New in Fulu:EIP7594]*
 
 | Name                       | Value         | Description                                                                       |
 | -------------------------- | ------------- | --------------------------------------------------------------------------------- |
@@ -176,6 +202,8 @@ specification.
 ## Containers
 
 ### `DataColumnSidecar`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 class DataColumnSidecar(Container):
@@ -189,6 +217,8 @@ class DataColumnSidecar(Container):
 
 ### `MatrixEntry`
 
+*[New in Fulu:EIP7594]*
+
 ```python
 class MatrixEntry(Container):
     cell: Cell
@@ -200,6 +230,8 @@ class MatrixEntry(Container):
 ## Helpers
 
 ### `get_custody_groups`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def get_custody_groups(node_id: NodeID, custody_group_count: Uint64) -> Sequence[CustodyIndex]:
@@ -229,6 +261,8 @@ def get_custody_groups(node_id: NodeID, custody_group_count: Uint64) -> Sequence
 
 ### `compute_columns_for_custody_group`
 
+*[New in Fulu:EIP7594]*
+
 ```python
 def compute_columns_for_custody_group(custody_group: CustodyIndex) -> Sequence[ColumnIndex]:
     assert custody_group < NUMBER_OF_CUSTODY_GROUPS
@@ -240,6 +274,8 @@ def compute_columns_for_custody_group(custody_group: CustodyIndex) -> Sequence[C
 ```
 
 ### `compute_matrix`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def compute_matrix(blobs: Sequence[Blob]) -> Sequence[MatrixEntry]:
@@ -278,6 +314,8 @@ def compute_cells_and_kzg_proofs(blob: Blob) -> tuple[Cells, Proofs]:
 ```
 
 ### `recover_matrix`
+
+*[New in Fulu:EIP7594]*
 
 ```python
 def recover_matrix(

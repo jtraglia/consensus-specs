@@ -51,6 +51,8 @@ and for the call to `apply_parent_execution_payload` in
 
 ##### Execution requests
 
+*[Modified in Heze:EIP8483]*
+
 *Note*: The function `get_execution_requests` is modified to parse the validator
 and builder PQ registration requests.
 

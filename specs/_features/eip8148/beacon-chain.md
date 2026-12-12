@@ -6,41 +6,39 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `SweepThresholdRequests`](#new-sweepthresholdrequests)
+  - [`SweepThresholdRequests`](#sweepthresholdrequests)
 - [Constants](#constants)
-  - [New execution layer triggered request type](#new-execution-layer-triggered-request-type)
+  - [Execution-layer triggered requests](#execution-layer-triggered-requests)
   - [Sweep threshold encoding](#sweep-threshold-encoding)
 - [Presets](#presets)
   - [Execution](#execution)
 - [Containers](#containers)
-  - [Modified containers](#modified-containers)
-    - [`ExecutionRequests`](#executionrequests)
-  - [New containers](#new-containers)
-    - [`SetSweepThresholdRequest`](#setsweepthresholdrequest)
+  - [`ExecutionRequests`](#executionrequests)
+  - [`SetSweepThresholdRequest`](#setsweepthresholdrequest)
 - [Helper functions](#helper-functions)
   - [Math](#math)
-    - [New `bytes_to_uint16`](#new-bytes_to_uint16)
+    - [`bytes_to_uint16`](#bytes_to_uint16)
   - [Misc](#misc)
-    - [New `get_sweep_threshold`](#new-get_sweep_threshold)
-    - [New `set_sweep_threshold`](#new-set_sweep_threshold)
+    - [`get_sweep_threshold`](#get_sweep_threshold)
+    - [`set_sweep_threshold`](#set_sweep_threshold)
   - [Predicates](#predicates)
-    - [Modified `is_partially_withdrawable_validator`](#modified-is_partially_withdrawable_validator)
+    - [`is_partially_withdrawable_validator`](#is_partially_withdrawable_validator)
   - [Beacon state mutators](#beacon-state-mutators)
-    - [Modified `switch_to_compounding_validator`](#modified-switch_to_compounding_validator)
+    - [`switch_to_compounding_validator`](#switch_to_compounding_validator)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Epoch processing](#epoch-processing)
-    - [Modified `process_effective_balance_updates`](#modified-process_effective_balance_updates)
+    - [`process_effective_balance_updates`](#process_effective_balance_updates)
   - [Block processing](#block-processing)
     - [Execution payload](#execution-payload)
-      - [Modified `get_execution_requests_list`](#modified-get_execution_requests_list)
+      - [`get_execution_requests_list`](#get_execution_requests_list)
     - [Withdrawals](#withdrawals)
-      - [Modified `get_validators_sweep_withdrawals`](#modified-get_validators_sweep_withdrawals)
+      - [`get_validators_sweep_withdrawals`](#get_validators_sweep_withdrawals)
     - [Deposits](#deposits)
-      - [Modified `get_validator_from_deposit`](#modified-get_validator_from_deposit)
+      - [`get_validator_from_deposit`](#get_validator_from_deposit)
     - [Operations](#operations)
-      - [New `process_set_sweep_threshold_request`](#new-process_set_sweep_threshold_request)
+      - [`process_set_sweep_threshold_request`](#process_set_sweep_threshold_request)
     - [Parent execution payload](#parent-execution-payload)
-      - [Modified `apply_parent_execution_payload`](#modified-apply_parent_execution_payload)
+      - [`apply_parent_execution_payload`](#apply_parent_execution_payload)
 
 <!-- mdformat-toc end -->
 
@@ -60,7 +58,9 @@ without adding per-validator data to the beacon state.
 
 ## Types
 
-### New `SweepThresholdRequests`
+### `SweepThresholdRequests`
+
+*[New in EIP8148]*
 
 ```python
 class SweepThresholdRequests(ProgressiveList[SetSweepThresholdRequest]):
@@ -74,13 +74,17 @@ class SweepThresholdRequests(ProgressiveList[SetSweepThresholdRequest]):
 
 ## Constants
 
-### New execution layer triggered request type
+### Execution-layer triggered requests
+
+*[New in EIP8148]*
 
 | Name                           | Value            |
 | ------------------------------ | ---------------- |
 | `SWEEP_THRESHOLD_REQUEST_TYPE` | `Bytes1("0x07")` |
 
 ### Sweep threshold encoding
+
+*[New in EIP8148]*
 
 | Name                                | Value       |
 | ----------------------------------- | ----------- |
@@ -91,15 +95,17 @@ class SweepThresholdRequests(ProgressiveList[SetSweepThresholdRequest]):
 
 ### Execution
 
-| Name                                           | Value                 | Description                                                                                       |
-| ---------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------- |
-| `MAX_SET_SWEEP_THRESHOLD_REQUESTS_PER_PAYLOAD` | `Uint64(2**4)` (= 16) | *[New in EIP8148]* Maximum number of execution layer set sweep threshold requests in each payload |
+*[New in EIP8148]*
+
+| Name                                           | Value                 | Description                                                                    |
+| ---------------------------------------------- | --------------------- | ------------------------------------------------------------------------------ |
+| `MAX_SET_SWEEP_THRESHOLD_REQUESTS_PER_PAYLOAD` | `Uint64(2**4)` (= 16) | Maximum number of execution layer set sweep threshold requests in each payload |
 
 ## Containers
 
-### Modified containers
+### `ExecutionRequests`
 
-#### `ExecutionRequests`
+*[Modified in EIP8148]*
 
 ```python
 class ExecutionRequests(ProgressiveContainer):
@@ -116,9 +122,9 @@ class ExecutionRequests(ProgressiveContainer):
     sweep_thresholds: SweepThresholdRequests
 ```
 
-### New containers
+### `SetSweepThresholdRequest`
 
-#### `SetSweepThresholdRequest`
+*[New in EIP8148]*
 
 ```python
 class SetSweepThresholdRequest(Container):
@@ -131,7 +137,9 @@ class SetSweepThresholdRequest(Container):
 
 ### Math
 
-#### New `bytes_to_uint16`
+#### `bytes_to_uint16`
+
+*[New in EIP8148]*
 
 ```python
 def bytes_to_uint16(data: bytes) -> Uint16:
@@ -143,7 +151,9 @@ def bytes_to_uint16(data: bytes) -> Uint16:
 
 ### Misc
 
-#### New `get_sweep_threshold`
+#### `get_sweep_threshold`
+
+*[New in EIP8148]*
 
 A validator's sweep threshold is stored in its compounding withdrawal
 credentials. The `SWEEP_THRESHOLD_CREDENTIAL_LENGTH` bytes starting at
@@ -185,7 +195,9 @@ def get_sweep_threshold(validator: Validator) -> Gwei:
     return threshold
 ```
 
-#### New `set_sweep_threshold`
+#### `set_sweep_threshold`
+
+*[New in EIP8148]*
 
 ```python
 def set_sweep_threshold(validator: Validator, threshold: Gwei) -> None:
@@ -204,7 +216,9 @@ def set_sweep_threshold(validator: Validator, threshold: Gwei) -> None:
 
 ### Predicates
 
-#### Modified `is_partially_withdrawable_validator`
+#### `is_partially_withdrawable_validator`
+
+*[Modified in EIP8148]*
 
 ```python
 def is_partially_withdrawable_validator(validator: Validator, balance: Gwei) -> bool:
@@ -227,7 +241,9 @@ def is_partially_withdrawable_validator(validator: Validator, balance: Gwei) -> 
 
 ### Beacon state mutators
 
-#### Modified `switch_to_compounding_validator`
+#### `switch_to_compounding_validator`
+
+*[Modified in EIP8148]*
 
 *Note*: A validator switching to compounding credentials starts at the default
 threshold, regardless of what its credentials carried before.
@@ -247,7 +263,9 @@ def switch_to_compounding_validator(state: BeaconState, index: ValidatorIndex) -
 
 ### Epoch processing
 
-#### Modified `process_effective_balance_updates`
+#### `process_effective_balance_updates`
+
+*[Modified in EIP8148]*
 
 *Note*: The function `process_effective_balance_updates` is modified to use
 custom sweep thresholds.
@@ -277,7 +295,9 @@ def process_effective_balance_updates(state: BeaconState) -> None:
 
 #### Execution payload
 
-##### Modified `get_execution_requests_list`
+##### `get_execution_requests_list`
+
+*[Modified in EIP8148]*
 
 *Note*: Encodes execution requests as defined by
 [EIP-7685](https://eips.ethereum.org/EIPS/eip-7685).
@@ -305,7 +325,9 @@ def get_execution_requests_list(execution_requests: ExecutionRequests) -> Sequen
 
 #### Withdrawals
 
-##### Modified `get_validators_sweep_withdrawals`
+##### `get_validators_sweep_withdrawals`
+
+*[Modified in EIP8148]*
 
 ```python
 def get_validators_sweep_withdrawals(
@@ -360,7 +382,9 @@ def get_validators_sweep_withdrawals(
 
 #### Deposits
 
-##### Modified `get_validator_from_deposit`
+##### `get_validator_from_deposit`
+
+*[Modified in EIP8148]*
 
 *Note*: The function `get_validator_from_deposit` is modified to replace an
 out-of-range threshold of a new compounding validator with the default, and to
@@ -396,7 +420,9 @@ def get_validator_from_deposit(
 
 #### Operations
 
-##### New `process_set_sweep_threshold_request`
+##### `process_set_sweep_threshold_request`
+
+*[New in EIP8148]*
 
 *Note*: A request is rejected if its threshold is below the validator's current
 balance. This prevents validators from gaming the sweep cycle to bypass the
@@ -437,7 +463,9 @@ def process_set_sweep_threshold_request(
 
 #### Parent execution payload
 
-##### Modified `apply_parent_execution_payload`
+##### `apply_parent_execution_payload`
+
+*[Modified in EIP8148]*
 
 *Note*: This function queues the builder payment, processes the parent's
 execution requests, updates payload availability, and updates the latest block

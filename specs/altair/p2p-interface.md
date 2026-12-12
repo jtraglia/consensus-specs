@@ -4,20 +4,20 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `Syncnets`](#new-syncnets)
+  - [`Syncnets`](#syncnets)
 - [Helpers](#helpers)
-  - [Modified `Seen`](#modified-seen)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
-  - [New `is_current_slot`](#new-is_current_slot)
-  - [New `get_sync_subcommittee_pubkeys`](#new-get_sync_subcommittee_pubkeys)
+  - [`Seen`](#seen)
+  - [`compute_fork_version`](#compute_fork_version)
+  - [`is_current_slot`](#is_current_slot)
+  - [`get_sync_subcommittee_pubkeys`](#get_sync_subcommittee_pubkeys)
 - [MetaData](#metadata)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [Modified `beacon_block`](#modified-beacon_block)
-      - [New `sync_committee_contribution_and_proof`](#new-sync_committee_contribution_and_proof)
+      - [`beacon_block`](#beacon_block)
+      - [`sync_committee_contribution_and_proof`](#sync_committee_contribution_and_proof)
     - [Sync committee subnets](#sync-committee-subnets)
-      - [New `sync_committee_{subnet_id}`](#new-sync_committee_subnet_id)
+      - [`sync_committee_{subnet_id}`](#sync_committee_subnet_id)
     - [Sync committees and aggregation](#sync-committees-and-aggregation)
   - [Transitioning the gossip](#transitioning-the-gossip)
 - [The Req/Resp domain](#the-reqresp-domain)
@@ -47,7 +47,9 @@ domain. Some Phase 0 features will be deprecated, but not removed immediately.
 
 ## Types
 
-### New `Syncnets`
+### `Syncnets`
+
+*[New in Altair]*
 
 ```python
 class Syncnets(BitVector):
@@ -60,7 +62,9 @@ class Syncnets(BitVector):
 
 ## Helpers
 
-### Modified `Seen`
+### `Seen`
+
+*[Modified in Altair]*
 
 ```python
 @dataclass
@@ -80,7 +84,9 @@ class Seen:
     sync_message_validator_slots: set[tuple[Slot, ValidatorIndex, Uint64]]
 ```
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in Altair]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -92,7 +98,9 @@ def compute_fork_version(epoch: Epoch) -> Version:
     return GENESIS_FORK_VERSION
 ```
 
-### New `is_current_slot`
+### `is_current_slot`
+
+*[New in Altair]*
 
 ```python
 def is_current_slot(
@@ -107,7 +115,9 @@ def is_current_slot(
     return is_within_slot_range(store, slot, Uint64(0), current_time_ms)
 ```
 
-### New `get_sync_subcommittee_pubkeys`
+### `get_sync_subcommittee_pubkeys`
+
+*[New in Altair]*
 
 ```python
 def get_sync_subcommittee_pubkeys(
@@ -211,7 +221,9 @@ Altair changes the type of the global beacon block topic and adds one global
 topic to propagate partially aggregated sync committee messages to all potential
 proposers of beacon blocks.
 
-##### Modified `beacon_block`
+##### `beacon_block`
+
+*[Modified in Altair]*
 
 The existing specification for this topic does not change from the Phase 0
 document, but the type of the payload does change to the (modified)
@@ -221,7 +233,9 @@ document, but the type of the payload does change to the (modified)
 See the [state transition document](./beacon-chain.md#beaconblockbody) for
 Altair for further details.
 
-##### New `sync_committee_contribution_and_proof`
+##### `sync_committee_contribution_and_proof`
+
+*[New in Altair]*
 
 This topic is used to propagate partially aggregated sync committee messages to
 be included in future blocks.
@@ -341,7 +355,9 @@ def validate_sync_committee_contribution_and_proof_gossip(
 Sync committee subnets are used to propagate unaggregated sync committee
 messages to subsections of the network.
 
-##### New `sync_committee_{subnet_id}`
+##### `sync_committee_{subnet_id}`
+
+*[New in Altair]*
 
 The `sync_committee_{subnet_id}` topics are used to propagate unaggregated sync
 committee messages to the subnet `subnet_id` to be aggregated before being

@@ -20,6 +20,8 @@ including type definitions.
 
 ## Constants
 
+*[New in Altair]*
+
 | Name                   | Value                                  |
 | ---------------------- | -------------------------------------- |
 | `G2_POINT_AT_INFINITY` | `BLSSignature(b"\xc0" + b"\x00" * 95)` |
@@ -27,6 +29,8 @@ including type definitions.
 ## Extensions
 
 ### `eth_aggregate_pubkeys`
+
+*[New in Altair]*
 
 An additional function `AggregatePKs` is defined to extend the
 [IETF BLS signature draft standard v4](https://tools.ietf.org/html/draft-irtf-cfrg-bls-signature-04)
@@ -53,6 +57,8 @@ def eth_aggregate_pubkeys(pubkeys: Sequence[BLSPubkey]) -> BLSPubkey:
 ```
 
 ### `eth_fast_aggregate_verify`
+
+*[New in Altair]*
 
 ```python
 def eth_fast_aggregate_verify(

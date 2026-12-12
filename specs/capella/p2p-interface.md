@@ -4,13 +4,13 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `Seen`](#modified-seen)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
+  - [`Seen`](#seen)
+  - [`compute_fork_version`](#compute_fork_version)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [Modified `beacon_block`](#modified-beacon_block)
-      - [New `bls_to_execution_change`](#new-bls_to_execution_change)
+      - [`beacon_block`](#beacon_block)
+      - [`bls_to_execution_change`](#bls_to_execution_change)
   - [Transitioning the gossip](#transitioning-the-gossip)
 - [The Req/Resp domain](#the-reqresp-domain)
   - [Messages](#messages)
@@ -29,7 +29,9 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Helpers
 
-### Modified `Seen`
+### `Seen`
+
+*[Modified in Capella]*
 
 ```python
 @dataclass
@@ -48,7 +50,9 @@ class Seen:
     bls_to_execution_change_indices: set[ValidatorIndex]
 ```
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in Capella]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -92,7 +96,9 @@ Capella changes the type of the global beacon block topic and adds one global
 topic to propagate withdrawal credential change messages to all potential
 proposers of beacon blocks.
 
-##### Modified `beacon_block`
+##### `beacon_block`
+
+*[Modified in Capella]*
 
 The *type* of the payload of this topic changes to the (modified)
 `SignedBeaconBlock` found in Capella. Specifically, this type changes with the
@@ -195,7 +201,9 @@ def validate_beacon_block_gossip(
     seen.proposer_slots.add(proposer_slot_key)
 ```
 
-##### New `bls_to_execution_change`
+##### `bls_to_execution_change`
+
+*[New in Capella]*
 
 The `bls_to_execution_change` topic is used solely for propagating signed BLS to
 execution change messages on the network. Signed messages are sent in their

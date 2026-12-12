@@ -9,15 +9,15 @@
   - [Type-specific SSZ bounds](#type-specific-ssz-bounds)
 - [Configs](#configs)
 - [Types](#types)
-  - [New `SignedInclusionLists`](#new-signedinclusionlists)
+  - [`SignedInclusionLists`](#signedinclusionlists)
 - [Helpers](#helpers)
-  - [Modified `Seen`](#modified-seen)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
+  - [`Seen`](#seen)
+  - [`compute_fork_version`](#compute_fork_version)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [Modified `execution_payload_bid`](#modified-execution_payload_bid)
-      - [New `inclusion_list`](#new-inclusion_list)
+      - [`execution_payload_bid`](#execution_payload_bid)
+      - [`inclusion_list`](#inclusion_list)
 - [The Req/Resp domain](#the-reqresp-domain)
   - [Messages](#messages)
     - [BeaconBlocksByRange v2](#beaconblocksbyrange-v2)
@@ -41,11 +41,15 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ### Type-specific SSZ bounds
 
+*[New in EIP7805]*
+
 | Name                             | Value                       |
 | -------------------------------- | --------------------------- |
 | `MAX_SIGNED_INCLUSION_LIST_SIZE` | `Uint64(41112)` (= ~40 KiB) |
 
 ## Configs
+
+*[New in EIP7805]*
 
 | Name                                        | Value                     | Description                                                     |
 | ------------------------------------------- | ------------------------- | --------------------------------------------------------------- |
@@ -55,7 +59,9 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Types
 
-### New `SignedInclusionLists`
+### `SignedInclusionLists`
+
+*[New in EIP7805]*
 
 ```python
 class SignedInclusionLists(List[SignedInclusionList]):
@@ -69,7 +75,9 @@ class SignedInclusionLists(List[SignedInclusionList]):
 
 ## Helpers
 
-### Modified `Seen`
+### `Seen`
+
+*[Modified in EIP7805]*
 
 ```python
 @dataclass
@@ -96,7 +104,9 @@ class Seen:
     inclusion_list_counts: Counter[tuple[Slot, Root, ValidatorIndex]]
 ```
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in EIP7805]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -139,7 +149,9 @@ are given in this table:
 
 #### Global topics
 
-##### Modified `execution_payload_bid`
+##### `execution_payload_bid`
+
+*[Modified in EIP7805]*
 
 ```python
 def validate_execution_payload_bid_gossip(
@@ -293,7 +305,9 @@ def validate_execution_payload_bid_gossip(
     seen.best_execution_payload_bid[best_bid_key] = bid.value
 ```
 
-##### New `inclusion_list`
+##### `inclusion_list`
+
+*[New in EIP7805]*
 
 This topic is used to propagate signed inclusion list.
 

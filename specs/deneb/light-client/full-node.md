@@ -4,7 +4,7 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `block_to_light_client_header`](#modified-block_to_light_client_header)
+  - [`block_to_light_client_header`](#block_to_light_client_header)
 
 <!-- mdformat-toc end -->
 
@@ -14,7 +14,9 @@ Execution payload data is updated to account for the Deneb upgrade.
 
 ## Helpers
 
-### Modified `block_to_light_client_header`
+### `block_to_light_client_header`
+
+*[Modified in Deneb:EIP4844]*
 
 ```python
 def block_to_light_client_header(block: SignedBeaconBlock) -> LightClientHeader:

@@ -4,8 +4,8 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [New `get_sync_message_due_ms`](#new-get_sync_message_due_ms)
-  - [New `get_contribution_due_ms`](#new-get_contribution_due_ms)
+  - [`get_sync_message_due_ms`](#get_sync_message_due_ms)
+  - [`get_contribution_due_ms`](#get_contribution_due_ms)
 
 <!-- mdformat-toc end -->
 
@@ -18,14 +18,18 @@ Unless stated explicitly, all prior functionality from
 
 ## Helpers
 
-### New `get_sync_message_due_ms`
+### `get_sync_message_due_ms`
+
+*[New in Altair]*
 
 ```python
 def get_sync_message_due_ms() -> Uint64:
     return get_slot_component_duration_ms(SYNC_MESSAGE_DUE_BPS)
 ```
 
-### New `get_contribution_due_ms`
+### `get_contribution_due_ms`
+
+*[New in Altair]*
 
 ```python
 def get_contribution_due_ms() -> Uint64:

@@ -4,21 +4,21 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [Modified `CurrentSyncCommitteeBranch`](#modified-currentsynccommitteebranch)
-  - [Modified `ExecutionBranch`](#modified-executionbranch)
-  - [Modified `FinalityBranch`](#modified-finalitybranch)
-  - [Modified `NextSyncCommitteeBranch`](#modified-nextsynccommitteebranch)
+  - [`CurrentSyncCommitteeBranch`](#currentsynccommitteebranch)
+  - [`ExecutionBranch`](#executionbranch)
+  - [`FinalityBranch`](#finalitybranch)
+  - [`NextSyncCommitteeBranch`](#nextsynccommitteebranch)
 - [Constants](#constants)
   - [Frozen constants](#frozen-constants)
-  - [New constants](#new-constants)
+  - [Generalized indices](#generalized-indices)
 - [Containers](#containers)
-  - [Modified `LightClientHeader`](#modified-lightclientheader)
+  - [`LightClientHeader`](#lightclientheader)
 - [Helpers](#helpers)
-  - [Modified `finalized_root_gindex_at_slot`](#modified-finalized_root_gindex_at_slot)
-  - [Modified `current_sync_committee_gindex_at_slot`](#modified-current_sync_committee_gindex_at_slot)
-  - [Modified `next_sync_committee_gindex_at_slot`](#modified-next_sync_committee_gindex_at_slot)
-  - [Modified `get_lc_execution_root`](#modified-get_lc_execution_root)
-  - [Modified `is_valid_light_client_header`](#modified-is_valid_light_client_header)
+  - [`finalized_root_gindex_at_slot`](#finalized_root_gindex_at_slot)
+  - [`current_sync_committee_gindex_at_slot`](#current_sync_committee_gindex_at_slot)
+  - [`next_sync_committee_gindex_at_slot`](#next_sync_committee_gindex_at_slot)
+  - [`get_lc_execution_root`](#get_lc_execution_root)
+  - [`is_valid_light_client_header`](#is_valid_light_client_header)
 
 <!-- mdformat-toc end -->
 
@@ -38,53 +38,61 @@ Additional documents describe the impact of the upgrade on certain roles:
 
 ## Types
 
-### Modified `CurrentSyncCommitteeBranch`
+### `CurrentSyncCommitteeBranch`
+
+*[Modified in Gloas:EIP7688]*
 
 ```python
-# [Modified in Gloas:EIP7688]
 class CurrentSyncCommitteeBranch(Vector[Bytes32]):
     """
     A Merkle branch proving ``current_sync_committee`` within ``BeaconState``.
     """
 
+    # [Modified in Gloas:EIP7688]
     LENGTH = floorlog2(CURRENT_SYNC_COMMITTEE_GINDEX_GLOAS)
 ```
 
-### Modified `ExecutionBranch`
+### `ExecutionBranch`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
-# [Modified in Gloas:EIP7732]
 class ExecutionBranch(Vector[Bytes32]):
     """
     A Merkle branch proving the execution block hash within
     ``BeaconBlockBody``.
     """
 
+    # [Modified in Gloas:EIP7732]
     LENGTH = floorlog2(EXECUTION_BLOCK_HASH_GINDEX_GLOAS)
 ```
 
-### Modified `FinalityBranch`
+### `FinalityBranch`
+
+*[Modified in Gloas:EIP7688]*
 
 ```python
-# [Modified in Gloas:EIP7688]
 class FinalityBranch(Vector[Bytes32]):
     """
     A Merkle branch proving ``finalized_checkpoint.root`` within
     ``BeaconState``.
     """
 
+    # [Modified in Gloas:EIP7688]
     LENGTH = floorlog2(FINALIZED_ROOT_GINDEX_GLOAS)
 ```
 
-### Modified `NextSyncCommitteeBranch`
+### `NextSyncCommitteeBranch`
+
+*[Modified in Gloas:EIP7688]*
 
 ```python
-# [Modified in Gloas:EIP7688]
 class NextSyncCommitteeBranch(Vector[Bytes32]):
     """
     A Merkle branch proving ``next_sync_committee`` within ``BeaconState``.
     """
 
+    # [Modified in Gloas:EIP7688]
     LENGTH = floorlog2(NEXT_SYNC_COMMITTEE_GINDEX_GLOAS)
 ```
 
@@ -94,27 +102,43 @@ class NextSyncCommitteeBranch(Vector[Bytes32]):
 
 Existing `GeneralizedIndex` constants are frozen at their pre-Gloas values.
 
+*[Modified in Gloas:EIP7688]*
+
 | Name                                    | Value                                                                                |
 | --------------------------------------- | ------------------------------------------------------------------------------------ |
 | `FINALIZED_ROOT_GINDEX_ELECTRA`         | `get_generalized_index(electra.BeaconState, "finalized_checkpoint", "root")` (= 169) |
 | `CURRENT_SYNC_COMMITTEE_GINDEX_ELECTRA` | `get_generalized_index(electra.BeaconState, "current_sync_committee")` (= 86)        |
 | `NEXT_SYNC_COMMITTEE_GINDEX_ELECTRA`    | `get_generalized_index(electra.BeaconState, "next_sync_committee")` (= 87)           |
-| `EXECUTION_PAYLOAD_GINDEX`              | `get_generalized_index(capella.BeaconBlockBody, "execution_payload")` (= 25)         |
 
-### New constants
+*[Modified in Gloas:EIP7732]*
 
-| Name                                  | Value                                                                                                              |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `FINALIZED_ROOT_GINDEX_GLOAS`         | `get_generalized_index(BeaconState, "finalized_checkpoint", "root")` (= 735)                                       |
-| `CURRENT_SYNC_COMMITTEE_GINDEX_GLOAS` | `get_generalized_index(BeaconState, "current_sync_committee")` (= 2,945)                                           |
-| `NEXT_SYNC_COMMITTEE_GINDEX_GLOAS`    | `get_generalized_index(BeaconState, "next_sync_committee")` (= 2,946)                                              |
-| `EXECUTION_BLOCK_HASH_GINDEX`         | `get_generalized_index(capella.BeaconBlockBody, "execution_payload", "block_hash")` (= 412)                        |
-| `EXECUTION_BLOCK_HASH_GINDEX_DENEB`   | `get_generalized_index(deneb.BeaconBlockBody, "execution_payload", "block_hash")` (= 812)                          |
-| `EXECUTION_BLOCK_HASH_GINDEX_GLOAS`   | `get_generalized_index(BeaconBlockBody, "signed_execution_payload_bid", "message", "parent_block_hash")` (= 2,856) |
+| Name                       | Value                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `EXECUTION_PAYLOAD_GINDEX` | `get_generalized_index(capella.BeaconBlockBody, "execution_payload")` (= 25) |
+
+### Generalized indices
+
+*[New in Gloas:EIP7688]*
+
+| Name                                  | Value                                                                        |
+| ------------------------------------- | ---------------------------------------------------------------------------- |
+| `FINALIZED_ROOT_GINDEX_GLOAS`         | `get_generalized_index(BeaconState, "finalized_checkpoint", "root")` (= 735) |
+| `CURRENT_SYNC_COMMITTEE_GINDEX_GLOAS` | `get_generalized_index(BeaconState, "current_sync_committee")` (= 2,945)     |
+| `NEXT_SYNC_COMMITTEE_GINDEX_GLOAS`    | `get_generalized_index(BeaconState, "next_sync_committee")` (= 2,946)        |
+
+*[New in Gloas:EIP7732]*
+
+| Name                                | Value                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `EXECUTION_BLOCK_HASH_GINDEX`       | `get_generalized_index(capella.BeaconBlockBody, "execution_payload", "block_hash")` (= 412)                        |
+| `EXECUTION_BLOCK_HASH_GINDEX_DENEB` | `get_generalized_index(deneb.BeaconBlockBody, "execution_payload", "block_hash")` (= 812)                          |
+| `EXECUTION_BLOCK_HASH_GINDEX_GLOAS` | `get_generalized_index(BeaconBlockBody, "signed_execution_payload_bid", "message", "parent_block_hash")` (= 2,856) |
 
 ## Containers
 
-### Modified `LightClientHeader`
+### `LightClientHeader`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 class LightClientHeader(Container):
@@ -129,7 +153,9 @@ class LightClientHeader(Container):
 
 ## Helpers
 
-### Modified `finalized_root_gindex_at_slot`
+### `finalized_root_gindex_at_slot`
+
+*[Modified in Gloas:EIP7688]*
 
 ```python
 def finalized_root_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
@@ -143,7 +169,9 @@ def finalized_root_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
     return FINALIZED_ROOT_GINDEX
 ```
 
-### Modified `current_sync_committee_gindex_at_slot`
+### `current_sync_committee_gindex_at_slot`
+
+*[Modified in Gloas:EIP7688]*
 
 ```python
 def current_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
@@ -157,7 +185,9 @@ def current_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
     return CURRENT_SYNC_COMMITTEE_GINDEX
 ```
 
-### Modified `next_sync_committee_gindex_at_slot`
+### `next_sync_committee_gindex_at_slot`
+
+*[Modified in Gloas:EIP7688]*
 
 ```python
 def next_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
@@ -171,7 +201,9 @@ def next_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
     return NEXT_SYNC_COMMITTEE_GINDEX
 ```
 
-### Modified `get_lc_execution_root`
+### `get_lc_execution_root`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def get_lc_execution_root(header: LightClientHeader) -> Root:
@@ -205,7 +237,9 @@ def get_lc_execution_root(header: LightClientHeader) -> Root:
     )
 ```
 
-### Modified `is_valid_light_client_header`
+### `is_valid_light_client_header`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def is_valid_light_client_header(header: LightClientHeader) -> bool:

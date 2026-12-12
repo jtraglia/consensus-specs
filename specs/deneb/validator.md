@@ -9,10 +9,10 @@
   - [`KZGProofs`](#kzgproofs)
 - [Helpers](#helpers)
   - [`BlobsBundle`](#blobsbundle)
-  - [Modified `GetPayloadResponse`](#modified-getpayloadresponse)
+  - [`GetPayloadResponse`](#getpayloadresponse)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
-    - [Modified `get_payload`](#modified-get_payload)
+    - [`get_payload`](#get_payload)
 - [Beacon chain responsibilities](#beacon-chain-responsibilities)
   - [Block and sidecar proposal](#block-and-sidecar-proposal)
     - [Constructing the `BeaconBlockBody`](#constructing-the-beaconblockbody)
@@ -44,6 +44,8 @@ specifications before continuing and use them as a reference throughout.
 
 ### `Blobs`
 
+*[New in Deneb:EIP4844]*
+
 ```python
 class Blobs(List[Blob]):
     """
@@ -54,6 +56,8 @@ class Blobs(List[Blob]):
 ```
 
 ### `KZGProofs`
+
+*[New in Deneb:EIP4844]*
 
 ```python
 class KZGProofs(List[KZGProof]):
@@ -78,7 +82,9 @@ class BlobsBundle:
     blobs: Blobs
 ```
 
-### Modified `GetPayloadResponse`
+### `GetPayloadResponse`
+
+*[Modified in Deneb:EIP4844]*
 
 ```python
 @dataclass
@@ -106,7 +112,9 @@ def compute_signed_block_header(signed_block: SignedBeaconBlock) -> SignedBeacon
 
 ### `ExecutionEngine`
 
-#### Modified `get_payload`
+#### `get_payload`
+
+*[Modified in Deneb:EIP4844]*
 
 *Note*: The `get_payload` function returns the updated `GetPayloadResponse`
 object.
@@ -127,6 +135,8 @@ All validator responsibilities remain unchanged other than those noted below.
 #### Constructing the `BeaconBlockBody`
 
 ##### ExecutionPayload
+
+*[Modified in Deneb:EIP4788]*
 
 `prepare_execution_payload` is updated from the Capella specification to provide
 the parent beacon block root.
@@ -184,6 +194,8 @@ To construct a `BlobSidecar`, a `blob_sidecar` is defined with the necessary
 context for block and sidecar proposal.
 
 ##### Sidecar
+
+*[New in Deneb:EIP4844]*
 
 Blobs associated with a block are packaged into sidecar objects for distribution
 to the associated sidecar topic, the `blob_sidecar_{subnet_id}` pubsub topic.

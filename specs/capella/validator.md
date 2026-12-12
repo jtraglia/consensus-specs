@@ -5,10 +5,10 @@
 - [Introduction](#introduction)
 - [Prerequisites](#prerequisites)
 - [Helpers](#helpers)
-  - [Modified `GetPayloadResponse`](#modified-getpayloadresponse)
+  - [`GetPayloadResponse`](#getpayloadresponse)
 - [Protocols](#protocols)
   - [`ExecutionEngine`](#executionengine)
-    - [Modified `get_payload`](#modified-get_payload)
+    - [`get_payload`](#get_payload)
 - [Beacon chain responsibilities](#beacon-chain-responsibilities)
   - [Block proposal](#block-proposal)
     - [Constructing the `BeaconBlockBody`](#constructing-the-beaconblockbody)
@@ -38,7 +38,9 @@ specifications before continuing and use them as a reference throughout.
 
 ## Helpers
 
-### Modified `GetPayloadResponse`
+### `GetPayloadResponse`
+
+*[Modified in Capella]*
 
 ```python
 @dataclass
@@ -51,7 +53,9 @@ class GetPayloadResponse:
 
 ### `ExecutionEngine`
 
-#### Modified `get_payload`
+#### `get_payload`
+
+*[Modified in Capella]*
 
 *Note*: The `get_payload` function returns the updated `GetPayloadResponse`
 object.
@@ -72,6 +76,8 @@ All validator responsibilities remain unchanged other than those noted below.
 #### Constructing the `BeaconBlockBody`
 
 ##### ExecutionPayload
+
+*[Modified in Capella]*
 
 `ExecutionPayload`s are constructed as they were in Bellatrix, except that the
 expected withdrawals for the slot must be gathered from the `state` (utilizing
@@ -123,7 +129,7 @@ Up to `MAX_BLS_TO_EXECUTION_CHANGES`,
 [`BLSToExecutionChange`](./beacon-chain.md#blstoexecutionchange) objects can be
 included in the `block`. The BLS to execution changes must satisfy the
 verification conditions found in
-[BLS to execution change processing](./beacon-chain.md#new-process_bls_to_execution_change).
+[BLS to execution change processing](./beacon-chain.md#process_bls_to_execution_change).
 
 ## Enabling validator withdrawals
 
@@ -171,7 +177,7 @@ Next, the validator signs the assembled `message: BLSToExecutionChange` with the
 `SignedBLSToExecutionChange` message along with the inner `BLSToExecutionChange`
 `message`. Note that the `SignedBLSToExecutionChange` message should pass all of
 the validations in
-[`process_bls_to_execution_change`](./beacon-chain.md#new-process_bls_to_execution_change).
+[`process_bls_to_execution_change`](./beacon-chain.md#process_bls_to_execution_change).
 
 The `SignedBLSToExecutionChange` message should then be submitted to the
 consensus-layer network. Once included on-chain, the withdrawal credential

@@ -27,6 +27,8 @@ All validator responsibilities remain unchanged other than those noted below.
 
 ##### Execution requests
 
+*[Modified in EIP8205]*
+
 *Note*: The function `get_execution_requests` is modified to parse the validator
 preregistration requests.
 

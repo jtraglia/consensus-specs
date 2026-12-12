@@ -18,6 +18,8 @@ protocols uses the original format.
 
 ## Upgrading light client data
 
+*[New in Deneb:EIP4844]*
+
 A Deneb `LightClientStore` can still process earlier light client data. In order
 to do so, that pre-Deneb data needs to be locally upgraded to Deneb before
 processing.
@@ -98,6 +100,8 @@ def upgrade_lc_optimistic_update_to_deneb(
 ```
 
 ## Upgrading the store
+
+*[New in Deneb:EIP4844]*
 
 Existing `LightClientStore` objects based on Capella MUST be upgraded to Deneb
 before Deneb based light client data can be processed. The `LightClientStore`

@@ -4,17 +4,17 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [Modified `AggregationBits`](#modified-aggregationbits)
-  - [Modified `Attestations`](#modified-attestations)
-  - [Modified `AttesterSlashings`](#modified-attesterslashings)
-  - [Modified `AttestingIndices`](#modified-attestingindices)
-  - [New `CommitteeBits`](#new-committeebits)
-  - [New `ConsolidationRequests`](#new-consolidationrequests)
-  - [New `DepositRequests`](#new-depositrequests)
-  - [New `PendingConsolidations`](#new-pendingconsolidations)
-  - [New `PendingDeposits`](#new-pendingdeposits)
-  - [New `PendingPartialWithdrawals`](#new-pendingpartialwithdrawals)
-  - [New `WithdrawalRequests`](#new-withdrawalrequests)
+  - [`AggregationBits`](#aggregationbits)
+  - [`Attestations`](#attestations)
+  - [`AttesterSlashings`](#attesterslashings)
+  - [`AttestingIndices`](#attestingindices)
+  - [`CommitteeBits`](#committeebits)
+  - [`ConsolidationRequests`](#consolidationrequests)
+  - [`DepositRequests`](#depositrequests)
+  - [`PendingConsolidations`](#pendingconsolidations)
+  - [`PendingDeposits`](#pendingdeposits)
+  - [`PendingPartialWithdrawals`](#pendingpartialwithdrawals)
+  - [`WithdrawalRequests`](#withdrawalrequests)
 - [Constants](#constants)
   - [Misc](#misc)
   - [Withdrawal prefixes](#withdrawal-prefixes)
@@ -31,96 +31,93 @@
   - [Execution](#execution-1)
   - [Validator cycle](#validator-cycle)
 - [Containers](#containers)
-  - [New containers](#new-containers)
-    - [`PendingDeposit`](#pendingdeposit)
-    - [`PendingPartialWithdrawal`](#pendingpartialwithdrawal)
-    - [`PendingConsolidation`](#pendingconsolidation)
-    - [`DepositRequest`](#depositrequest)
-    - [`WithdrawalRequest`](#withdrawalrequest)
-    - [`ConsolidationRequest`](#consolidationrequest)
-    - [`ExecutionRequests`](#executionrequests)
-    - [`SingleAttestation`](#singleattestation)
-  - [Modified containers](#modified-containers)
-    - [`AttesterSlashing`](#attesterslashing)
-    - [`BeaconBlockBody`](#beaconblockbody)
-    - [`Attestation`](#attestation)
-    - [`IndexedAttestation`](#indexedattestation)
-    - [`BeaconState`](#beaconstate)
-    - [`NewPayloadRequest`](#newpayloadrequest)
+  - [`PendingDeposit`](#pendingdeposit)
+  - [`PendingPartialWithdrawal`](#pendingpartialwithdrawal)
+  - [`PendingConsolidation`](#pendingconsolidation)
+  - [`DepositRequest`](#depositrequest)
+  - [`WithdrawalRequest`](#withdrawalrequest)
+  - [`ConsolidationRequest`](#consolidationrequest)
+  - [`ExecutionRequests`](#executionrequests)
+  - [`SingleAttestation`](#singleattestation)
+  - [`AttesterSlashing`](#attesterslashing)
+  - [`BeaconBlockBody`](#beaconblockbody)
+  - [`Attestation`](#attestation)
+  - [`IndexedAttestation`](#indexedattestation)
+  - [`BeaconState`](#beaconstate)
+  - [`NewPayloadRequest`](#newpayloadrequest)
 - [Dataclasses](#dataclasses)
-  - [Modified dataclasses](#modified-dataclasses)
-    - [`ExpectedWithdrawals`](#expectedwithdrawals)
+  - [`ExpectedWithdrawals`](#expectedwithdrawals)
 - [Helpers](#helpers)
   - [Predicates](#predicates)
-    - [Modified `compute_proposer_index`](#modified-compute_proposer_index)
-    - [Modified `is_eligible_for_activation_queue`](#modified-is_eligible_for_activation_queue)
-    - [New `is_compounding_withdrawal_credential`](#new-is_compounding_withdrawal_credential)
-    - [New `has_compounding_withdrawal_credential`](#new-has_compounding_withdrawal_credential)
-    - [New `has_execution_withdrawal_credential`](#new-has_execution_withdrawal_credential)
-    - [Modified `is_fully_withdrawable_validator`](#modified-is_fully_withdrawable_validator)
-    - [Modified `is_partially_withdrawable_validator`](#modified-is_partially_withdrawable_validator)
-    - [New `is_eligible_for_partial_withdrawals`](#new-is_eligible_for_partial_withdrawals)
+    - [`compute_proposer_index`](#compute_proposer_index)
+    - [`is_eligible_for_activation_queue`](#is_eligible_for_activation_queue)
+    - [`is_compounding_withdrawal_credential`](#is_compounding_withdrawal_credential)
+    - [`has_compounding_withdrawal_credential`](#has_compounding_withdrawal_credential)
+    - [`has_execution_withdrawal_credential`](#has_execution_withdrawal_credential)
+    - [`is_fully_withdrawable_validator`](#is_fully_withdrawable_validator)
+    - [`is_partially_withdrawable_validator`](#is_partially_withdrawable_validator)
+    - [`is_eligible_for_partial_withdrawals`](#is_eligible_for_partial_withdrawals)
   - [Misc](#misc-1)
-    - [New `get_committee_indices`](#new-get_committee_indices)
-    - [New `get_max_effective_balance`](#new-get_max_effective_balance)
+    - [`get_committee_indices`](#get_committee_indices)
+    - [`get_max_effective_balance`](#get_max_effective_balance)
   - [Beacon state accessors](#beacon-state-accessors)
-    - [New `get_balance_churn_limit`](#new-get_balance_churn_limit)
-    - [New `get_activation_exit_churn_limit`](#new-get_activation_exit_churn_limit)
-    - [New `get_consolidation_churn_limit`](#new-get_consolidation_churn_limit)
-    - [New `get_pending_balance_to_withdraw`](#new-get_pending_balance_to_withdraw)
-    - [Modified `get_attesting_indices`](#modified-get_attesting_indices)
-    - [Modified `get_next_sync_committee_indices`](#modified-get_next_sync_committee_indices)
+    - [`get_balance_churn_limit`](#get_balance_churn_limit)
+    - [`get_activation_exit_churn_limit`](#get_activation_exit_churn_limit)
+    - [`get_consolidation_churn_limit`](#get_consolidation_churn_limit)
+    - [`get_pending_balance_to_withdraw`](#get_pending_balance_to_withdraw)
+    - [`get_attesting_indices`](#get_attesting_indices)
+    - [`get_next_sync_committee_indices`](#get_next_sync_committee_indices)
   - [Beacon state mutators](#beacon-state-mutators)
-    - [Modified `initiate_validator_exit`](#modified-initiate_validator_exit)
-    - [New `switch_to_compounding_validator`](#new-switch_to_compounding_validator)
-    - [New `queue_excess_active_balance`](#new-queue_excess_active_balance)
-    - [New `compute_exit_epoch_and_update_churn`](#new-compute_exit_epoch_and_update_churn)
-    - [New `compute_consolidation_epoch_and_update_churn`](#new-compute_consolidation_epoch_and_update_churn)
-    - [New `initiate_validator_consolidation`](#new-initiate_validator_consolidation)
-    - [Modified `slash_validator`](#modified-slash_validator)
+    - [`initiate_validator_exit`](#initiate_validator_exit)
+    - [`switch_to_compounding_validator`](#switch_to_compounding_validator)
+    - [`queue_excess_active_balance`](#queue_excess_active_balance)
+    - [`compute_exit_epoch_and_update_churn`](#compute_exit_epoch_and_update_churn)
+    - [`compute_consolidation_epoch_and_update_churn`](#compute_consolidation_epoch_and_update_churn)
+    - [`initiate_validator_consolidation`](#initiate_validator_consolidation)
+    - [`slash_validator`](#slash_validator)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
   - [Epoch processing](#epoch-processing)
-    - [Modified `process_epoch`](#modified-process_epoch)
-    - [Modified `process_registry_updates`](#modified-process_registry_updates)
-    - [Modified `process_slashings`](#modified-process_slashings)
-    - [New `apply_pending_deposit`](#new-apply_pending_deposit)
-    - [New `process_pending_deposits`](#new-process_pending_deposits)
-    - [New `process_pending_consolidations`](#new-process_pending_consolidations)
-    - [Modified `process_effective_balance_updates`](#modified-process_effective_balance_updates)
+    - [`process_epoch`](#process_epoch)
+    - [`process_registry_updates`](#process_registry_updates)
+    - [`process_slashings`](#process_slashings)
+    - [`apply_pending_deposit`](#apply_pending_deposit)
+    - [`process_pending_deposits`](#process_pending_deposits)
+    - [`process_pending_consolidations`](#process_pending_consolidations)
+    - [`process_effective_balance_updates`](#process_effective_balance_updates)
   - [Execution engine](#execution-engine)
     - [Engine APIs](#engine-apis)
-      - [Modified `is_valid_block_hash`](#modified-is_valid_block_hash)
-      - [Modified `notify_new_payload`](#modified-notify_new_payload)
-      - [Modified `verify_and_notify_new_payload`](#modified-verify_and_notify_new_payload)
+      - [`is_valid_block_hash`](#is_valid_block_hash)
+      - [`notify_new_payload`](#notify_new_payload)
+      - [`verify_and_notify_new_payload`](#verify_and_notify_new_payload)
   - [Block processing](#block-processing)
     - [Withdrawals](#withdrawals)
-      - [New `get_pending_partial_withdrawals`](#new-get_pending_partial_withdrawals)
-      - [Modified `get_validators_sweep_withdrawals`](#modified-get_validators_sweep_withdrawals)
-      - [Modified `get_expected_withdrawals`](#modified-get_expected_withdrawals)
-      - [New `update_pending_partial_withdrawals`](#new-update_pending_partial_withdrawals)
-      - [Modified `process_withdrawals`](#modified-process_withdrawals)
+      - [`get_pending_partial_withdrawals`](#get_pending_partial_withdrawals)
+      - [`get_validators_sweep_withdrawals`](#get_validators_sweep_withdrawals)
+      - [`get_expected_withdrawals`](#get_expected_withdrawals)
+      - [`update_pending_partial_withdrawals`](#update_pending_partial_withdrawals)
+      - [`process_withdrawals`](#process_withdrawals)
     - [Execution payload](#execution-payload)
-      - [New `get_execution_requests_list`](#new-get_execution_requests_list)
-      - [Modified `process_execution_payload`](#modified-process_execution_payload)
+      - [`get_execution_requests_list`](#get_execution_requests_list)
+      - [`process_execution_payload`](#process_execution_payload)
     - [Operations](#operations)
-      - [Modified `process_operations`](#modified-process_operations)
+      - [`process_operations`](#process_operations)
       - [Attestations](#attestations)
-        - [Modified `process_attestation`](#modified-process_attestation)
+        - [`process_attestation`](#process_attestation)
       - [Deposits](#deposits)
-        - [Modified `get_validator_from_deposit`](#modified-get_validator_from_deposit)
-        - [Modified `add_validator_to_registry`](#modified-add_validator_to_registry)
-        - [Modified `apply_deposit`](#modified-apply_deposit)
-        - [New `is_valid_deposit_signature`](#new-is_valid_deposit_signature)
-        - [Modified `process_deposit`](#modified-process_deposit)
+        - [`get_validator_from_deposit`](#get_validator_from_deposit)
+        - [`add_validator_to_registry`](#add_validator_to_registry)
+        - [`apply_deposit`](#apply_deposit)
+        - [`is_valid_deposit_signature`](#is_valid_deposit_signature)
+        - [`process_deposit`](#process_deposit)
       - [Voluntary exits](#voluntary-exits)
-        - [Modified `process_voluntary_exit`](#modified-process_voluntary_exit)
+        - [`process_voluntary_exit`](#process_voluntary_exit)
       - [Execution-layer withdrawal requests](#execution-layer-withdrawal-requests)
-        - [New `process_withdrawal_request`](#new-process_withdrawal_request)
+        - [`process_withdrawal_request`](#process_withdrawal_request)
       - [Deposit requests](#deposit-requests)
-        - [New `process_deposit_request`](#new-process_deposit_request)
+        - [`process_deposit_request`](#process_deposit_request)
       - [Execution-layer consolidation requests](#execution-layer-consolidation-requests)
-        - [New `is_valid_switch_to_compounding_request`](#new-is_valid_switch_to_compounding_request)
-        - [New `process_consolidation_request`](#new-process_consolidation_request)
+        - [`is_valid_switch_to_compounding_request`](#is_valid_switch_to_compounding_request)
+        - [`process_consolidation_request`](#process_consolidation_request)
 
 <!-- mdformat-toc end -->
 
@@ -140,56 +137,66 @@ Electra is a consensus-layer upgrade containing a number of features. Including:
 
 ## Types
 
-### Modified `AggregationBits`
+### `AggregationBits`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
-# [Modified in Electra:EIP7549]
 class AggregationBits(BitList):
     """
     The participation bits of all committees participating in an attestation,
     concatenated in committee order.
     """
 
+    # [Modified in Electra:EIP7549]
     LIMIT = MAX_VALIDATORS_PER_COMMITTEE * MAX_COMMITTEES_PER_SLOT
 ```
 
-### Modified `Attestations`
+### `Attestations`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
-# [Modified in Electra:EIP7549]
 class Attestations(List[Attestation]):
     """
     The attestations included in a beacon block.
     """
 
+    # [Modified in Electra:EIP7549]
     LIMIT = MAX_ATTESTATIONS_ELECTRA
 ```
 
-### Modified `AttesterSlashings`
+### `AttesterSlashings`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
-# [Modified in Electra:EIP7549]
 class AttesterSlashings(List[AttesterSlashing]):
     """
     The attester slashings included in a beacon block.
     """
 
+    # [Modified in Electra:EIP7549]
     LIMIT = MAX_ATTESTER_SLASHINGS_ELECTRA
 ```
 
-### Modified `AttestingIndices`
+### `AttestingIndices`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
-# [Modified in Electra:EIP7549]
 class AttestingIndices(List[ValidatorIndex]):
     """
     The indices of the validators participating in an attestation.
     """
 
+    # [Modified in Electra:EIP7549]
     LIMIT = MAX_VALIDATORS_PER_COMMITTEE * MAX_COMMITTEES_PER_SLOT
 ```
 
-### New `CommitteeBits`
+### `CommitteeBits`
+
+*[New in Electra:EIP7549]*
 
 ```python
 class CommitteeBits(BitVector):
@@ -200,7 +207,9 @@ class CommitteeBits(BitVector):
     LENGTH = MAX_COMMITTEES_PER_SLOT
 ```
 
-### New `ConsolidationRequests`
+### `ConsolidationRequests`
+
+*[New in Electra:EIP7251]*
 
 ```python
 class ConsolidationRequests(List[ConsolidationRequest]):
@@ -211,7 +220,9 @@ class ConsolidationRequests(List[ConsolidationRequest]):
     LIMIT = MAX_CONSOLIDATION_REQUESTS_PER_PAYLOAD
 ```
 
-### New `DepositRequests`
+### `DepositRequests`
+
+*[New in Electra:EIP6110]*
 
 ```python
 class DepositRequests(List[DepositRequest]):
@@ -222,7 +233,9 @@ class DepositRequests(List[DepositRequest]):
     LIMIT = MAX_DEPOSIT_REQUESTS_PER_PAYLOAD
 ```
 
-### New `PendingConsolidations`
+### `PendingConsolidations`
+
+*[New in Electra:EIP7251]*
 
 ```python
 class PendingConsolidations(List[PendingConsolidation]):
@@ -233,7 +246,9 @@ class PendingConsolidations(List[PendingConsolidation]):
     LIMIT = PENDING_CONSOLIDATIONS_LIMIT
 ```
 
-### New `PendingDeposits`
+### `PendingDeposits`
+
+*[New in Electra:EIP7251]*
 
 ```python
 class PendingDeposits(List[PendingDeposit]):
@@ -244,7 +259,9 @@ class PendingDeposits(List[PendingDeposit]):
     LIMIT = PENDING_DEPOSITS_LIMIT
 ```
 
-### New `PendingPartialWithdrawals`
+### `PendingPartialWithdrawals`
+
+*[New in Electra:EIP7251]*
 
 ```python
 class PendingPartialWithdrawals(List[PendingPartialWithdrawal]):
@@ -255,7 +272,9 @@ class PendingPartialWithdrawals(List[PendingPartialWithdrawal]):
     LIMIT = PENDING_PARTIAL_WITHDRAWALS_LIMIT
 ```
 
-### New `WithdrawalRequests`
+### `WithdrawalRequests`
+
+*[New in Electra:EIP7002]*
 
 ```python
 class WithdrawalRequests(List[WithdrawalRequest]):
@@ -273,12 +292,21 @@ specification.
 
 ### Misc
 
+*[New in Electra:EIP6110]*
+
 | Name                                 | Value               | Description                                            |
 | ------------------------------------ | ------------------- | ------------------------------------------------------ |
 | `UNSET_DEPOSIT_REQUESTS_START_INDEX` | `Uint64(2**64 - 1)` | Value which indicates no start index has been assigned |
-| `FULL_EXIT_REQUEST_AMOUNT`           | `Gwei(0)`           | Withdrawal amount used to signal a full validator exit |
+
+*[New in Electra:EIP7002]*
+
+| Name                       | Value     | Description                                            |
+| -------------------------- | --------- | ------------------------------------------------------ |
+| `FULL_EXIT_REQUEST_AMOUNT` | `Gwei(0)` | Withdrawal amount used to signal a full validator exit |
 
 ### Withdrawal prefixes
+
+*[New in Electra:EIP7251]*
 
 | Name                            | Value            | Description                                              |
 | ------------------------------- | ---------------- | -------------------------------------------------------- |
@@ -286,15 +314,29 @@ specification.
 
 ### Execution-layer triggered requests
 
+*[New in Electra:EIP6110]*
+
+| Name                   | Value            |
+| ---------------------- | ---------------- |
+| `DEPOSIT_REQUEST_TYPE` | `Bytes1("0x00")` |
+
+*[New in Electra:EIP7002]*
+
+| Name                      | Value            |
+| ------------------------- | ---------------- |
+| `WITHDRAWAL_REQUEST_TYPE` | `Bytes1("0x01")` |
+
+*[New in Electra:EIP7251]*
+
 | Name                         | Value            |
 | ---------------------------- | ---------------- |
-| `DEPOSIT_REQUEST_TYPE`       | `Bytes1("0x00")` |
-| `WITHDRAWAL_REQUEST_TYPE`    | `Bytes1("0x01")` |
 | `CONSOLIDATION_REQUEST_TYPE` | `Bytes1("0x02")` |
 
 ## Presets
 
 ### Gwei values
+
+*[New in Electra:EIP7251]*
 
 | Name                            | Value                                       |
 | ------------------------------- | ------------------------------------------- |
@@ -303,12 +345,16 @@ specification.
 
 ### Rewards and penalties
 
+*[New in Electra:EIP7251]*
+
 | Name                                    | Value                     |
 | --------------------------------------- | ------------------------- |
 | `MIN_SLASHING_PENALTY_QUOTIENT_ELECTRA` | `Uint64(2**12)` (= 4,096) |
 | `WHISTLEBLOWER_REWARD_QUOTIENT_ELECTRA` | `Uint64(2**12)` (= 4,096) |
 
 ### State list lengths
+
+*[New in Electra:EIP7251]*
 
 | Name                                | Value                           |
 | ----------------------------------- | ------------------------------- |
@@ -318,6 +364,8 @@ specification.
 
 ### Max operations per block
 
+*[New in Electra:EIP7549]*
+
 | Name                             | Value                |
 | -------------------------------- | -------------------- |
 | `MAX_ATTESTER_SLASHINGS_ELECTRA` | `Uint64(2**0)` (= 1) |
@@ -325,19 +373,35 @@ specification.
 
 ### Execution
 
-| Name                                     | Value                     |
-| ---------------------------------------- | ------------------------- |
-| `MAX_DEPOSIT_REQUESTS_PER_PAYLOAD`       | `Uint64(2**13)` (= 8,192) |
-| `MAX_WITHDRAWAL_REQUESTS_PER_PAYLOAD`    | `Uint64(2**4)` (= 16)     |
-| `MAX_CONSOLIDATION_REQUESTS_PER_PAYLOAD` | `Uint64(2**1)` (= 2)      |
+*[New in Electra:EIP6110]*
+
+| Name                               | Value                     |
+| ---------------------------------- | ------------------------- |
+| `MAX_DEPOSIT_REQUESTS_PER_PAYLOAD` | `Uint64(2**13)` (= 8,192) |
+
+*[New in Electra:EIP7002]*
+
+| Name                                  | Value                 |
+| ------------------------------------- | --------------------- |
+| `MAX_WITHDRAWAL_REQUESTS_PER_PAYLOAD` | `Uint64(2**4)` (= 16) |
+
+*[New in Electra:EIP7251]*
+
+| Name                                     | Value                |
+| ---------------------------------------- | -------------------- |
+| `MAX_CONSOLIDATION_REQUESTS_PER_PAYLOAD` | `Uint64(2**1)` (= 2) |
 
 ### Withdrawals processing
+
+*[New in Electra:EIP7251]*
 
 | Name                                         | Value                |
 | -------------------------------------------- | -------------------- |
 | `MAX_PENDING_PARTIALS_PER_WITHDRAWALS_SWEEP` | `Uint64(2**3)` (= 8) |
 
 ### Pending deposits processing
+
+*[New in Electra:EIP7251]*
 
 | Name                             | Value                 |
 | -------------------------------- | --------------------- |
@@ -347,11 +411,15 @@ specification.
 
 ### Execution
 
+*[New in Electra:EIP7691]*
+
 | Name                          | Value       | Description                                                                           |
 | ----------------------------- | ----------- | ------------------------------------------------------------------------------------- |
 | `MAX_BLOBS_PER_BLOCK_ELECTRA` | `Uint64(9)` | Maximum number of blobs in a single block limited by `MAX_BLOB_COMMITMENTS_PER_BLOCK` |
 
 ### Validator cycle
+
+*[New in Electra:EIP7251]*
 
 | Name                                        | Value                                    |
 | ------------------------------------------- | ---------------------------------------- |
@@ -360,9 +428,9 @@ specification.
 
 ## Containers
 
-### New containers
+### `PendingDeposit`
 
-#### `PendingDeposit`
+*[New in Electra:EIP7251]*
 
 *Note*: The container is new in EIP7251.
 
@@ -375,7 +443,9 @@ class PendingDeposit(Container):
     slot: Slot
 ```
 
-#### `PendingPartialWithdrawal`
+### `PendingPartialWithdrawal`
+
+*[New in Electra:EIP7251]*
 
 *Note*: The container is new in EIP7251.
 
@@ -386,7 +456,9 @@ class PendingPartialWithdrawal(Container):
     withdrawable_epoch: Epoch
 ```
 
-#### `PendingConsolidation`
+### `PendingConsolidation`
+
+*[New in Electra:EIP7251]*
 
 *Note*: The container is new in EIP7251.
 
@@ -396,7 +468,9 @@ class PendingConsolidation(Container):
     target_index: ValidatorIndex
 ```
 
-#### `DepositRequest`
+### `DepositRequest`
+
+*[New in Electra:EIP6110]*
 
 *Note*: The container is new in EIP6110.
 
@@ -409,7 +483,9 @@ class DepositRequest(Container):
     index: Uint64
 ```
 
-#### `WithdrawalRequest`
+### `WithdrawalRequest`
+
+*[New in Electra:EIP7002]*
 
 *Note*: The container is new in EIP7251:EIP7002.
 
@@ -420,7 +496,9 @@ class WithdrawalRequest(Container):
     amount: Gwei
 ```
 
-#### `ConsolidationRequest`
+### `ConsolidationRequest`
+
+*[New in Electra:EIP7251]*
 
 *Note*: The container is new in EIP7251.
 
@@ -431,7 +509,9 @@ class ConsolidationRequest(Container):
     target_pubkey: BLSPubkey
 ```
 
-#### `ExecutionRequests`
+### `ExecutionRequests`
+
+*[New in Electra:EIP6110:EIP7002:EIP7251]*
 
 ```python
 class ExecutionRequests(Container):
@@ -443,7 +523,9 @@ class ExecutionRequests(Container):
     consolidations: ConsolidationRequests
 ```
 
-#### `SingleAttestation`
+### `SingleAttestation`
+
+*[New in Electra:EIP7549]*
 
 ```python
 class SingleAttestation(Container):
@@ -453,9 +535,9 @@ class SingleAttestation(Container):
     signature: BLSSignature
 ```
 
-### Modified containers
+### `AttesterSlashing`
 
-#### `AttesterSlashing`
+*[Modified in Electra:EIP7549]*
 
 ```python
 class AttesterSlashing(Container):
@@ -465,7 +547,9 @@ class AttesterSlashing(Container):
     attestation_2: IndexedAttestation
 ```
 
-#### `BeaconBlockBody`
+### `BeaconBlockBody`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
 class BeaconBlockBody(Container):
@@ -487,7 +571,9 @@ class BeaconBlockBody(Container):
     execution_requests: ExecutionRequests
 ```
 
-#### `Attestation`
+### `Attestation`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
 class Attestation(Container):
@@ -499,7 +585,9 @@ class Attestation(Container):
     committee_bits: CommitteeBits
 ```
 
-#### `IndexedAttestation`
+### `IndexedAttestation`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
 class IndexedAttestation(Container):
@@ -509,7 +597,9 @@ class IndexedAttestation(Container):
     signature: BLSSignature
 ```
 
-#### `BeaconState`
+### `BeaconState`
+
+*[Modified in Electra:EIP6110:EIP7251]*
 
 ```python
 class BeaconState(Container):
@@ -561,7 +651,9 @@ class BeaconState(Container):
     pending_consolidations: PendingConsolidations
 ```
 
-#### `NewPayloadRequest`
+### `NewPayloadRequest`
+
+*[Modified in Electra]*
 
 ```python
 class NewPayloadRequest(Container):
@@ -574,9 +666,9 @@ class NewPayloadRequest(Container):
 
 ## Dataclasses
 
-### Modified dataclasses
+### `ExpectedWithdrawals`
 
-#### `ExpectedWithdrawals`
+*[Modified in Electra:EIP7251]*
 
 ```python
 @dataclass
@@ -591,7 +683,9 @@ class ExpectedWithdrawals:
 
 ### Predicates
 
-#### Modified `compute_proposer_index`
+#### `compute_proposer_index`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `compute_proposer_index` is modified to use
 `MAX_EFFECTIVE_BALANCE_ELECTRA` and to use a 16-bit random value instead of an
@@ -622,7 +716,9 @@ def compute_proposer_index(
         i += 1
 ```
 
-#### Modified `is_eligible_for_activation_queue`
+#### `is_eligible_for_activation_queue`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `is_eligible_for_activation_queue` is modified to use
 `MIN_ACTIVATION_BALANCE` instead of `MAX_EFFECTIVE_BALANCE`.
@@ -639,14 +735,18 @@ def is_eligible_for_activation_queue(validator: Validator) -> bool:
     )
 ```
 
-#### New `is_compounding_withdrawal_credential`
+#### `is_compounding_withdrawal_credential`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def is_compounding_withdrawal_credential(withdrawal_credentials: Bytes32) -> bool:
     return withdrawal_credentials[:1] == COMPOUNDING_WITHDRAWAL_PREFIX
 ```
 
-#### New `has_compounding_withdrawal_credential`
+#### `has_compounding_withdrawal_credential`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def has_compounding_withdrawal_credential(validator: Validator) -> bool:
@@ -656,7 +756,9 @@ def has_compounding_withdrawal_credential(validator: Validator) -> bool:
     return is_compounding_withdrawal_credential(validator.withdrawal_credentials)
 ```
 
-#### New `has_execution_withdrawal_credential`
+#### `has_execution_withdrawal_credential`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def has_execution_withdrawal_credential(validator: Validator) -> bool:
@@ -669,7 +771,9 @@ def has_execution_withdrawal_credential(validator: Validator) -> bool:
     )
 ```
 
-#### Modified `is_fully_withdrawable_validator`
+#### `is_fully_withdrawable_validator`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `is_fully_withdrawable_validator` is modified to use
 `has_execution_withdrawal_credential` instead of
@@ -688,7 +792,9 @@ def is_fully_withdrawable_validator(validator: Validator, balance: Gwei, epoch: 
     )
 ```
 
-#### Modified `is_partially_withdrawable_validator`
+#### `is_partially_withdrawable_validator`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `is_partially_withdrawable_validator` is modified to use
 `get_max_effective_balance` instead of `MAX_EFFECTIVE_BALANCE` and
@@ -713,7 +819,9 @@ def is_partially_withdrawable_validator(validator: Validator, balance: Gwei) -> 
     )
 ```
 
-#### New `is_eligible_for_partial_withdrawals`
+#### `is_eligible_for_partial_withdrawals`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def is_eligible_for_partial_withdrawals(validator: Validator, balance: Gwei) -> bool:
@@ -731,14 +839,18 @@ def is_eligible_for_partial_withdrawals(validator: Validator, balance: Gwei) -> 
 
 ### Misc
 
-#### New `get_committee_indices`
+#### `get_committee_indices`
+
+*[New in Electra:EIP7549]*
 
 ```python
 def get_committee_indices(committee_bits: BitVector) -> Sequence[CommitteeIndex]:
     return [CommitteeIndex(index) for index, bit in enumerate(committee_bits) if bit]
 ```
 
-#### New `get_max_effective_balance`
+#### `get_max_effective_balance`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def get_max_effective_balance(validator: Validator) -> Gwei:
@@ -753,7 +865,9 @@ def get_max_effective_balance(validator: Validator) -> Gwei:
 
 ### Beacon state accessors
 
-#### New `get_balance_churn_limit`
+#### `get_balance_churn_limit`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def get_balance_churn_limit(state: BeaconState) -> Gwei:
@@ -766,7 +880,9 @@ def get_balance_churn_limit(state: BeaconState) -> Gwei:
     return churn - churn % EFFECTIVE_BALANCE_INCREMENT
 ```
 
-#### New `get_activation_exit_churn_limit`
+#### `get_activation_exit_churn_limit`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def get_activation_exit_churn_limit(state: BeaconState) -> Gwei:
@@ -776,14 +892,18 @@ def get_activation_exit_churn_limit(state: BeaconState) -> Gwei:
     return min(MAX_PER_EPOCH_ACTIVATION_EXIT_CHURN_LIMIT, get_balance_churn_limit(state))
 ```
 
-#### New `get_consolidation_churn_limit`
+#### `get_consolidation_churn_limit`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def get_consolidation_churn_limit(state: BeaconState) -> Gwei:
     return get_balance_churn_limit(state) - get_activation_exit_churn_limit(state)
 ```
 
-#### New `get_pending_balance_to_withdraw`
+#### `get_pending_balance_to_withdraw`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def get_pending_balance_to_withdraw(state: BeaconState, validator_index: ValidatorIndex) -> Gwei:
@@ -794,7 +914,9 @@ def get_pending_balance_to_withdraw(state: BeaconState, validator_index: Validat
     return balance
 ```
 
-#### Modified `get_attesting_indices`
+#### `get_attesting_indices`
+
+*[Modified in Electra:EIP7549]*
 
 *Note*: The function `get_attesting_indices` is modified to support EIP7549.
 
@@ -820,7 +942,9 @@ def get_attesting_indices(state: BeaconState, attestation: Attestation) -> set[V
     return output
 ```
 
-#### Modified `get_next_sync_committee_indices`
+#### `get_next_sync_committee_indices`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `get_next_sync_committee_indices` is modified to use
 `MAX_EFFECTIVE_BALANCE_ELECTRA` and to use a 16-bit random value instead of an
@@ -859,7 +983,9 @@ def get_next_sync_committee_indices(state: BeaconState) -> Sequence[ValidatorInd
 
 ### Beacon state mutators
 
-#### Modified `initiate_validator_exit`
+#### `initiate_validator_exit`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `initiate_validator_exit` is modified to use the new
 `compute_exit_epoch_and_update_churn` function.
@@ -882,7 +1008,9 @@ def initiate_validator_exit(state: BeaconState, index: ValidatorIndex) -> None:
     validator.withdrawable_epoch = validator.exit_epoch + MIN_VALIDATOR_WITHDRAWABILITY_DELAY
 ```
 
-#### New `switch_to_compounding_validator`
+#### `switch_to_compounding_validator`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def switch_to_compounding_validator(state: BeaconState, index: ValidatorIndex) -> None:
@@ -893,7 +1021,9 @@ def switch_to_compounding_validator(state: BeaconState, index: ValidatorIndex) -
     queue_excess_active_balance(state, index)
 ```
 
-#### New `queue_excess_active_balance`
+#### `queue_excess_active_balance`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def queue_excess_active_balance(state: BeaconState, index: ValidatorIndex) -> None:
@@ -915,7 +1045,9 @@ def queue_excess_active_balance(state: BeaconState, index: ValidatorIndex) -> No
         )
 ```
 
-#### New `compute_exit_epoch_and_update_churn`
+#### `compute_exit_epoch_and_update_churn`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def compute_exit_epoch_and_update_churn(state: BeaconState, exit_balance: Gwei) -> Epoch:
@@ -943,7 +1075,9 @@ def compute_exit_epoch_and_update_churn(state: BeaconState, exit_balance: Gwei) 
     return state.earliest_exit_epoch
 ```
 
-#### New `compute_consolidation_epoch_and_update_churn`
+#### `compute_consolidation_epoch_and_update_churn`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def compute_consolidation_epoch_and_update_churn(
@@ -975,7 +1109,9 @@ def compute_consolidation_epoch_and_update_churn(
     return state.earliest_consolidation_epoch
 ```
 
-#### New `initiate_validator_consolidation`
+#### `initiate_validator_consolidation`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def initiate_validator_consolidation(
@@ -997,7 +1133,9 @@ def initiate_validator_consolidation(
     )
 ```
 
-#### Modified `slash_validator`
+#### `slash_validator`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `slash_validator` is modified to change how the slashing
 penalty and proposer/whistleblower rewards are calculated in accordance with
@@ -1039,7 +1177,9 @@ def slash_validator(
 
 ### Epoch processing
 
-#### Modified `process_epoch`
+#### `process_epoch`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `process_epoch` is modified to call updated functions and
 to process pending balance deposits and pending consolidations which are new in
@@ -1068,7 +1208,9 @@ def process_epoch(state: BeaconState) -> None:
     process_sync_committee_updates(state)
 ```
 
-#### Modified `process_registry_updates`
+#### `process_registry_updates`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `process_registry_updates` is modified to use the updated
 definitions of `initiate_validator_exit` and `is_eligible_for_activation_queue`,
@@ -1096,7 +1238,9 @@ def process_registry_updates(state: BeaconState) -> None:
             validator.activation_epoch = activation_epoch
 ```
 
-#### Modified `process_slashings`
+#### `process_slashings`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `process_slashings` is modified to use a new algorithm to
 compute correlation penalty.
@@ -1125,7 +1269,9 @@ def process_slashings(state: BeaconState) -> None:
             decrease_balance(state, ValidatorIndex(index), penalty)
 ```
 
-#### New `apply_pending_deposit`
+#### `apply_pending_deposit`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def apply_pending_deposit(state: BeaconState, deposit: PendingDeposit) -> None:
@@ -1146,7 +1292,9 @@ def apply_pending_deposit(state: BeaconState, deposit: PendingDeposit) -> None:
         increase_balance(state, validator_index, deposit.amount)
 ```
 
-#### New `process_pending_deposits`
+#### `process_pending_deposits`
+
+*[New in Electra:EIP7251]*
 
 Iterating over `pending_deposits` queue this function runs the following checks
 before applying pending deposit:
@@ -1225,7 +1373,9 @@ def process_pending_deposits(state: BeaconState) -> None:
         state.deposit_balance_to_consume = Gwei(0)
 ```
 
-#### New `process_pending_consolidations`
+#### `process_pending_consolidations`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def process_pending_consolidations(state: BeaconState) -> None:
@@ -1252,7 +1402,9 @@ def process_pending_consolidations(state: BeaconState) -> None:
     state.pending_consolidations = state.pending_consolidations[next_pending_consolidation:]
 ```
 
-#### Modified `process_effective_balance_updates`
+#### `process_effective_balance_updates`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `process_effective_balance_updates` is modified to use the
 new limit for the maximum effective balance.
@@ -1281,7 +1433,9 @@ def process_effective_balance_updates(state: BeaconState) -> None:
 
 #### Engine APIs
 
-##### Modified `is_valid_block_hash`
+##### `is_valid_block_hash`
+
+*[Modified in Electra]*
 
 *Note*: The function `is_valid_block_hash` is modified to include the additional
 `execution_requests_list`.
@@ -1298,7 +1452,9 @@ def is_valid_block_hash(
     """
 ```
 
-##### Modified `notify_new_payload`
+##### `notify_new_payload`
+
+*[Modified in Electra]*
 
 *Note*: The function `notify_new_payload` is modified to include the additional
 `execution_requests_list`.
@@ -1316,7 +1472,9 @@ def notify_new_payload(
     """
 ```
 
-##### Modified `verify_and_notify_new_payload`
+##### `verify_and_notify_new_payload`
+
+*[Modified in Electra]*
 
 *Note*: The function `verify_and_notify_new_payload` is modified to pass the
 additional parameter `execution_requests_list` when calling
@@ -1357,6 +1515,8 @@ def verify_and_notify_new_payload(
 
 ### Block processing
 
+*[Modified in Electra:EIP6110:EIP7002:EIP7251:EIP7549]*
+
 ```python
 def process_block(state: BeaconState, block: BeaconBlock) -> None:
     process_block_header(state, block)
@@ -1373,7 +1533,9 @@ def process_block(state: BeaconState, block: BeaconBlock) -> None:
 
 #### Withdrawals
 
-##### New `get_pending_partial_withdrawals`
+##### `get_pending_partial_withdrawals`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def get_pending_partial_withdrawals(
@@ -1417,7 +1579,9 @@ def get_pending_partial_withdrawals(
     return withdrawals, withdrawal_index, processed_count
 ```
 
-##### Modified `get_validators_sweep_withdrawals`
+##### `get_validators_sweep_withdrawals`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `get_validators_sweep_withdrawals` is modified to use
 `get_max_effective_balance`.
@@ -1473,7 +1637,9 @@ def get_validators_sweep_withdrawals(
     return withdrawals, withdrawal_index, processed_count
 ```
 
-##### Modified `get_expected_withdrawals`
+##### `get_expected_withdrawals`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `get_expected_withdrawals` is modified to support EIP7251.
 
@@ -1503,7 +1669,9 @@ def get_expected_withdrawals(state: BeaconState) -> ExpectedWithdrawals:
     )
 ```
 
-##### New `update_pending_partial_withdrawals`
+##### `update_pending_partial_withdrawals`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def update_pending_partial_withdrawals(
@@ -1514,7 +1682,9 @@ def update_pending_partial_withdrawals(
     ]
 ```
 
-##### Modified `process_withdrawals`
+##### `process_withdrawals`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `process_withdrawals` is modified to support EIP7251.
 
@@ -1536,7 +1706,9 @@ def process_withdrawals(state: BeaconState, payload: ExecutionPayload) -> None:
 
 #### Execution payload
 
-##### New `get_execution_requests_list`
+##### `get_execution_requests_list`
+
+*[New in Electra]*
 
 *Note*: Encodes execution requests as defined by
 [EIP-7685](https://eips.ethereum.org/EIPS/eip-7685).
@@ -1556,7 +1728,9 @@ def get_execution_requests_list(execution_requests: ExecutionRequests) -> Sequen
     ]
 ```
 
-##### Modified `process_execution_payload`
+##### `process_execution_payload`
+
+*[Modified in Electra:EIP7691]*
 
 *Note*: The function `process_execution_payload` is modified to pass
 `execution_requests` into `execution_engine.verify_and_notify_new_payload` (via
@@ -1618,7 +1792,9 @@ def process_execution_payload(
 
 #### Operations
 
-##### Modified `process_operations`
+##### `process_operations`
+
+*[Modified in Electra:EIP6110:EIP7002:EIP7251:EIP7549]*
 
 *Note*: The function `process_operations` is modified to support all of the new
 functionality in Electra.
@@ -1659,7 +1835,9 @@ def process_operations(state: BeaconState, body: BeaconBlockBody) -> None:
 
 ##### Attestations
 
-###### Modified `process_attestation`
+###### `process_attestation`
+
+*[Modified in Electra:EIP7549]*
 
 *Note*: The function is modified to support EIP7549.
 
@@ -1721,7 +1899,9 @@ def process_attestation(state: BeaconState, attestation: Attestation) -> None:
 
 ##### Deposits
 
-###### Modified `get_validator_from_deposit`
+###### `get_validator_from_deposit`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function is modified to use `MAX_EFFECTIVE_BALANCE_ELECTRA` for
 compounding withdrawal credential.
@@ -1750,7 +1930,9 @@ def get_validator_from_deposit(
     return validator
 ```
 
-###### Modified `add_validator_to_registry`
+###### `add_validator_to_registry`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `add_validator_to_registry` is modified to use the modified
 `get_validator_from_deposit`.
@@ -1769,7 +1951,9 @@ def add_validator_to_registry(
     set_or_append_list(state.inactivity_scores, index, Uint64(0))
 ```
 
-###### Modified `apply_deposit`
+###### `apply_deposit`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `apply_deposit` is modified to support EIP7251.
 
@@ -1803,7 +1987,9 @@ def apply_deposit(
     )
 ```
 
-###### New `is_valid_deposit_signature`
+###### `is_valid_deposit_signature`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def is_valid_deposit_signature(
@@ -1820,7 +2006,9 @@ def is_valid_deposit_signature(
     return bls.Verify(pubkey, signing_root, signature)
 ```
 
-###### Modified `process_deposit`
+###### `process_deposit`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `process_deposit` is modified to use the modified
 `apply_deposit`.
@@ -1852,7 +2040,9 @@ def process_deposit(state: BeaconState, deposit: Deposit) -> None:
 
 ##### Voluntary exits
 
-###### Modified `process_voluntary_exit`
+###### `process_voluntary_exit`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: The function `process_voluntary_exit` is modified to ensure the
 validator has no pending withdrawals in the queue.
@@ -1884,7 +2074,9 @@ def process_voluntary_exit(state: BeaconState, signed_voluntary_exit: SignedVolu
 
 ##### Execution-layer withdrawal requests
 
-###### New `process_withdrawal_request`
+###### `process_withdrawal_request`
+
+*[New in Electra:EIP7002:EIP7251]*
 
 ```python
 def process_withdrawal_request(state: BeaconState, withdrawal_request: WithdrawalRequest) -> None:
@@ -1958,7 +2150,9 @@ def process_withdrawal_request(state: BeaconState, withdrawal_request: Withdrawa
 
 ##### Deposit requests
 
-###### New `process_deposit_request`
+###### `process_deposit_request`
+
+*[New in Electra:EIP6110]*
 
 ```python
 def process_deposit_request(state: BeaconState, deposit_request: DepositRequest) -> None:
@@ -1979,7 +2173,9 @@ def process_deposit_request(state: BeaconState, deposit_request: DepositRequest)
 
 ##### Execution-layer consolidation requests
 
-###### New `is_valid_switch_to_compounding_request`
+###### `is_valid_switch_to_compounding_request`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def is_valid_switch_to_compounding_request(
@@ -2017,7 +2213,9 @@ def is_valid_switch_to_compounding_request(
     return True
 ```
 
-###### New `process_consolidation_request`
+###### `process_consolidation_request`
+
+*[New in Electra:EIP7251]*
 
 ```python
 def process_consolidation_request(

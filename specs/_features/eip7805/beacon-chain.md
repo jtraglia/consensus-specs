@@ -6,26 +6,24 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `InclusionListBits`](#new-inclusionlistbits)
-  - [New `InclusionListCommittee`](#new-inclusionlistcommittee)
+  - [`InclusionListBits`](#inclusionlistbits)
+  - [`InclusionListCommittee`](#inclusionlistcommittee)
 - [Constants](#constants)
   - [Domains](#domains)
 - [Presets](#presets)
   - [Inclusion list committee](#inclusion-list-committee)
 - [Containers](#containers)
-  - [New containers](#new-containers)
-    - [`InclusionList`](#inclusionlist)
-    - [`SignedInclusionList`](#signedinclusionlist)
-  - [Modified containers](#modified-containers)
-    - [`ExecutionPayloadBid`](#executionpayloadbid)
-    - [`SignedExecutionPayloadBid`](#signedexecutionpayloadbid)
-    - [`BeaconBlockBody`](#beaconblockbody)
-    - [`BeaconState`](#beaconstate)
+  - [`InclusionList`](#inclusionlist)
+  - [`SignedInclusionList`](#signedinclusionlist)
+  - [`ExecutionPayloadBid`](#executionpayloadbid)
+  - [`SignedExecutionPayloadBid`](#signedexecutionpayloadbid)
+  - [`BeaconBlockBody`](#beaconblockbody)
+  - [`BeaconState`](#beaconstate)
 - [Helpers](#helpers)
   - [Predicates](#predicates)
-    - [New `is_valid_inclusion_list_signature`](#new-is_valid_inclusion_list_signature)
+    - [`is_valid_inclusion_list_signature`](#is_valid_inclusion_list_signature)
   - [Beacon state accessors](#beacon-state-accessors)
-    - [New `get_inclusion_list_committee`](#new-get_inclusion_list_committee)
+    - [`get_inclusion_list_committee`](#get_inclusion_list_committee)
 
 <!-- mdformat-toc end -->
 
@@ -38,7 +36,9 @@ introduces Fork-choice enforced Inclusion Lists (FOCIL).
 
 ## Types
 
-### New `InclusionListBits`
+### `InclusionListBits`
+
+*[New in EIP7805]*
 
 ```python
 class InclusionListBits(BitVector):
@@ -50,7 +50,9 @@ class InclusionListBits(BitVector):
     LENGTH = INCLUSION_LIST_COMMITTEE_SIZE
 ```
 
-### New `InclusionListCommittee`
+### `InclusionListCommittee`
+
+*[New in EIP7805]*
 
 ```python
 class InclusionListCommittee(Vector[ValidatorIndex]):
@@ -65,6 +67,8 @@ class InclusionListCommittee(Vector[ValidatorIndex]):
 
 ### Domains
 
+*[New in EIP7805]*
+
 | Name                              | Value                      |
 | --------------------------------- | -------------------------- |
 | `DOMAIN_INCLUSION_LIST_COMMITTEE` | `DomainType("0x10000000")` |
@@ -73,15 +77,17 @@ class InclusionListCommittee(Vector[ValidatorIndex]):
 
 ### Inclusion list committee
 
+*[New in EIP7805]*
+
 | Name                            | Value                 |
 | ------------------------------- | --------------------- |
 | `INCLUSION_LIST_COMMITTEE_SIZE` | `Uint64(2**4)` (= 16) |
 
 ## Containers
 
-### New containers
+### `InclusionList`
 
-#### `InclusionList`
+*[New in EIP7805]*
 
 ```python
 class InclusionList(Container):
@@ -91,7 +97,9 @@ class InclusionList(Container):
     transactions: Transactions
 ```
 
-#### `SignedInclusionList`
+### `SignedInclusionList`
+
+*[New in EIP7805]*
 
 ```python
 class SignedInclusionList(Container):
@@ -99,9 +107,9 @@ class SignedInclusionList(Container):
     signature: BLSSignature
 ```
 
-### Modified containers
+### `ExecutionPayloadBid`
 
-#### `ExecutionPayloadBid`
+*[Modified in EIP7805]*
 
 ```python
 class ExecutionPayloadBid(ProgressiveContainer):
@@ -123,7 +131,9 @@ class ExecutionPayloadBid(ProgressiveContainer):
     inclusion_list_bits: InclusionListBits
 ```
 
-#### `SignedExecutionPayloadBid`
+### `SignedExecutionPayloadBid`
+
+*[Modified in EIP7805]*
 
 ```python
 class SignedExecutionPayloadBid(Container):
@@ -132,7 +142,9 @@ class SignedExecutionPayloadBid(Container):
     signature: BLSSignature
 ```
 
-#### `BeaconBlockBody`
+### `BeaconBlockBody`
+
+*[Modified in EIP7805]*
 
 ```python
 class BeaconBlockBody(ProgressiveContainer):
@@ -152,7 +164,9 @@ class BeaconBlockBody(ProgressiveContainer):
     parent_execution_requests: ExecutionRequests
 ```
 
-#### `BeaconState`
+### `BeaconState`
+
+*[Modified in EIP7805]*
 
 ```python
 class BeaconState(ProgressiveContainer):
@@ -209,7 +223,9 @@ class BeaconState(ProgressiveContainer):
 
 ### Predicates
 
-#### New `is_valid_inclusion_list_signature`
+#### `is_valid_inclusion_list_signature`
+
+*[New in EIP7805]*
 
 ```python
 def is_valid_inclusion_list_signature(
@@ -232,7 +248,9 @@ def is_valid_inclusion_list_signature(
 
 ### Beacon state accessors
 
-#### New `get_inclusion_list_committee`
+#### `get_inclusion_list_committee`
+
+*[New in EIP7805]*
 
 ```python
 def get_inclusion_list_committee(state: BeaconState, slot: Slot) -> InclusionListCommittee:

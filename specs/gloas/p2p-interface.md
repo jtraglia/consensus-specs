@@ -7,44 +7,44 @@
 - [Introduction](#introduction)
 - [Configs](#configs)
 - [Types](#types)
-  - [Modified `DataColumn`](#modified-datacolumn)
-  - [Modified `KZGProofs`](#modified-kzgproofs)
-  - [New `ExecutionPayloadEnvelopeRoots`](#new-executionpayloadenveloperoots)
-  - [New `SignedExecutionPayloadEnvelopes`](#new-signedexecutionpayloadenvelopes)
+  - [`DataColumn`](#datacolumn)
+  - [`KZGProofs`](#kzgproofs)
+  - [`ExecutionPayloadEnvelopeRoots`](#executionpayloadenveloperoots)
+  - [`SignedExecutionPayloadEnvelopes`](#signedexecutionpayloadenvelopes)
 - [Containers](#containers)
-  - [Modified `DataColumnSidecar`](#modified-datacolumnsidecar)
-  - [New `ProposerPreferences`](#new-proposerpreferences)
-  - [New `SignedProposerPreferences`](#new-signedproposerpreferences)
+  - [`DataColumnSidecar`](#datacolumnsidecar)
+  - [`ProposerPreferences`](#proposerpreferences)
+  - [`SignedProposerPreferences`](#signedproposerpreferences)
 - [Helpers](#helpers)
-  - [Modified `Seen`](#modified-seen)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
-  - [Modified `compute_min_epochs_for_block_requests`](#modified-compute_min_epochs_for_block_requests)
-  - [Modified `verify_data_column_sidecar_kzg_proofs`](#modified-verify_data_column_sidecar_kzg_proofs)
-  - [Modified `verify_data_column_sidecar`](#modified-verify_data_column_sidecar)
-  - [New `compute_max_data_column_sidecar_size`](#new-compute_max_data_column_sidecar_size)
-  - [New `get_builder_bid_limit`](#new-get_builder_bid_limit)
-  - [New `is_current_or_next_slot`](#new-is_current_or_next_slot)
-  - [New `is_past_slot`](#new-is_past_slot)
-  - [New `is_gas_limit_target_compatible`](#new-is_gas_limit_target_compatible)
-  - [New `is_bid_compatible_with_head`](#new-is_bid_compatible_with_head)
-  - [New `get_max_payload_gas_limit`](#new-get_max_payload_gas_limit)
-  - [New `verify_attestation_payload_status`](#new-verify_attestation_payload_status)
-  - [New `keccak256`](#new-keccak256)
-  - [New `compute_ordered_trie_root`](#new-compute_ordered_trie_root)
-  - [New `compute_execution_block_hash`](#new-compute_execution_block_hash)
+  - [`Seen`](#seen)
+  - [`compute_fork_version`](#compute_fork_version)
+  - [`compute_min_epochs_for_block_requests`](#compute_min_epochs_for_block_requests)
+  - [`verify_data_column_sidecar_kzg_proofs`](#verify_data_column_sidecar_kzg_proofs)
+  - [`verify_data_column_sidecar`](#verify_data_column_sidecar)
+  - [`compute_max_data_column_sidecar_size`](#compute_max_data_column_sidecar_size)
+  - [`get_builder_bid_limit`](#get_builder_bid_limit)
+  - [`is_current_or_next_slot`](#is_current_or_next_slot)
+  - [`is_past_slot`](#is_past_slot)
+  - [`is_gas_limit_target_compatible`](#is_gas_limit_target_compatible)
+  - [`is_bid_compatible_with_head`](#is_bid_compatible_with_head)
+  - [`get_max_payload_gas_limit`](#get_max_payload_gas_limit)
+  - [`verify_attestation_payload_status`](#verify_attestation_payload_status)
+  - [`keccak256`](#keccak256)
+  - [`compute_ordered_trie_root`](#compute_ordered_trie_root)
+  - [`compute_execution_block_hash`](#compute_execution_block_hash)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [Modified `beacon_block`](#modified-beacon_block)
-      - [Modified `beacon_aggregate_and_proof`](#modified-beacon_aggregate_and_proof)
-      - [New `execution_payload`](#new-execution_payload)
-      - [New `payload_attestation_message`](#new-payload_attestation_message)
-      - [New `execution_payload_bid`](#new-execution_payload_bid)
-      - [New `proposer_preferences`](#new-proposer_preferences)
+      - [`beacon_block`](#beacon_block)
+      - [`beacon_aggregate_and_proof`](#beacon_aggregate_and_proof)
+      - [`execution_payload`](#execution_payload)
+      - [`payload_attestation_message`](#payload_attestation_message)
+      - [`execution_payload_bid`](#execution_payload_bid)
+      - [`proposer_preferences`](#proposer_preferences)
     - [Attestation subnets](#attestation-subnets)
-      - [Modified `beacon_attestation_{subnet_id}`](#modified-beacon_attestation_subnet_id)
+      - [`beacon_attestation_{subnet_id}`](#beacon_attestation_subnet_id)
     - [Blob subnets](#blob-subnets)
-      - [Modified `data_column_sidecar_{subnet_id}`](#modified-data_column_sidecar_subnet_id)
+      - [`data_column_sidecar_{subnet_id}`](#data_column_sidecar_subnet_id)
 - [The Req/Resp domain](#the-reqresp-domain)
   - [Messages](#messages)
     - [BeaconBlocksByRange v2](#beaconblocksbyrange-v2)
@@ -64,6 +64,8 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Configs
 
+*[New in Gloas:EIP7732]*
+
 *Note*: `MIN_TRANSACTION_GAS` is a lower bound on the gas used by a single
 transaction, it bounds the number of transactions an execution payload can
 contain for a given gas limit. The value is set well below the cheapest
@@ -77,10 +79,13 @@ fork if the execution layer reduces the cost of a transaction below this value.
 
 ## Types
 
-### Modified `DataColumn`
+### `DataColumn`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class DataColumn(ProgressiveList[Cell]):
     """
     A column of the extended blob data matrix, with at most one cell per blob.
@@ -89,10 +94,13 @@ class DataColumn(ProgressiveList[Cell]):
     LIMIT = MAX_BLOB_COMMITMENTS_PER_BLOCK
 ```
 
-### Modified `KZGProofs`
+### `KZGProofs`
+
+*[Modified in Gloas:EIP7688]*
+
+*Note*: The base type changed from `List` to `ProgressiveList`.
 
 ```python
-# [Modified in Gloas:EIP7688]
 class KZGProofs(ProgressiveList[KZGProof]):
     """
     The KZG cell proofs of the cells held by a data column.
@@ -101,7 +109,9 @@ class KZGProofs(ProgressiveList[KZGProof]):
     LIMIT = MAX_BLOB_COMMITMENTS_PER_BLOCK
 ```
 
-### New `ExecutionPayloadEnvelopeRoots`
+### `ExecutionPayloadEnvelopeRoots`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class ExecutionPayloadEnvelopeRoots(List[Root]):
@@ -113,7 +123,9 @@ class ExecutionPayloadEnvelopeRoots(List[Root]):
     LIMIT = MAX_REQUEST_PAYLOADS
 ```
 
-### New `SignedExecutionPayloadEnvelopes`
+### `SignedExecutionPayloadEnvelopes`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 class SignedExecutionPayloadEnvelopes(List[SignedExecutionPayloadEnvelope]):
@@ -128,7 +140,9 @@ class SignedExecutionPayloadEnvelopes(List[SignedExecutionPayloadEnvelope]):
 
 ## Containers
 
-### Modified `DataColumnSidecar`
+### `DataColumnSidecar`
+
+*[Modified in Gloas:EIP7688:EIP7732]*
 
 *Note*: The `signed_block_header`, `kzg_commitments`, and
 `kzg_commitments_inclusion_proof` fields have been removed from
@@ -156,7 +170,7 @@ class DataColumnSidecar(Container):
     beacon_block_root: Root
 ```
 
-### New `ProposerPreferences`
+### `ProposerPreferences`
 
 *[New in Gloas:EIP7732]*
 
@@ -169,7 +183,7 @@ class ProposerPreferences(Container):
     target_gas_limit: Uint64
 ```
 
-### New `SignedProposerPreferences`
+### `SignedProposerPreferences`
 
 *[New in Gloas:EIP7732]*
 
@@ -181,7 +195,9 @@ class SignedProposerPreferences(Container):
 
 ## Helpers
 
-### Modified `Seen`
+### `Seen`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 @dataclass
@@ -215,7 +231,9 @@ class Seen:
     proposer_preferences: dict[tuple[Slot, Root], ProposerPreferences]
 ```
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in Gloas]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -239,7 +257,9 @@ def compute_fork_version(epoch: Epoch) -> Version:
     return GENESIS_FORK_VERSION
 ```
 
-### Modified `compute_min_epochs_for_block_requests`
+### `compute_min_epochs_for_block_requests`
+
+*[Modified in Gloas:EIP8061]*
 
 *Note*: `compute_min_epochs_for_block_requests` is modified to use the
 arithmetic from `compute_weak_subjectivity_period` found in the
@@ -258,7 +278,9 @@ def compute_min_epochs_for_block_requests() -> Epoch:
     return MIN_VALIDATOR_WITHDRAWABILITY_DELAY + (numerator // denominator) // 2
 ```
 
-### Modified `verify_data_column_sidecar_kzg_proofs`
+### `verify_data_column_sidecar_kzg_proofs`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def verify_data_column_sidecar_kzg_proofs(
@@ -285,7 +307,9 @@ def verify_data_column_sidecar_kzg_proofs(
         return False
 ```
 
-### Modified `verify_data_column_sidecar`
+### `verify_data_column_sidecar`
+
+*[Modified in Gloas:EIP7732]*
 
 ```python
 def verify_data_column_sidecar(
@@ -317,7 +341,9 @@ def verify_data_column_sidecar(
     return True
 ```
 
-### New `compute_max_data_column_sidecar_size`
+### `compute_max_data_column_sidecar_size`
+
+*[New in Gloas:EIP7688]*
 
 *Note*: This supersedes the
 [type-specific SSZ bound](../phase0/p2p-interface.md#what-are-ssz-type-size-bounds)
@@ -345,7 +371,9 @@ def compute_max_data_column_sidecar_size() -> Uint64:
     return Uint64(len(ssz_serialize(sidecar)))
 ```
 
-### New `get_builder_bid_limit`
+### `get_builder_bid_limit`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_builder_bid_limit(state: BeaconState, builder_index: BuilderIndex) -> Uint64:
@@ -357,7 +385,9 @@ def get_builder_bid_limit(state: BeaconState, builder_index: BuilderIndex) -> Ui
     return Uint64(saturating_sub(balance, pending_withdrawals_amount) // ETH_TO_GWEI)
 ```
 
-### New `is_current_or_next_slot`
+### `is_current_or_next_slot`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_current_or_next_slot(
@@ -374,7 +404,9 @@ def is_current_or_next_slot(
     return is_current or is_next
 ```
 
-### New `is_past_slot`
+### `is_past_slot`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_past_slot(
@@ -392,7 +424,9 @@ def is_past_slot(
     return current_time_ms > slot_time_ms + MAXIMUM_GOSSIP_CLOCK_DISPARITY
 ```
 
-### New `is_gas_limit_target_compatible`
+### `is_gas_limit_target_compatible`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_gas_limit_target_compatible(
@@ -413,7 +447,9 @@ def is_gas_limit_target_compatible(
     return gas_limit == target_gas_limit
 ```
 
-### New `is_bid_compatible_with_head`
+### `is_bid_compatible_with_head`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def is_bid_compatible_with_head(store: Store, bid: ExecutionPayloadBid) -> bool:
@@ -445,7 +481,9 @@ def is_bid_compatible_with_head(store: Store, bid: ExecutionPayloadBid) -> bool:
     return builds_on_parent_payload
 ```
 
-### New `get_max_payload_gas_limit`
+### `get_max_payload_gas_limit`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def get_max_payload_gas_limit(store: Store, block: BeaconBlock) -> Uint64:
@@ -464,7 +502,9 @@ def get_max_payload_gas_limit(store: Store, block: BeaconBlock) -> Uint64:
     return bid.gas_limit
 ```
 
-### New `verify_attestation_payload_status`
+### `verify_attestation_payload_status`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def verify_attestation_payload_status(
@@ -503,7 +543,9 @@ def verify_attestation_payload_status(
         raise GossipReject("attested payload is invalid")
 ```
 
-### New `keccak256`
+### `keccak256`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def keccak256(data: Sequence[int]) -> Bytes32:
@@ -513,7 +555,9 @@ def keccak256(data: Sequence[int]) -> Bytes32:
     return Bytes32(keccak256_hash(bytes(data)))
 ```
 
-### New `compute_ordered_trie_root`
+### `compute_ordered_trie_root`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def compute_ordered_trie_root(values: Sequence[Sequence[int]]) -> Bytes32:
@@ -527,7 +571,9 @@ def compute_ordered_trie_root(values: Sequence[Sequence[int]]) -> Bytes32:
     return Bytes32(trie.root_hash)
 ```
 
-### New `compute_execution_block_hash`
+### `compute_execution_block_hash`
+
+*[New in Gloas:EIP7732]*
 
 ```python
 def compute_execution_block_hash(
@@ -614,7 +660,9 @@ are given in this table:
 
 #### Global topics
 
-##### Modified `beacon_block`
+##### `beacon_block`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This function is modified per EIP-7732. The execution payload is no
 longer carried inside `BeaconBlock`. As a result, all validations referring to
@@ -721,7 +769,9 @@ def validate_beacon_block_gossip(
     seen.proposer_slots.add(proposer_slot_key)
 ```
 
-##### Modified `beacon_aggregate_and_proof`
+##### `beacon_aggregate_and_proof`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This function is modified per EIP-7732. `aggregate.data.index` is now
 restricted to `{0, 1}`, encoding whether the execution payload was present at
@@ -860,7 +910,9 @@ def validate_beacon_aggregate_and_proof_gossip(
     seen.aggregate_data_roots[aggregate_cache_key].add(aggregate_bits)
 ```
 
-##### New `execution_payload`
+##### `execution_payload`
+
+*[New in Gloas:EIP7732]*
 
 This topic is used to propagate execution payload messages as
 `SignedExecutionPayloadEnvelope`.
@@ -971,7 +1023,9 @@ def validate_execution_payload_envelope_gossip(
     seen.execution_payloads[payload.block_hash] = payload
 ```
 
-##### New `payload_attestation_message`
+##### `payload_attestation_message`
+
+*[New in Gloas:EIP7732]*
 
 This topic is used to propagate signed payload attestation message.
 
@@ -1036,7 +1090,9 @@ def validate_payload_attestation_message_gossip(
     seen.payload_attestation_validators.add(payload_attestation_key)
 ```
 
-##### New `execution_payload_bid`
+##### `execution_payload_bid`
+
+*[New in Gloas:EIP7732]*
 
 This topic is used to propagate signed bids as `SignedExecutionPayloadBid`.
 
@@ -1193,7 +1249,9 @@ Possible strategies include: (1) only forwarding bids that exceed the current
 highest bid by a minimum threshold, or (2) forwarding only the highest observed
 bid at regular time intervals.
 
-##### New `proposer_preferences`
+##### `proposer_preferences`
+
+*[New in Gloas:EIP7732]*
 
 This topic is used to propagate signed proposer preferences as
 `SignedProposerPreferences`. These messages allow validators to communicate
@@ -1279,7 +1337,9 @@ def validate_proposer_preferences_gossip(
 
 #### Attestation subnets
 
-##### Modified `beacon_attestation_{subnet_id}`
+##### `beacon_attestation_{subnet_id}`
+
+*[Modified in Gloas:EIP7732]*
 
 *Note*: This function is modified per EIP-7732. `attestation.data.index` is now
 restricted to `{0, 1}`, encoding whether the execution payload was present at
@@ -1387,7 +1447,9 @@ def validate_beacon_attestation_gossip(
 
 #### Blob subnets
 
-##### Modified `data_column_sidecar_{subnet_id}`
+##### `data_column_sidecar_{subnet_id}`
+
+*[Modified in Gloas:EIP7732]*
 
 The KZG commitments needed to verify a sidecar are now carried by the bid at
 `block.body.signed_execution_payload_bid.message.blob_kzg_commitments`, where
@@ -1518,6 +1580,8 @@ beacon block type.
 | `GLOAS_FORK_VERSION`     | `gloas.SignedBeaconBlock`     |
 
 #### ExecutionPayloadEnvelopesByRange v1
+
+*[New in Gloas:EIP7732]*
 
 **Protocol ID:**
 `/eth2/beacon_chain/req/execution_payload_envelopes_by_range/1/`

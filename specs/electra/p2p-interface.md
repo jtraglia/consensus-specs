@@ -5,20 +5,20 @@
 - [Introduction](#introduction)
 - [Configs](#configs)
 - [Helpers](#helpers)
-  - [Modified `Seen`](#modified-seen)
-  - [Modified `compute_fork_version`](#modified-compute_fork_version)
-  - [Modified `compute_max_request_blob_sidecars`](#modified-compute_max_request_blob_sidecars)
+  - [`Seen`](#seen)
+  - [`compute_fork_version`](#compute_fork_version)
+  - [`compute_max_request_blob_sidecars`](#compute_max_request_blob_sidecars)
 - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [Topics and messages](#topics-and-messages)
     - [Global topics](#global-topics)
-      - [Modified `beacon_block`](#modified-beacon_block)
-      - [Modified `beacon_aggregate_and_proof`](#modified-beacon_aggregate_and_proof)
-      - [Modified `voluntary_exit`](#modified-voluntary_exit)
-      - [Modified `attester_slashing`](#modified-attester_slashing)
+      - [`beacon_block`](#beacon_block)
+      - [`beacon_aggregate_and_proof`](#beacon_aggregate_and_proof)
+      - [`voluntary_exit`](#voluntary_exit)
+      - [`attester_slashing`](#attester_slashing)
     - [Attestation subnets](#attestation-subnets)
-      - [Modified `beacon_attestation_{subnet_id}`](#modified-beacon_attestation_subnet_id)
+      - [`beacon_attestation_{subnet_id}`](#beacon_attestation_subnet_id)
     - [Blob subnets](#blob-subnets)
-      - [Modified `blob_sidecar_{subnet_id}`](#modified-blob_sidecar_subnet_id)
+      - [`blob_sidecar_{subnet_id}`](#blob_sidecar_subnet_id)
 - [The Req/Resp domain](#the-reqresp-domain)
   - [Messages](#messages)
     - [BeaconBlocksByRange v2](#beaconblocksbyrange-v2)
@@ -46,7 +46,9 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Helpers
 
-### Modified `Seen`
+### `Seen`
+
+*[Modified in Electra:EIP7549]*
 
 ```python
 @dataclass
@@ -66,7 +68,9 @@ class Seen:
     blob_sidecar_tuples: set[tuple[Slot, ValidatorIndex, BlobIndex]]
 ```
 
-### Modified `compute_fork_version`
+### `compute_fork_version`
+
+*[Modified in Electra]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -86,7 +90,9 @@ def compute_fork_version(epoch: Epoch) -> Version:
     return GENESIS_FORK_VERSION
 ```
 
-### Modified `compute_max_request_blob_sidecars`
+### `compute_max_request_blob_sidecars`
+
+*[Modified in Electra:EIP7691]*
 
 ```python
 def compute_max_request_blob_sidecars() -> Uint64:
@@ -120,7 +126,9 @@ The derivation of the `message-id` remains stable.
 
 #### Global topics
 
-##### Modified `beacon_block`
+##### `beacon_block`
+
+*[Modified in Electra:EIP7691]*
 
 *Note*: This function is modified per EIP-7691. The block's KZG commitment count
 is bounded by `MAX_BLOBS_PER_BLOCK_ELECTRA`.
@@ -222,7 +230,9 @@ def validate_beacon_block_gossip(
     seen.proposer_slots.add(proposer_slot_key)
 ```
 
-##### Modified `beacon_aggregate_and_proof`
+##### `beacon_aggregate_and_proof`
+
+*[Modified in Electra:EIP7549]*
 
 *Note*: This function is modified per EIP-7549. The committee index is now
 encoded in `aggregate.committee_bits`, `aggregate.data.index` MUST be zero, and
@@ -356,7 +366,9 @@ def validate_beacon_aggregate_and_proof_gossip(
     seen.aggregate_data_roots[aggregate_cache_key].add(aggregate_bits)
 ```
 
-##### Modified `voluntary_exit`
+##### `voluntary_exit`
+
+*[Modified in Electra:EIP7251]*
 
 *Note*: This function is modified per EIP-7251. A voluntary exit is no longer
 valid while the validator has pending partial withdrawals (see
@@ -422,7 +434,9 @@ def validate_voluntary_exit_gossip(
     seen.voluntary_exit_indices.add(validator_index)
 ```
 
-##### Modified `attester_slashing`
+##### `attester_slashing`
+
+*[Modified in Electra:EIP7549]*
 
 *Note*: This function is modified per EIP-7549. The new `AttesterSlashing` type
 wraps an `IndexedAttestation` payload sized for
@@ -434,7 +448,9 @@ validation logic is otherwise unchanged.
 Unaggregated attestations are sent as `SingleAttestation`s to the subnet topic
 `beacon_attestation_{compute_subnet_for_attestation(committees_per_slot, attestation.data.slot, attestation.committee_index)}`.
 
-##### Modified `beacon_attestation_{subnet_id}`
+##### `beacon_attestation_{subnet_id}`
+
+*[Modified in Electra:EIP7549]*
 
 *Note*: This function is modified per EIP-7549. The topic now propagates
 `SingleAttestation` objects: the attesting validator's index is carried directly
@@ -540,7 +556,9 @@ def validate_beacon_attestation_gossip(
 
 #### Blob subnets
 
-##### Modified `blob_sidecar_{subnet_id}`
+##### `blob_sidecar_{subnet_id}`
+
+*[Modified in Electra:EIP7691]*
 
 *Note*: This function is modified per EIP-7691. The sidecar's index is bounded
 by `MAX_BLOBS_PER_BLOCK_ELECTRA`.

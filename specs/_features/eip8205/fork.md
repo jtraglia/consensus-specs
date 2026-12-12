@@ -16,6 +16,8 @@ This document describes the process of the EIP-8205 upgrade.
 
 ## Configs
 
+*[New in EIP8205]*
+
 Warning: this configuration is not definitive.
 
 | Name                   | Value                                 |
@@ -24,6 +26,8 @@ Warning: this configuration is not definitive.
 | `EIP8205_FORK_EPOCH`   | `Epoch(18446744073709551615)` **TBD** |
 
 ## Fork to EIP-8205
+
+*[New in EIP8205]*
 
 If `state.slot % SLOTS_PER_EPOCH == 0` and
 `compute_epoch_at_slot(state.slot) == EIP8205_FORK_EPOCH`, an irregular state

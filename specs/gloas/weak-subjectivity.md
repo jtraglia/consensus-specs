@@ -5,7 +5,7 @@
 - [Introduction](#introduction)
 - [Weak Subjectivity Period](#weak-subjectivity-period)
   - [Calculating the Weak Subjectivity Period](#calculating-the-weak-subjectivity-period)
-    - [Modified `compute_weak_subjectivity_period`](#modified-compute_weak_subjectivity_period)
+    - [`compute_weak_subjectivity_period`](#compute_weak_subjectivity_period)
 
 <!-- mdformat-toc end -->
 
@@ -25,7 +25,9 @@ independently tunable parameters.
 
 ### Calculating the Weak Subjectivity Period
 
-#### Modified `compute_weak_subjectivity_period`
+#### `compute_weak_subjectivity_period`
+
+*[Modified in Gloas:EIP8061]*
 
 ```python
 def compute_weak_subjectivity_period(state: BeaconState) -> Epoch:

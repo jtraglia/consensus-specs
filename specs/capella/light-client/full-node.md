@@ -4,7 +4,7 @@
 
 - [Introduction](#introduction)
 - [Helpers](#helpers)
-  - [Modified `block_to_light_client_header`](#modified-block_to_light_client_header)
+  - [`block_to_light_client_header`](#block_to_light_client_header)
 
 <!-- mdformat-toc end -->
 
@@ -15,7 +15,9 @@ as part of the Capella upgrade.
 
 ## Helpers
 
-### Modified `block_to_light_client_header`
+### `block_to_light_client_header`
+
+*[Modified in Capella]*
 
 ```python
 def block_to_light_client_header(block: SignedBeaconBlock) -> LightClientHeader:

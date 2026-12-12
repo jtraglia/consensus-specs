@@ -4,11 +4,11 @@
 
 - [Introduction](#introduction)
 - [Types](#types)
-  - [New `EpochParticipation`](#new-epochparticipation)
-  - [New `InactivityScores`](#new-inactivityscores)
-  - [New `ParticipationFlags`](#new-participationflags)
-  - [New `SyncCommitteeBits`](#new-synccommitteebits)
-  - [New `SyncCommitteePubkeys`](#new-synccommitteepubkeys)
+  - [`EpochParticipation`](#epochparticipation)
+  - [`InactivityScores`](#inactivityscores)
+  - [`ParticipationFlags`](#participationflags)
+  - [`SyncCommitteeBits`](#synccommitteebits)
+  - [`SyncCommitteePubkeys`](#synccommitteepubkeys)
 - [Constants](#constants)
   - [Participation flag indices](#participation-flag-indices)
   - [Incentivization weights](#incentivization-weights)
@@ -20,12 +20,10 @@
 - [Configs](#configs)
   - [Inactivity penalties](#inactivity-penalties)
 - [Containers](#containers)
-  - [Modified containers](#modified-containers)
-    - [`BeaconBlockBody`](#beaconblockbody)
-    - [`BeaconState`](#beaconstate)
-  - [New containers](#new-containers)
-    - [`SyncAggregate`](#syncaggregate)
-    - [`SyncCommittee`](#synccommittee)
+  - [`BeaconBlockBody`](#beaconblockbody)
+  - [`BeaconState`](#beaconstate)
+  - [`SyncAggregate`](#syncaggregate)
+  - [`SyncCommittee`](#synccommittee)
 - [Helpers](#helpers)
   - [Crypto](#crypto)
   - [Misc](#misc-1)
@@ -41,12 +39,12 @@
     - [`get_unslashed_participating_indices`](#get_unslashed_participating_indices)
     - [`get_attestation_participation_flag_indices`](#get_attestation_participation_flag_indices)
     - [`get_flag_index_deltas`](#get_flag_index_deltas)
-    - [Modified `get_inactivity_penalty_deltas`](#modified-get_inactivity_penalty_deltas)
+    - [`get_inactivity_penalty_deltas`](#get_inactivity_penalty_deltas)
   - [Beacon state mutators](#beacon-state-mutators)
-    - [Modified `slash_validator`](#modified-slash_validator)
+    - [`slash_validator`](#slash_validator)
   - [Block processing](#block-processing)
-    - [Modified `process_attestation`](#modified-process_attestation)
-    - [Modified `add_validator_to_registry`](#modified-add_validator_to_registry)
+    - [`process_attestation`](#process_attestation)
+    - [`add_validator_to_registry`](#add_validator_to_registry)
     - [Sync aggregate processing](#sync-aggregate-processing)
   - [Epoch processing](#epoch-processing)
     - [Justification and finalization](#justification-and-finalization)
@@ -68,7 +66,9 @@ Altair is the first beacon-chain upgrade. Its main features are:
 
 ## Types
 
-### New `EpochParticipation`
+### `EpochParticipation`
+
+*[New in Altair]*
 
 ```python
 class EpochParticipation(List[ParticipationFlags]):
@@ -79,7 +79,9 @@ class EpochParticipation(List[ParticipationFlags]):
     LIMIT = VALIDATOR_REGISTRY_LIMIT
 ```
 
-### New `InactivityScores`
+### `InactivityScores`
+
+*[New in Altair]*
 
 ```python
 class InactivityScores(List[Uint64]):
@@ -90,7 +92,9 @@ class InactivityScores(List[Uint64]):
     LIMIT = VALIDATOR_REGISTRY_LIMIT
 ```
 
-### New `ParticipationFlags`
+### `ParticipationFlags`
+
+*[New in Altair]*
 
 ```python
 class ParticipationFlags(Uint8):
@@ -99,7 +103,9 @@ class ParticipationFlags(Uint8):
     """
 ```
 
-### New `SyncCommitteeBits`
+### `SyncCommitteeBits`
+
+*[New in Altair]*
 
 ```python
 class SyncCommitteeBits(BitVector):
@@ -111,7 +117,9 @@ class SyncCommitteeBits(BitVector):
     LENGTH = SYNC_COMMITTEE_SIZE
 ```
 
-### New `SyncCommitteePubkeys`
+### `SyncCommitteePubkeys`
+
+*[New in Altair]*
 
 ```python
 class SyncCommitteePubkeys(Vector[BLSPubkey]):
@@ -126,6 +134,8 @@ class SyncCommitteePubkeys(Vector[BLSPubkey]):
 
 ### Participation flag indices
 
+*[New in Altair]*
+
 | Name                       | Value       |
 | -------------------------- | ----------- |
 | `TIMELY_SOURCE_FLAG_INDEX` | `Uint64(0)` |
@@ -133,6 +143,8 @@ class SyncCommitteePubkeys(Vector[BLSPubkey]):
 | `TIMELY_HEAD_FLAG_INDEX`   | `Uint64(2)` |
 
 ### Incentivization weights
+
+*[New in Altair]*
 
 | Name                   | Value        |
 | ---------------------- | ------------ |
@@ -147,6 +159,8 @@ class SyncCommitteePubkeys(Vector[BLSPubkey]):
 
 ### Domains
 
+*[New in Altair]*
+
 | Name                                    | Value                      |
 | --------------------------------------- | -------------------------- |
 | `DOMAIN_SYNC_COMMITTEE`                 | `DomainType("0x07000000")` |
@@ -155,6 +169,8 @@ class SyncCommitteePubkeys(Vector[BLSPubkey]):
 
 ### Misc
 
+*[New in Altair]*
+
 | Name                         | Value                                                              |
 | ---------------------------- | ------------------------------------------------------------------ |
 | `PARTICIPATION_FLAG_WEIGHTS` | `[TIMELY_SOURCE_WEIGHT, TIMELY_TARGET_WEIGHT, TIMELY_HEAD_WEIGHT]` |
@@ -162,6 +178,8 @@ class SyncCommitteePubkeys(Vector[BLSPubkey]):
 ## Presets
 
 ### Rewards and penalties
+
+*[New in Altair]*
 
 This patch updates a few configuration values to move penalty parameters closer
 to their final, maximum security values.
@@ -174,6 +192,8 @@ to their final, maximum security values.
 
 ### Sync committee
 
+*[New in Altair]*
+
 | Name                               | Value                  |
 | ---------------------------------- | ---------------------- |
 | `SYNC_COMMITTEE_SIZE`              | `Uint64(2**9)` (= 512) |
@@ -183,6 +203,8 @@ to their final, maximum security values.
 
 ### Inactivity penalties
 
+*[New in Altair]*
+
 | Name                             | Value                 | Description                      |
 | -------------------------------- | --------------------- | -------------------------------- |
 | `INACTIVITY_SCORE_BIAS`          | `Uint64(2**2)` (= 4)  | Score points per inactive epoch  |
@@ -190,9 +212,9 @@ to their final, maximum security values.
 
 ## Containers
 
-### Modified containers
+### `BeaconBlockBody`
 
-#### `BeaconBlockBody`
+*[Modified in Altair]*
 
 ```python
 class BeaconBlockBody(Container):
@@ -208,7 +230,9 @@ class BeaconBlockBody(Container):
     sync_aggregate: SyncAggregate
 ```
 
-#### `BeaconState`
+### `BeaconState`
+
+*[Modified in Altair]*
 
 ```python
 class BeaconState(Container):
@@ -243,9 +267,9 @@ class BeaconState(Container):
     next_sync_committee: SyncCommittee
 ```
 
-### New containers
+### `SyncAggregate`
 
-#### `SyncAggregate`
+*[New in Altair]*
 
 ```python
 class SyncAggregate(Container):
@@ -253,7 +277,9 @@ class SyncAggregate(Container):
     sync_committee_signature: BLSSignature
 ```
 
-#### `SyncCommittee`
+### `SyncCommittee`
+
+*[New in Altair]*
 
 ```python
 class SyncCommittee(Container):
@@ -275,6 +301,8 @@ documents.
 
 #### `add_flag`
 
+*[New in Altair]*
+
 ```python
 def add_flag(flags: ParticipationFlags, flag_index: int) -> ParticipationFlags:
     """
@@ -285,6 +313,8 @@ def add_flag(flags: ParticipationFlags, flag_index: int) -> ParticipationFlags:
 ```
 
 #### `has_flag`
+
+*[New in Altair]*
 
 ```python
 def has_flag(flags: ParticipationFlags, flag_index: int) -> bool:
@@ -297,12 +327,16 @@ def has_flag(flags: ParticipationFlags, flag_index: int) -> bool:
 
 #### `get_index_for_new_validator`
 
+*[New in Altair]*
+
 ```python
 def get_index_for_new_validator(state: BeaconState) -> ValidatorIndex:
     return ValidatorIndex(len(state.validators))
 ```
 
 #### `set_or_append_list`
+
+*[New in Altair]*
 
 ```python
 def set_or_append_list(
@@ -319,6 +353,8 @@ def set_or_append_list(
 ### Beacon state accessors
 
 #### `get_next_sync_committee_indices`
+
+*[New in Altair]*
 
 ```python
 def get_next_sync_committee_indices(state: BeaconState) -> Sequence[ValidatorIndex]:
@@ -348,6 +384,8 @@ def get_next_sync_committee_indices(state: BeaconState) -> Sequence[ValidatorInd
 
 #### `get_next_sync_committee`
 
+*[New in Altair]*
+
 *Note*: The function `get_next_sync_committee` should only be called at sync
 committee period boundaries and when
 [upgrading state to Altair](./fork.md#upgrading-the-state).
@@ -365,6 +403,8 @@ def get_next_sync_committee(state: BeaconState) -> SyncCommittee:
 
 #### `get_base_reward_per_increment`
 
+*[New in Altair]*
+
 ```python
 def get_base_reward_per_increment(state: BeaconState) -> Gwei:
     return Gwei(
@@ -375,6 +415,8 @@ def get_base_reward_per_increment(state: BeaconState) -> Gwei:
 ```
 
 #### `get_base_reward`
+
+*[Modified in Altair]*
 
 *Note*: The function `get_base_reward` is modified with the removal of
 `BASE_REWARDS_PER_EPOCH` and the use of increment based accounting.
@@ -392,6 +434,8 @@ def get_base_reward(state: BeaconState, index: ValidatorIndex) -> Gwei:
 ```
 
 #### `get_unslashed_participating_indices`
+
+*[New in Altair]*
 
 ```python
 def get_unslashed_participating_indices(
@@ -415,6 +459,8 @@ def get_unslashed_participating_indices(
 ```
 
 #### `get_attestation_participation_flag_indices`
+
+*[New in Altair]*
 
 ```python
 def get_attestation_participation_flag_indices(
@@ -455,6 +501,8 @@ def get_attestation_participation_flag_indices(
 
 #### `get_flag_index_deltas`
 
+*[New in Altair]*
+
 ```python
 def get_flag_index_deltas(
     state: BeaconState, flag_index: int
@@ -485,7 +533,9 @@ def get_flag_index_deltas(
     return rewards, penalties
 ```
 
-#### Modified `get_inactivity_penalty_deltas`
+#### `get_inactivity_penalty_deltas`
+
+*[Modified in Altair]*
 
 ```python
 def get_inactivity_penalty_deltas(state: BeaconState) -> tuple[Sequence[Gwei], Sequence[Gwei]]:
@@ -510,7 +560,9 @@ def get_inactivity_penalty_deltas(state: BeaconState) -> tuple[Sequence[Gwei], S
 
 ### Beacon state mutators
 
-#### Modified `slash_validator`
+#### `slash_validator`
+
+*[Modified in Altair]*
 
 *Note*: The function `slash_validator` is modified to use
 `MIN_SLASHING_PENALTY_QUOTIENT_ALTAIR` and use `PROPOSER_WEIGHT` when
@@ -549,6 +601,8 @@ def slash_validator(
 
 ### Block processing
 
+*[Modified in Altair]*
+
 ```python
 def process_block(state: BeaconState, block: BeaconBlock) -> None:
     process_block_header(state, block)
@@ -560,7 +614,9 @@ def process_block(state: BeaconState, block: BeaconBlock) -> None:
     process_sync_aggregate(state, block.body.sync_aggregate)
 ```
 
-#### Modified `process_attestation`
+#### `process_attestation`
+
+*[Modified in Altair]*
 
 *Note*: The function `process_attestation` is modified to do incentive
 accounting with epoch participation flags.
@@ -607,7 +663,9 @@ def process_attestation(state: BeaconState, attestation: Attestation) -> None:
     increase_balance(state, get_beacon_proposer_index(state), proposer_reward)
 ```
 
-#### Modified `add_validator_to_registry`
+#### `add_validator_to_registry`
+
+*[Modified in Altair]*
 
 *Note*: The function `add_validator_to_registry` is modified to initialize
 `inactivity_scores`, `previous_epoch_participation`, and
@@ -628,6 +686,8 @@ def add_validator_to_registry(
 ```
 
 #### Sync aggregate processing
+
+*[New in Altair]*
 
 *Note*: The function `process_sync_aggregate` is new.
 
@@ -697,6 +757,8 @@ def process_sync_aggregate(state: BeaconState, sync_aggregate: SyncAggregate) ->
 
 ### Epoch processing
 
+*[Modified in Altair]*
+
 ```python
 def process_epoch(state: BeaconState) -> None:
     # [Modified in Altair]
@@ -723,6 +785,8 @@ def process_epoch(state: BeaconState) -> None:
 
 #### Justification and finalization
 
+*[Modified in Altair]*
+
 *Note*: The function `process_justification_and_finalization` is modified to
 adapt to the new participation records.
 
@@ -747,6 +811,8 @@ def process_justification_and_finalization(state: BeaconState) -> None:
 ```
 
 #### Inactivity scores
+
+*[New in Altair]*
 
 *Note*: The function `process_inactivity_updates` is new.
 
@@ -773,6 +839,8 @@ def process_inactivity_updates(state: BeaconState) -> None:
 
 #### Rewards and penalties
 
+*[Modified in Altair]*
+
 *Note*: The function `process_rewards_and_penalties` is modified to support the
 incentive accounting reforms.
 
@@ -794,6 +862,8 @@ def process_rewards_and_penalties(state: BeaconState) -> None:
 ```
 
 #### Slashings
+
+*[Modified in Altair]*
 
 *Note*: The function `process_slashings` is modified to use
 `PROPORTIONAL_SLASHING_MULTIPLIER_ALTAIR`.
@@ -820,6 +890,8 @@ def process_slashings(state: BeaconState) -> None:
 
 #### Participation flags updates
 
+*[New in Altair]*
+
 *Note*: The function `process_participation_flag_updates` is new.
 
 ```python
@@ -831,6 +903,8 @@ def process_participation_flag_updates(state: BeaconState) -> None:
 ```
 
 #### Sync committee updates
+
+*[New in Altair]*
 
 *Note*: The function `process_sync_committee_updates` is new.
 

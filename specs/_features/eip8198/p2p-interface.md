@@ -8,8 +8,8 @@
 - [Configs](#configs)
 - [Modifications in EIP-8198](#modifications-in-eip-8198)
   - [Helpers](#helpers)
-    - [Modified `compute_fork_version`](#modified-compute_fork_version)
-    - [New `compute_blob_data_retention_start_epoch`](#new-compute_blob_data_retention_start_epoch)
+    - [`compute_fork_version`](#compute_fork_version)
+    - [`compute_blob_data_retention_start_epoch`](#compute_blob_data_retention_start_epoch)
   - [The gossip domain: gossipsub](#the-gossip-domain-gossipsub)
   - [The Req/Resp domain](#the-reqresp-domain)
     - [Status v2](#status-v2)
@@ -30,6 +30,8 @@ specifications of previous upgrades, and assumes them as pre-requisite.
 
 ## Configs
 
+*[New in EIP8198]*
+
 | Name                         |                Value |
 | ---------------------------- | -------------------: |
 | `MIN_BLOB_DATA_RETENTION_MS` | `Uint64(1572864000)` |
@@ -42,7 +44,9 @@ in wall-clock time rather than epochs.
 
 ### Helpers
 
-#### Modified `compute_fork_version`
+#### `compute_fork_version`
+
+*[Modified in EIP8198]*
 
 ```python
 def compute_fork_version(epoch: Epoch) -> Version:
@@ -70,7 +74,9 @@ def compute_fork_version(epoch: Epoch) -> Version:
     return GENESIS_FORK_VERSION
 ```
 
-#### New `compute_blob_data_retention_start_epoch`
+#### `compute_blob_data_retention_start_epoch`
+
+*[New in EIP8198]*
 
 ```python
 def compute_blob_data_retention_start_epoch(epoch: Epoch) -> Epoch:

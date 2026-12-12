@@ -16,6 +16,8 @@ This document describes the process of Bellatrix upgrade.
 
 ## Configs
 
+*[New in Bellatrix]*
+
 | Name                     | Value                                          |
 | ------------------------ | ---------------------------------------------- |
 | `BELLATRIX_FORK_VERSION` | `Version("0x02000000")`                        |
@@ -34,6 +36,8 @@ at epoch `BELLATRIX_FORK_EPOCH`.
 applied to transition the genesis state to this fork.
 
 ### Upgrading the state
+
+*[New in Bellatrix]*
 
 As with the Phase0-to-Altair upgrade, the `state_transition` is modified to
 upgrade the `BeaconState`. The `BeaconState` upgrade runs as part of

@@ -7,7 +7,7 @@
 - [Introduction](#introduction)
 - [Mechanisms](#mechanisms)
   - [How to optimistically import payloads](#how-to-optimistically-import-payloads)
-    - [New How to track inclusion list satisfaction](#new-how-to-track-inclusion-list-satisfaction)
+    - [How to track inclusion list satisfaction](#how-to-track-inclusion-list-satisfaction)
 
 <!-- mdformat-toc end -->
 
@@ -21,12 +21,14 @@ inclusion list satisfaction. It extends the
 
 ### How to optimistically import payloads
 
-#### New How to track inclusion list satisfaction
+#### How to track inclusion list satisfaction
+
+*[New in EIP7805]*
 
 When optimistically importing an envelope:
 
 - The
-  [`is_inclusion_list_satisfied`](./fork-choice.md#new-is_inclusion_list_satisfied)
+  [`is_inclusion_list_satisfied`](./fork-choice.md#is_inclusion_list_satisfied)
   function MUST return `True` if the execution engine returns `NOT_VALIDATED`.
   An `INVALIDATED` response MUST return `False`.
 
